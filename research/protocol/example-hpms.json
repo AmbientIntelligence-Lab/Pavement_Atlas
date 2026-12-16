@@ -1,0 +1,216 @@
+{
+  "profile": "1.4",
+  "example": false,
+  "sources": [
+    {
+      "id": "view-2021",
+      "url": "https://data.transportation.gov/resource/trfk-mhda.json?%24select=datayear%2Cstateid%2Crouteid%2Cbeginpoint%2Cendpoint%2Cdataitem%2Csectionlength%2Cvaluenumeric%2Cvaluetext%2Cvaluedate%2Cnatroute_id&%24where=stateid%3D48+AND+dataitem+IN+%28%27IRI%27%2C%27YEAR_LAST_IMPROVEMENT%27%29+AND+%28%28routeid%3D%27IH0010-KG%27+AND+endpoint%3E544.421+AND+beginpoint%3C594.904%29+OR+%28routeid%3D%27IH0035-KG%27+AND+endpoint%3E132.536+AND+beginpoint%3C173.887%29+OR+%28routeid%3D%27IH0037-KG%27+AND+endpoint%3E118.435+AND+beginpoint%3C143.653%29%29&%24order=routeid%2Cdataitem%2Cbeginpoint%2Cendpoint%2Cvaluedate%2Cvaluenumeric%2Cvaluetext&%24limit=6500",
+      "locator": "FHWA HPMS, Texas 3-route event extract including buffers. SHA of the response.",
+      "checked": "2026-12-16T05:34:29+00:00",
+      "sha256": "d6c1a5d050334b77118c4fb93ea5442b35c29bec1ff3d5a0188f7eeba2746872",
+      "basis": "record",
+      "reviewer_role": "software"
+    },
+    {
+      "id": "view-2022",
+      "url": "https://data.transportation.gov/resource/fsfq-kawt.json?%24select=datayear%2Cstateid%2Crouteid%2Cbeginpoint%2Cendpoint%2Cdataitem%2Csectionlength%2Cvaluenumeric%2Cvaluetext%2Cvaluedate%2Cnatroute_id&%24where=stateid%3D48+AND+dataitem+IN+%28%27IRI%27%2C%27YEAR_LAST_IMPROVEMENT%27%29+AND+%28%28routeid%3D%27IH0010-KG%27+AND+endpoint%3E544.421+AND+beginpoint%3C594.904%29+OR+%28routeid%3D%27IH0035-KG%27+AND+endpoint%3E132.536+AND+beginpoint%3C173.887%29+OR+%28routeid%3D%27IH0037-KG%27+AND+endpoint%3E118.435+AND+beginpoint%3C143.653%29%29&%24order=routeid%2Cdataitem%2Cbeginpoint%2Cendpoint%2Cvaluedate%2Cvaluenumeric%2Cvaluetext&%24limit=6500",
+      "locator": "FHWA HPMS, Texas 3-route event extract including buffers. SHA of the response.",
+      "checked": "2026-12-16T05:34:30+00:00",
+      "sha256": "758bd14e6044b84a9ce37cfcbf66b0a454e81bf7f42f4be160df0c706de2cf15",
+      "basis": "record",
+      "reviewer_role": "software"
+    }
+  ],
+  "findings": [
+    {
+      "id": "limits",
+      "subject": "iri-1123",
+      "criterion": "prospective lane linkage",
+      "state": "U",
+      "basis": [
+        "view-2021",
+        "view-2022"
+      ],
+      "note": "Descriptive persistence only. No assumed lane, time of availability or intervention history.",
+      "supersedes": null
+    }
+  ],
+  "releases": [
+    {
+      "id": "hpms-2021",
+      "family": "FHWA HPMS Roadway Events",
+      "distribution": "https://data.transportation.gov/d/trfk-mhda",
+      "version": "2021",
+      "lineage": [],
+      "counts": [
+        {
+          "id": "view-2021-count",
+          "unit": "events",
+          "count": 1115,
+          "subset": "bounded IRI and improvement query incl. buffer",
+          "kind": "listed",
+          "basis": "view-2021"
+        }
+      ],
+      "license": "Public Domain U.S. Government",
+      "license_scope": "View metadata",
+      "retrieval": "sample",
+      "manifest_sha256": null
+    },
+    {
+      "id": "hpms-2022",
+      "family": "FHWA HPMS Roadway Events",
+      "distribution": "https://data.transportation.gov/d/fsfq-kawt",
+      "version": "2022",
+      "lineage": [],
+      "counts": [
+        {
+          "id": "view-2022-count",
+          "unit": "events",
+          "count": 1169,
+          "subset": "bounded IRI and improvement query incl. buffer",
+          "kind": "listed",
+          "basis": "view-2022"
+        }
+      ],
+      "license": "Public Domain U.S. Government",
+      "license_scope": "View metadata",
+      "retrieval": "sample",
+      "manifest_sha256": null
+    }
+  ],
+  "captures": [],
+  "items": [],
+  "segments": [
+    {
+      "id": "TX-8",
+      "network": "Texas HPMS",
+      "network_version": "2021",
+      "agency": "Texas",
+      "corridor": "I-10",
+      "route": "IH0010-KG",
+      "direction": null,
+      "lane": null,
+      "start_m": 876971.7792,
+      "end_m": 877132.7136,
+      "crs": "linear reference only",
+      "linear_reference": "HPMS route measures, international miles converted to metres",
+      "width_m": null
+    },
+    {
+      "id": "TX-9",
+      "network": "Texas HPMS",
+      "network_version": "2021",
+      "agency": "Texas",
+      "corridor": "I-10",
+      "route": "IH0010-KG",
+      "direction": null,
+      "lane": null,
+      "start_m": 877132.7136,
+      "end_m": 877293.648,
+      "crs": "linear reference only",
+      "linear_reference": "HPMS route measures, international miles converted to metres",
+      "width_m": null
+    },
+    {
+      "id": "TX-1123",
+      "network": "Texas HPMS",
+      "network_version": "2022",
+      "agency": "Texas",
+      "corridor": "I-10",
+      "route": "IH0010-KG",
+      "direction": null,
+      "lane": null,
+      "start_m": 877031.324928,
+      "end_m": 877192.259328,
+      "crs": "linear reference only",
+      "linear_reference": "HPMS route measures, international miles converted to metres",
+      "width_m": null
+    }
+  ],
+  "surveys": [
+    {
+      "id": "iri-8",
+      "segment": "TX-8",
+      "date": "2021-10",
+      "available_at": null,
+      "metric": "IRI",
+      "value": 0.6944444444,
+      "unit": "m/km",
+      "status": "observed",
+      "method": "reported IRI, month resolution, hpms_events.csv line 8",
+      "basis": "view-2021",
+      "width_m": null,
+      "uncertainty": null
+    },
+    {
+      "id": "iri-9",
+      "segment": "TX-9",
+      "date": "2021-10",
+      "available_at": null,
+      "metric": "IRI",
+      "value": 0.6786616162,
+      "unit": "m/km",
+      "status": "observed",
+      "method": "reported IRI, month resolution, hpms_events.csv line 9",
+      "basis": "view-2021",
+      "width_m": null,
+      "uncertainty": null
+    },
+    {
+      "id": "iri-1123",
+      "segment": "TX-1123",
+      "date": "2022-09",
+      "available_at": null,
+      "metric": "IRI",
+      "value": 1.1363636364,
+      "unit": "m/km",
+      "status": "observed",
+      "method": "reported IRI, month resolution, hpms_events.csv line 1123",
+      "basis": "view-2022",
+      "width_m": null,
+      "uncertainty": null
+    }
+  ],
+  "treatments": [],
+  "matches": [],
+  "evaluations": [
+    {
+      "id": "evaluation",
+      "task": "forecast",
+      "purpose": "Test availability of prospective lane evidence",
+      "target_population": "I-10, one target with two preceding sections",
+      "claim": "benchmark",
+      "identity": "pass",
+      "fit": "pass",
+      "permission": "pending",
+      "independence": "pending",
+      "linkage": "pending",
+      "releases": [
+        "hpms-2021",
+        "hpms-2022"
+      ],
+      "inputs": [],
+      "references": [
+        "iri-8",
+        "iri-9",
+        "iri-1123"
+      ],
+      "information_cutoff": null,
+      "horizon_days": null,
+      "budget": null,
+      "split_units": [
+        "corridor"
+      ],
+      "metric": "MAE in m/km",
+      "uncertainty_unit": "corridor",
+      "tolerance": null,
+      "intended_use": "file and grouping audit only",
+      "basis": [
+        "view-2021",
+        "view-2022"
+      ]
+    }
+  ],
+  "annotations": []
+}

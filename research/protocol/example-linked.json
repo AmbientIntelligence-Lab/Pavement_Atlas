@@ -1,0 +1,203 @@
+{
+  "profile": "1.4",
+  "example": true,
+  "sources": [
+    {
+      "id": "s",
+      "url": "https://example.org/synthetic",
+      "locator": "Synthetic field book, example 1",
+      "checked": "2026-12-16T00:00:00Z",
+      "sha256": null,
+      "basis": "synthetic",
+      "reviewer_role": "simulation"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "subject": "r",
+      "criterion": "C1",
+      "state": "Y",
+      "basis": [
+        "s"
+      ],
+      "note": "One example capture with two surface records",
+      "supersedes": null
+    }
+  ],
+  "releases": [
+    {
+      "id": "r",
+      "family": "Synthetic teaching record",
+      "distribution": "https://example.org/synthetic.zip",
+      "version": "demo",
+      "lineage": [],
+      "counts": [
+        {
+          "id": "n",
+          "unit": "captures",
+          "count": 1,
+          "subset": "one segment",
+          "kind": "synthetic",
+          "basis": "s"
+        }
+      ],
+      "license": null,
+      "license_scope": "Example only",
+      "retrieval": "complete",
+      "manifest_sha256": null
+    }
+  ],
+  "captures": [
+    {
+      "id": "c",
+      "release": "r",
+      "platform": "inspection van",
+      "sensor": "camera",
+      "trip": "t1",
+      "vehicle": "demoVan",
+      "connectivity": "unknown",
+      "automation": "manual",
+      "part_of_trip": "km 1.00 to 1.10",
+      "time": "2025-04-06T12:00:00Z",
+      "clock": "UTC",
+      "pose_accuracy_m": 1.4,
+      "sample_rate_hz": 10,
+      "calibration": "synthetic K1",
+      "processing": [
+        "orthorectification"
+      ],
+      "privacy": "no real people or vehicles",
+      "domain": "asphalt, dry, daylight",
+      "site": "S1",
+      "available_at": "2025-04-06T13:00:00Z",
+      "support": {
+        "segment": "g",
+        "start_m": 1001,
+        "end_m": 1099
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "i",
+      "release": "r",
+      "capture": "c",
+      "parent_group": "source1",
+      "derived_from": [],
+      "sha256": null,
+      "kind": "image",
+      "transform": [],
+      "split": "unused",
+      "target_type": "area",
+      "encoding": "survey-compatible example",
+      "quality_review": "not a field observation",
+      "dialogue_group": null,
+      "prompt_template": null,
+      "role_pattern": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "g",
+      "network": "Synthetic network",
+      "network_version": "2025",
+      "agency": "Agency A",
+      "corridor": "Road A",
+      "route": "Example route",
+      "direction": "N",
+      "lane": "1",
+      "start_m": 1000,
+      "end_m": 1100,
+      "crs": "local engineering grid",
+      "linear_reference": "ascending chainage",
+      "width_m": 3.6
+    }
+  ],
+  "surveys": [
+    {
+      "id": "y1",
+      "segment": "g",
+      "date": "2025-04-08T12:00:00Z",
+      "available_at": "2025-04-09T12:00:00Z",
+      "metric": "fatigue_area",
+      "value": 18.0,
+      "unit": "m2",
+      "status": "observed",
+      "method": "synthetic combined non-overlapping severity polygons",
+      "basis": "s",
+      "width_m": 3.6,
+      "uncertainty": null
+    },
+    {
+      "id": "y2",
+      "segment": "g",
+      "date": "2025-04-08T12:00:00Z",
+      "available_at": "2025-04-09T12:00:00Z",
+      "metric": "pothole_count",
+      "value": null,
+      "unit": "count",
+      "status": "notRated",
+      "method": "illustrative non-assessment",
+      "basis": "s",
+      "width_m": 3.6,
+      "uncertainty": null
+    }
+  ],
+  "treatments": [],
+  "matches": [
+    {
+      "id": "m",
+      "item": "i",
+      "survey": "y1",
+      "segment": "g",
+      "overlap": 0.98,
+      "lag_days": 2,
+      "origin": null,
+      "work_history": "documented",
+      "method": "same lane and direction, 98 percent overlap, within declared window",
+      "quality_flag": "accepted",
+      "basis": "s"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "e",
+      "task": "distress",
+      "purpose": "exercise spatial linkage logic",
+      "target_population": "synthetic asphalt section",
+      "claim": "engineering",
+      "identity": "pass",
+      "fit": "pass",
+      "permission": "pending",
+      "independence": "na",
+      "linkage": "pass",
+      "releases": [
+        "r"
+      ],
+      "inputs": [
+        "i"
+      ],
+      "references": [
+        "y1"
+      ],
+      "information_cutoff": null,
+      "horizon_days": null,
+      "budget": null,
+      "split_units": [
+        "section"
+      ],
+      "metric": "absolute difference in percentage points",
+      "uncertainty_unit": "section",
+      "tolerance": {
+        "min_overlap": 0.95,
+        "max_abs_lag_days": 7,
+        "max_position_error_m": 3
+      },
+      "intended_use": "teaching example only",
+      "basis": [
+        "s"
+      ]
+    }
+  ]
+}

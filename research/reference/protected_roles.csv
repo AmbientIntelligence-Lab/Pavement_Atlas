@@ -1,0 +1,10 @@
+task,role,original,protect_test_only,disjoint_all,lost,retained_percent
+classification,train,16096,15091,14108,1988,87.64910537
+classification,val,2010,1891,1891,119,94.07960199
+classification,test,2018,2018,2018,0,100.0
+detection,train,9518,8486,7495,2023,78.74553478
+detection,val,1177,1057,1057,120,89.80458794
+detection,test,1162,1162,1162,0,100.0
+segmentation,train,9426,8429,7456,1970,79.1003607
+segmentation,val,1186,1067,1067,119,89.96627319
+segmentation,test,1188,1188,1188,0,100.0

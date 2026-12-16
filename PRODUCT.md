@@ -8,16 +8,18 @@ web
 
 ## Product purpose
 
-A usable reference website for researchers and practitioners selecting pavement, road-surface and autonomous-driving datasets. Users find metadata, source access, evidence, limitations, and reproducible selection criteria, and explore acquisition through interactive vehicle and road simulations.
+Help researchers choose data for a pavement question and record the evidence behind a defensible evaluation. The Atlas connects a search and discovery register to source checks, task plans, metadata examples and reproducible analyses. Educational scenes show how a measurement might be collected.
 
-## Confirmed scope
+## Scope of 1.4
 
-The user requested version 1.3 in a new folder, based on the existing Atlas versions and specifically Compared_All_Platforms_TH_v4.0.docx and Compared_All_Platforms_TH_v4.0.xlsx. Preserve and improve the light visual design and existing section structure, as confirmed on 12 October 2026. Publish to AmbientIntelligence-Lab/Pavement_Atlas and GitHub Pages when authenticated access permits.
+Retain the 233 record IDs and the comparison workbook v4.0. Add a dated research layer without rewriting the earlier evidence. Distinguish a landing page from a usable release, a path from an independent acquisition and a visible defect from a measured management outcome. Keep all working research judgments open to correction.
 
-## Capabilities and constraints
+## Constraints
 
-Static HTML, CSS and JavaScript with locally bundled Three.js. Preserve original folders. Catalog claims must be traceable to source records. Vehicle models and road response are educational approximations, not verified manufacturer configurations or calibrated traffic/dynamics models. Community contributions require a name and email. The designated review recipient is tianzhi.he@ami-lab.com. Automatic email needs a separately configured server; the static fallback must identify that no message has been sent.
+Static HTML, CSS and JavaScript, with locally bundled Three.js. All research tools work with versioned local tables. The profile checker processes pasted records and local files entirely inside the browser. The ZIP should reproduce the stated analyses without external imagery or model weights. Teaching cases and motion examples must identify their assumptions.
 
-## Evidence on hand
+Community contributions use a distinct workbook and require a name and email for curator review. Automatic email depends on a separately configured service. The static fallback must state clearly when it has only prepared an attachment and email. Protect private correspondence and reader assessments.
 
-The named Word/Excel source files, the two existing Atlas folders, source vehicle projects and credited preview imagery. OpenConstruction provides information-architecture references, not a visual template.
+## Evidence
+
+The historical workbook and methodology, the research kit source index, primary documentation, selected inventory checks, anonymized count tables and the specified slice of public highway events. Consult [Source attribution](research/SOURCES.md) and [Methods](methods.html).

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inspect year-to-year alignment of 3,377 reporting intervals on three Texas interstate routes in FHWA HPMS.">
+<title>Match survey intervals · PaveData Atlas 1.4</title>
+<link rel="preload" href="assets/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/lab.css">
+<link rel="stylesheet" href="src/research.css">
+<link rel="stylesheet" href="src/sections.css">
+</head>
+<body class="research-page sections-page">
+<a class="skip-link" href="#workspace">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+ <a class="brand" href="index.html" aria-label="PaveData Atlas 1.4 home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 8 4h8l5 16M12 7v2m0 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PaveData Atlas <span class="edition">1.4</span></a>
+ <button class="atlas-menu-toggle" id="atlasMenu" aria-controls="atlasLinks" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Menu</button>
+ <div class="nav-links" id="atlasLinks">
+  <details><summary>Datasets</summary><div>
+   <a href="index.html#register">Dataset register</a><a href="index.html#gallery">Image gallery</a><a href="index.html#filters" id="navFilters">Global filters</a><a href="index.html#readiness">Evidence screening</a>
+  </div></details>
+  <details><summary>Explore</summary><div>
+   <a href="index.html#geo">World map</a><a href="index.html#modal">Sensor modalities</a><a href="index.html#ann">Annotations</a><a href="index.html#acq">Acquisition</a><a href="index.html#viewpoint">Camera viewpoint</a><a href="index.html#tasks">AI tasks</a><a href="index.html#distress">Distress types</a>
+  </div></details>
+  <a href="index.html#findings">Findings</a>
+  <details><summary>Evaluation</summary><div>
+   <a href="evaluation.html">Task and model guide</a><a href="evaluation.html#cases">Release checks</a><a href="profile.html">Metadata profile</a><a href="methods.html">Methods and sources</a><a href="research/PaveData-1.4.zip" download>Research kit (ZIP)</a>
+  </div></details>
+  <details><summary>Vehicles</summary><div>
+   <a href="index.html#av-models">Sensor explorer</a><a href="index.html#drive">Driving simulator</a><a href="capture.html">Camera geometry</a><a href="methods.html#vehicles">3D model sources</a>
+  </div></details>
+  <a href="guide.html">Guide</a>
+  <a class="atlas-contribute" href="submit.html">Contribute</a>
+ </div>
+</div></nav>
+<main id="workspace">
+<header class="lab-intro">
+ <div><h1>Match a section across surveys</h1>
+ <p>Explore 3,377 reported roughness intervals on three Texas interstates. Move along a route to see where the boundaries change and which observations each rule preserves.</p></div>
+ <a class="a-action" href="index.html?figure=sections#findings">Compare all rules</a>
+</header>
+<section class="lab-surface" aria-labelledby="windowTitle">
+ <div class="research-controls" id="routeControls"></div>
+ <noscript>This explorer needs JavaScript. The <a href="research/PaveData-1.4.zip">offline kit</a> includes these intervals and calculations.</noscript>
+ <h2 id="windowTitle">Survey intervals</h2>
+ <div class="route-stage">
+  <div class="route-main">
+   <div id="routeMap"></div>
+   <div class="route-key"><span>Exact ends</span><span>Full support only</span><span>Incomplete support</span></div>
+   <div class="route-step">
+    <button class="a-action" id="prevSection" type="button" aria-label="Previous target">Previous</button>
+    <label for="sectionSlider"><span class="sr-only">Target interval</span><input type="range" id="sectionSlider" min="0" step="1" max="1" value="0"></label>
+    <button class="a-action" id="nextSection" type="button" aria-label="Next target">Next</button>
+   </div>
+   <div class="route-direct"><label for="targetChoice">Jump to a target</label><select id="targetChoice"></select></div>
+   <div id="intervalChart"></div>
+  </div>
+  <div role="group" id="sectionMetrics" aria-label="Current match"></div>
+ </div>
+ <div class="route-actions">
+  <button class="a-action primary" id="saveLinks" type="button">Download route CSV</button>
+  <button class="a-action" id="saveDiagram" type="button">Save diagram</button>
+  <button class="a-action" id="copyTarget" type="button">Copy link</button>
+ </div>
+ <div role="status" class="lab-message" id="linkStatus"></div><span id="routeLive" class="sr-only" aria-live="polite"></span>
+ <details class="research-table" id="candidateTable"><summary>Inspect overlapping source intervals</summary><div id="intervalData"></div></details>
+ <div class="lab-footnote"><p>Source milepoints remain in miles. Each dot in the route strip represents one target, ordered by its starting milepoint. Local bars below use the actual relative lengths. Data come from the <a href="methods.html#sections">FHWA Highway Performance Monitoring System</a>.</p></div>
+</section>
+<section class="lab-section">
+ <h2>What the link can support</h2>
+ <div class="interpretation"><div>
+  <h3>Compare like intervals</h3>
+  <p>Choose exact ends to require identical limits. An overlap rule keeps one predecessor if its intersection divided by its union with the target reaches the threshold. A tie for best overlap gives no match.</p>
+  <p>Full support accepts contiguous previous intervals covering the entire target. It averages roughness by shared length, assuming constant roughness within each source interval. Partial coverage gives no estimate under this rule.</p>
+ </div><div>
+  <h3>Read the errors in context</h3>
+  <p>The prediction carries an older International Roughness Index (IRI) forward. Signed error subtracts the target measurement. The analysis chooses targets using the later survey and does not identify lanes or demonstrate a prospective forecast.</p>
+  <p>Survey dates have monthly precision. Missing improvement history leaves work status unknown. A change in roughness cannot by itself establish the benefit of a treatment.</p>
+ </div></div>
+ <div class="lab-actions"><a href="profile.html?example=hpms" class="a-action">Inspect the HPMS graph</a><a href="evaluation.html?task=forecast" class="a-action">Plan a forecast</a><a class="a-action" href="research/PaveData-1.4.zip" download>Reproduce the joins</a></div>
+</section>
+</main>
+<footer class="lab-footer"><div><a href="index.html">PaveData Atlas 1.4</a><a href="index.html#register">Register</a><a href="index.html#findings">Findings</a><a href="evaluation.html">Evaluation</a><a href="profile.html">Metadata</a><a href="methods.html">Sources</a><a href="research/PaveData-1.4.zip" download>Research kit</a><a href="https://github.com/AmbientIntelligence-Lab/Pavement_Atlas">GitHub</a></div></footer>
+<script src="data/study.js"></script>
+<script src="src/evidence-core.js"></script>
+<script src="src/research-ui.js"></script>
+<script src="data/intervals.js"></script>
+<script src="src/figures.js"></script>
+<script src="src/sections.js"></script>
+</body></html>

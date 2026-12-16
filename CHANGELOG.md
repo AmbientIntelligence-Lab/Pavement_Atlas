@@ -1,5 +1,17 @@
 # Update history
 
+## 1.4.0 — 16 December 2026
+
+- Preserved all 233 IDs, 699 historical numerical baselines, source ledgers and the contribution workbook. Added a separate metadata check for each primary source and links to the applicable release decisions.
+- Added seven interactive findings with selectable assumptions, denominators, source notes, tabular access, shareable views, CSV exports and vector downloads. Replaced the top-20 screen with direct comparison of two evidence intervals and a full list by ID.
+- Added an interactive year plot with all 145 undated IDs kept in a separate group. Fixed double toggling of the platform and conflicting-value filters, keyboard access to gallery links and contrast of sensor annotations.
+- Published a proposed 1.4 research profile, ten example graphs, a searchable field dictionary, a local-only browser checker and a reference Python validator. The 123 controls distinguish invalid records from valid graphs that describe a blocked use.
+- Added 11 task plans, 21 release checks, two split-evidence policies, 19 model or method references and downloadable plans. These AI-assisted assessments await independent verification.
+- Added an interval explorer for 3,377 roughness targets on three Texas interstates. Added a compact offline analysis kit with a source manifest and checksums. Full media, source prompts and individual assessments are excluded.
+- Added a camera geometry explorer, shareable sensor links, opt-in animation and a controlled 12-second axle and body trace. The driving CSV labels every observation as synthetic. The 3D fleet and sensor index share selections even when the second scene loads later.
+- Updated navigation, typography, reduced-motion controls, source credits, references, screenshots, mobile layouts, contributor documentation and build checks. See [verification notes](docs/VERIFICATION-v1.4.md).
+
+
 ## 1.3.0 — 12 October 2026
 
 - Rebuilt the catalog from the requested v4.0 Word and Excel documents: 233 retained records, including 56 retained AV additions; preserved existing DS identifiers.

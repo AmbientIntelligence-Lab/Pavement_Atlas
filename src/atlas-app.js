@@ -106,7 +106,7 @@ function positiveDistressText(d){
 }
 function matchesDistress(d,label){return distRe[label].test(positiveDistressText(d));}
 
-/* ---------- v8 GLOBAL FILTERS: one state, applied to every section ---------- */
+/* ---------- v8 GLOBAL FILTERS: one state, applied to the catalog and evidence checks ---------- */
 const GF = {plats:new Set(), srcs:new Set(), view:new Set(), vtd:new Set(), vff:new Set(), ctrys:new Set(), tasks:new Set(), mods:new Set(), ann:new Set(),
             dist:new Set(), acc:new Set(), lin:new Set(), lic:new Set(), vp:new Set(),
             imgMin:0, imgMax:6, imgNR:true, yrMin:2012, yrMax:2026, yrNR:true};
@@ -195,9 +195,9 @@ function renderGFChips(){
  const items=gfActiveItems();
  const n=gfBase().length;
  document.querySelectorAll('.gf-chips').forEach(box=>{
-  if(!items.length){ box.innerHTML='<span class="gf-none">No global filters — showing all '+DATA.length+' datasets. Open <b>Filters</b> to narrow every section at once.</span>'; return; }
-  box.innerHTML='<span class="gf-lead">Global filters · '+n+' of '+DATA.length+' datasets · applied to every section</span>'+
-   items.map((it,i)=>'<span class="chip gfc" data-i="'+i+'">'+esc(it.label)+'<button aria-label="Remove">✕</button></span>').join('')+
+  if(!items.length){ box.innerHTML='<span class="gf-none">No global filters — showing all '+DATA.length+' records. Open <b>Filters</b> to narrow the catalog and evidence checks.</span>'; return; }
+  box.innerHTML='<span class="gf-lead">Global filters · '+n+' of '+DATA.length+' datasets · applied to the catalog and evidence checks</span>'+
+   items.map((it,i)=>'<span class="chip gfc" data-i="'+i+'">'+esc(it.label)+'<button aria-label="Remove '+esc(it.label)+'">✕</button></span>').join('')+
    '<button class="gf-clear" data-clear>Clear all</button>';
   box.querySelectorAll('.gfc button').forEach(b=>b.addEventListener('click',()=>{
    const it=items[+b.parentElement.dataset.i];
@@ -216,12 +216,12 @@ function dualRange(host, kind){
  const lo=isImg?GF.imgMin:GF.yrMin, hi=isImg?GF.imgMax:GF.yrMax, nr=isImg?GF.imgNR:GF.yrNR;
  const fmt=v=>isImg?fmtImg(v):String(v);const fmtUpper=v=>isImg&&v===6?'No upper limit':fmt(v);
  host.innerHTML='<div class="dr"><div class="dr-track"><i class="dr-fill"></i></div>'+
-  '<input type="range" class="dr-lo" min="'+min+'" max="'+max+'" step="'+step+'" value="'+lo+'">'+
-  '<input type="range" class="dr-hi" min="'+min+'" max="'+max+'" step="'+step+'" value="'+hi+'"></div>'+
+  '<input type="range" aria-label="Minimum '+(isImg?'log ten image count':'release year')+'" class="dr-lo" min="'+min+'" max="'+max+'" step="'+step+'" value="'+lo+'">'+
+  '<input type="range" aria-label="Maximum '+(isImg?'log ten image count':'release year')+'" class="dr-hi" min="'+min+'" max="'+max+'" step="'+step+'" value="'+hi+'"></div>'+
   '<div class="dr-lab"><span class="dr-lv">'+fmt(lo)+'</span><label class="dr-nr"><input type="checkbox" '+(nr?'checked':'')+'> '+(isImg?'include unknown counts':'include not-reported')+'</label><span class="dr-hv">'+fmtUpper(hi)+'</span></div>'+(isImg?'<p class="hint">Unknown counts include unreported values, ambiguous totals and non-image sample units.</p>':'');
  const a=host.querySelector('.dr-lo'), b=host.querySelector('.dr-hi'), fill=host.querySelector('.dr-fill');
  const paint=()=>{const l=+a.value,h=+b.value;fill.style.left=((l-min)/(max-min)*100)+'%';fill.style.right=(100-(h-min)/(max-min)*100)+'%';
-  host.querySelector('.dr-lv').textContent=fmt(l);host.querySelector('.dr-hv').textContent=fmtUpper(h);};
+  host.querySelector('.dr-lv').textContent=fmt(l);host.querySelector('.dr-hv').textContent=fmtUpper(h);a.setAttribute('aria-valuetext',fmt(l));b.setAttribute('aria-valuetext',fmtUpper(h));};
  paint();
  const commit=()=>{let l=+a.value,h=+b.value; if(l>h){[l,h]=[h,l];a.value=l;b.value=h;}
   if(isImg){GF.imgMin=l;GF.imgMax=h;}else{GF.yrMin=l;GF.yrMax=h;} gfChanged();};
@@ -244,7 +244,7 @@ function renderSidebar(){
   return '<details class="gf-group" data-dim="'+dim+'" '+(isOpen?'open':'')+'><summary>'+D.label+
    (active?'<span class="gf-badge">'+active+'</span>':'')+'<span class="gf-caret">›</span></summary>'+
    '<div class="gf-vals">'+vals.filter(v=>counts[v]>0||GF[dim].has(v)).map(v=>
-    '<button class="gf-val'+(GF[dim].has(v)?' on':'')+'" data-dim="'+dim+'" data-v="'+esc(v)+'"><span class="gf-check"></span>'+esc(gfName(dim,v))+'<span class="gf-n">'+counts[v]+'</span></button>').join('')+
+    '<button class="gf-val'+(GF[dim].has(v)?' on':'')+'" data-dim="'+dim+'" data-v="'+esc(v)+'" aria-pressed="'+GF[dim].has(v)+'"><span class="gf-check"></span>'+esc(gfName(dim,v))+'<span class="gf-n">'+counts[v]+'</span></button>').join('')+
    '</div></details>';
  }).join('')+
  '<details class="gf-group" data-dim="img" '+(open.has('img')||GF.imgMin>0||GF.imgMax<6?'open':'')+'><summary>Image/frame count (log scale)<span class="gf-caret">›</span></summary><div class="gf-vals" id="gfImgRange"></div></details>'+
@@ -275,7 +275,7 @@ function openMS(dim, anchor){
  pop.innerHTML='<div class="ms-head"><b>'+D.label+'</b><span class="ms-tools"><button data-all>All</button><button data-none>None</button></span></div>'+
   '<input class="ms-q" placeholder="Search…">'+
   '<div class="ms-list">'+vals.map(v=>'<label class="ms-item'+(counts[v]?'':' dim')+'"><input type="checkbox" data-v="'+esc(v)+'" '+(GF[dim].has(v)?'checked':'')+'><span>'+esc(gfName(dim,v))+'</span><em>'+counts[v]+'</em></label>').join('')+'</div>'+
-  '<div class="ms-foot"><span class="ms-hint">Multi-select · OR within this filter · applies to all sections</span><button class="btn btn-fill" data-done style="padding:6px 14px;font-size:12px">Done</button></div>';
+  '<div class="ms-foot"><span class="ms-hint">Multi-select · OR within this filter · applies to the catalog</span><button class="btn btn-fill" data-done style="padding:6px 14px;font-size:12px">Done</button></div>';
  const r=anchor.getBoundingClientRect();
  pop.style.left=Math.min(r.left, innerWidth-330)+'px'; pop.style.top=(r.bottom+6+scrollY)+'px';
  pop.classList.add('open');
@@ -305,7 +305,7 @@ function openCols(anchor){
 }
 
 function filtered(){
- const q=state.q.toLowerCase();
+ const q=state.q.trim().toLowerCase();
  return gfBase().filter(d=>{
   if(q && !((d.n+' '+d.alt+' '+d.dst+' '+d.ctrys.join(' ')+' '+d.acq+' '+d.id+' '+d.lic+' '+d.tasks.join(' ')+' '+d.mods.join(' ')).toLowerCase().includes(q))) return false;
   if(state.uniq && d.plats.length!==1) return false;
@@ -322,11 +322,11 @@ function filtered(){
  const multi=DATA.filter(d=>d.plats.length>1).length;
  const seg=DATA.filter(d=>d.ann.sm).length;
  document.getElementById('kpis').innerHTML=[
-  [DATA.length,'Reconciled datasets','retained in source workbook v4.0'],
-  [nc,'Countries covered','where location is reported'],
-  [open,'Direct downloads','access route reported by source'],
-  [multi,'Multi-platform datasets','mirrors merged into one record'],
-  [seg,'With segmentation masks','pixel-level ground truth'],
+  [DATA.length,'Register records','retained in source workbook v4.0'],
+  [nc,'Reported countries','where location is reported'],
+  [open,'Direct links listed','access route reported by source'],
+  [multi,'Multiple platforms','listed in a single record'],
+  [seg,'With segmentation masks','source reports mask labels'],
  ].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span><em>'+k[2]+'</em></div>').join('');
 })();
 
@@ -593,7 +593,11 @@ function sortRows(rows){
  return rows.slice().sort((a,b)=>{const cohortOrder=k==='air'?AtlasScore.cohort(a).localeCompare(AtlasScore.cohort(b)):0;if(cohortOrder)return cohortOrder;const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*asc;});
 }
 function renderTable(rows){
- document.querySelectorAll('.th-f').forEach(b=>{const dm=b.dataset.dim;b.classList.toggle('on',dm==='img'?(GF.imgMin>0||GF.imgMax<6):dm==='yr'?(GF.yrMin>2012||GF.yrMax<2026):GF[dm].size>0);});
+ document.querySelectorAll('th[data-k]').forEach(th=>{
+  if(th.dataset.k===state.sortK)th.setAttribute('aria-sort',state.sortAsc?'ascending':'descending');
+  else th.removeAttribute('aria-sort');
+ });
+ document.querySelectorAll('.th-f').forEach(b=>{const dm=b.dataset.dim;b.classList.toggle('on',dm==='img'?(GF.imgMin>0||GF.imgMax<6||!GF.imgNR):dm==='yr'?(GF.yrMin>2012||GF.yrMax<2026||!GF.yrNR):GF[dm].size>0);});
  document.getElementById('tbody').innerHTML = rows.map(d=>{
   const tags=d.plats.map(p=>'<span class="tg pl">'+esc(p)+'</span>').join('')+
    (d.plats.length===1?'<span class="tg un">single-platform</span>':'')+
@@ -602,7 +606,7 @@ function renderTable(rows){
    (d.confl.length?'<span class="tg cf">values differ</span>':'')+
    '<span class="tg">'+esc(d.scr.toLowerCase())+'</span>';
   return '<tr><td style="white-space:nowrap;color:var(--ink3)">'+esc(d.id)+'</td>'+
-   '<td style="min-width:250px"><span class="ds-name" data-o="'+esc(d.id)+'">'+esc(d.n)+'</span><div class="trow">'+tags+'</div></td>'+
+   '<td style="min-width:250px"><a class="ds-name" data-o="'+esc(d.id)+'" href="dataset.html?id='+encodeURIComponent(d.id)+'">'+esc(d.n)+'</a><div class="trow">'+tags+'</div></td>'+
    '<td>'+(d.yr||'—')+'</td><td style="max-width:110px">'+esc(d.ctrys.join('; ')||'—')+'</td>'+
    '<td style="max-width:120px">'+esc(d.img||'—')+'</td>'+
    '<td style="min-width:130px">'+srcCell(d)+'</td>'+
@@ -614,7 +618,7 @@ function renderTable(rows){
    '<td>'+(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Open ↗</a>':'—')+'</td></tr>';
  }).join('')||'<tr><td colspan="13" class="empty-results">No datasets match this search. Clear the search or reset filters.</td></tr>';
  document.getElementById('nShown').textContent=rows.length;
- document.querySelectorAll('[data-o]').forEach(el=>el.addEventListener('click',()=>openSheet(el.dataset.o)));
+ document.getElementById('nNoun').textContent=rows.length===1?'record':'records';
 }
 function renderChips(){ renderGFChips(); }
 /* v4.0 six-dimension screening. Inserted into atlas-app.js by upgrade-v13.mjs. */
@@ -637,30 +641,25 @@ function renderWeights(){
  document.querySelectorAll('#wProfile button').forEach(b=>b.onclick=()=>{PROFILE=b.dataset.p;W=defaultWeights(PROFILE);renderWeights();updateAir();});
  document.getElementById('wRows').innerHTML=CRITERIA.map(c=>'<div class="w-row"><div class="lab"><i style="background:'+c.c+'"></i>'+esc(c.key+' · '+c.n)+'</div><div class="w-val" id="wv'+c.k+'"></div><input type="range" min="0" max="40" step="1" value="'+W[c.k]+'" data-k="'+c.k+'" aria-label="Weight: '+esc(c.n)+'" '+(PROFILE==='unlabeled'&&c.key==='L'?'disabled':'')+'><div class="desc">'+esc(c.q||c.n)+' · '+c.checks.length+' checks</div></div>').join('');
  document.querySelectorAll('#wRows input').forEach(sl=>sl.oninput=()=>{W[+sl.dataset.k]=+sl.value;if(!W.some(v=>v>0)){W[+sl.dataset.k]=1;sl.value=1;}updateAir();});
- document.getElementById('mcLegend').innerHTML=CRITERIA.filter(c=>PROFILE!=='unlabeled'||c.key!=='L').map(c=>'<span><i style="background:'+c.c+'"></i>'+esc(c.key+' '+c.n)+'</span>').join('')+'<span>Translucent bar: unresolved evidence</span>';
+ document.getElementById('mcLegend').innerHTML=CRITERIA.filter(c=>PROFILE!=='unlabeled'||c.key!=='L').map(c=>'<span><i style="background:'+c.c+'"></i>'+esc(c.key+' '+c.n)+'</span>').join('')+'<span>Hatching indicates unresolved evidence</span>';
 }
 function updateWeightLabels(){const sum=W.reduce((a,b)=>a+b,0)||1;CRITERIA.forEach(c=>document.getElementById('wv'+c.k).textContent=(100*W[c.k]/sum).toFixed(1)+'%');document.getElementById('wSum').textContent=PROFILES[PROFILE].n+' · '+screeningBase().length+' matching records · weights normalized to 100%. Reset restores the source profile.';}
 function renderRank(){
  const sum=W.reduce((a,b)=>a+b,0)||1;
- const rows=screeningBase().map(d=>[d,r2Score(d)]).sort((a,b)=>b[1].conf-a[1].conf||a[0].n.localeCompare(b[0].n)).slice(0,20);
- document.getElementById('rankList').innerHTML=rows.map(([d,s],i)=>'<button class="rk" data-o="'+esc(d.id)+'" title="'+esc(d.n)+'"><span class="pos">'+(i+1)+'</span><span class="nm">'+esc(d.n)+'</span><span class="stack">'+CRITERIA.map(c=>'<i style="width:'+(W[c.k]*r2Crit(d,c.k).conf/5/sum*100)+'%;background:'+c.c+'"></i>').join('')+'<i class="up" style="width:'+(s.upper-s.conf)+'%"></i></span><span class="sc">'+s.conf.toFixed(1)+' <small>≤'+s.upper.toFixed(1)+'</small></span></button>').join('')||'<p>No records in this cohort match the filters. Clear filters or switch cohorts.</p>';
+ const rows=screeningBase().map(d=>[d,r2Score(d)]).sort((a,b)=>a[0].id.localeCompare(b[0].id));
+ document.getElementById('rankList').innerHTML=rows.map(([d,s],i)=>'<button class="rk" data-o="'+esc(d.id)+'" title="'+esc(d.n)+'"><span class="pos">'+esc(d.id)+'</span><span class="nm">'+esc(d.n)+'</span><span class="stack">'+CRITERIA.map(c=>'<i style="width:'+(W[c.k]*r2Crit(d,c.k).conf/5/sum*100)+'%;background:'+c.c+'"></i>').join('')+'<i class="up" style="width:'+(s.upper-s.conf)+'%"></i></span><span class="sc">'+s.conf.toFixed(1)+'<small>–'+s.upper.toFixed(1)+'</small></span></button>').join('')||'<p>No records in this cohort match the filters. Clear filters or switch cohorts.</p>';
+ document.getElementById('profileCount').textContent='('+rows.length+')';
+ window.PaveCompareRefresh?.();
  document.querySelectorAll('#rankList [data-o]').forEach(b=>b.onclick=()=>openSheet(b.dataset.o));
 }
 function renderStates(){
  const base=screeningBase();
- document.getElementById('stateBox').innerHTML=CRITERIA.map(c=>{if(PROFILE==='unlabeled'&&c.key==='L')return '<div class="st-row">L · Label quality — excluded for this cohort</div>';const cnt={Y:0,N:0,U:0,X:0};base.forEach(d=>[...r2Crit(d,c.k).s].forEach(s=>cnt[s]++));const total=base.length*c.checks.length||1;return '<div class="st-row"><span class="nm">'+esc(c.n)+'</span><span class="bar">'+Object.keys(cnt).map(k=>'<i style="background:'+ST_COL[k]+';width:'+(100*cnt[k]/total)+'%" title="'+k+': '+cnt[k]+'"></i>').join('')+'</span><span class="pct">'+(100*cnt.Y/total).toFixed(0)+'% Y</span></div>';}).join('');
+ document.getElementById('stateBox').innerHTML=CRITERIA.map(c=>{if(PROFILE==='unlabeled'&&c.key==='L')return '<div class="st-row st-excluded">Annotation evidence is outside this profile.</div>';const cnt={Y:0,N:0,U:0,X:0};base.forEach(d=>[...r2Crit(d,c.k).s].forEach(s=>cnt[s]++));const total=base.length*c.checks.length||1;return '<div class="st-row"><span class="nm">'+esc(c.n)+'</span><span class="bar">'+Object.keys(cnt).map(k=>'<i style="background:'+ST_COL[k]+';width:'+(100*cnt[k]/total)+'%" title="'+k+': '+cnt[k]+'"></i>').join('')+'</span><span class="pct">'+(100*cnt.Y/total).toFixed(0)+'% Y</span></div>';}).join('');
  const gates=M3.gates||[];
  document.getElementById('gateBox').innerHTML=gates.map((g,i)=>{const n={P:0,F:0,N:0,A:0};base.forEach(d=>{const detail=d.r2?.gates?.[g[0]]||'',st=(d.r2?.g||'UUUU')[i];n[/^N\/A\b/i.test(detail)?'A':st==='P'?'P':st==='F'?'F':'N']++;});return '<div class="gate-row"><b>'+esc(g[0])+'</b><span>'+esc(g[1])+'</span><span class="gc"><span class="gate-chip pass">'+n.P+' pass</span><span class="gate-chip fail">'+n.F+' fail</span><span class="gate-chip pend">'+n.N+' pending</span>'+(n.A?'<span class="gate-chip">'+n.A+' not applicable</span>':'')+'</span></div>';}).join('')+'<p class="hint">'+esc(M3.gate_note||'Not-assessed gates remain pending. Confirm source access, rights, task fit and data leakage before use.')+'</p>';
 }
-function renderScatter(){
- const base=screeningBase(),pts=base.filter(d=>d.yr),years=pts.map(d=>d.yr),lo=Math.min(2012,...years),hi=Math.max(2026,...years);const x=y=>48+(y-lo)/(hi-lo)*850,yy=v=>252-v*2.25;
- let svg='<svg viewBox="0 0 940 295" role="img" aria-label="Evidence scores by release year">';
- for(let v=0;v<=100;v+=25)svg+='<line x1="48" x2="918" y1="'+yy(v)+'" y2="'+yy(v)+'" stroke="#e2e4e8"/><text x="10" y="'+(yy(v)+4)+'" fill="#515560" font-size="12">'+v+'</text>';
- for(let y=lo;y<=hi;y+=2)svg+='<text x="'+x(y)+'" y="281" fill="#515560" font-size="12">'+y+'</text>';
- pts.forEach((d,i)=>{const s=r2Score(d);svg+='<a href="dataset.html?id='+encodeURIComponent(d.id)+'"><circle cx="'+(x(d.yr)+(i%5-2)*2)+'" cy="'+yy(s.conf)+'" r="4.5" fill="#0071e3" opacity=".7"><title>'+esc(d.n)+' · '+s.conf.toFixed(1)+'–'+s.upper.toFixed(1)+'</title></circle></a>';});
- document.getElementById('scatterBox').innerHTML=svg+'</svg>';document.getElementById('scNote').textContent=(base.length-pts.length)+' records without a release year omitted from this chart.';
-}
-function updateAir(){updateWeightLabels();renderRank();renderStates();renderScatter();renderTable(sortRows(filtered()));applyColVis();if(typeof GSTATE!=='undefined'&&typeof renderGallery==='function')renderGallery();}
+function renderScatter(){window.PaveYearRefresh?.();}
+function updateAir(){updateWeightLabels();renderRank();renderStates();renderScatter();renderTable(sortRows(filtered()));applyColVis();if(typeof GSTATE!=='undefined'&&typeof renderGallery==='function')renderGallery();if(typeof window!=='undefined')window.PaveResearchRefresh?.();}
 function r2Block(d){return '<p>Open the full dataset page for check states and source evidence.</p>';}
 
 function viewFlag(v,label){ const cls=v==='Yes'?'on':(v==='Partial'?'part':'off'); return '<span class="view-flag '+cls+'">'+label+': '+esc(v||'Unknown')+'</span>'; }
@@ -708,11 +707,11 @@ function galCard(d){
   '<div class="cover"><img src="'+cover.data+'" alt="Sample from '+esc(d.n)+'" loading="lazy">'+
   (d.yr?'<span class="yr-badge">'+d.yr+'</span>':'')+
   '<span class="nimg">'+items.length+' sample'+(items.length>1?'s':'')+(items.some(i=>i.kind==='gif')?' · GIF':'')+'</span></div>'+
-  '<div class="cbody"><h3>'+esc(d.n)+'</h3>'+
+  '<div class="cbody"><h3><a class="record-link" href="dataset.html?id='+encodeURIComponent(d.id)+'">'+esc(d.n)+'</a></h3>'+
   '<div class="meta-chips">'+chips+'</div>'+
   '<div class="hl">'+hl+'</div>'+
   '<div class="src-line"><span>Samples: '+esc(srcDomain(cover.src))+'</span>'+
-  (d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">Dataset ↗</a>':'')+
+  (d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener" aria-label="Provider page for '+esc(d.n)+'">Dataset ↗</a>':'')+
   '</div></div></div>';
 }
 function renderGallery(){
@@ -724,7 +723,6 @@ function renderGallery(){
  document.getElementById('gPageInfo').textContent='Page '+GSTATE.page+' of '+pages+' · '+GAL_PAGE+' per page';
  document.getElementById('galGrid').innerHTML=rows.slice(start,start+GAL_PAGE).map(galCard).join('')
   || '<div style="grid-column:1/-1;color:var(--ink3);font-size:13px;padding:20px;text-align:center">No datasets match the gallery filters.</div>';
- document.querySelectorAll('.dcard[data-o]').forEach(el=>el.addEventListener('click',()=>openSheet(el.dataset.o)));
  // pager: prev, windowed numbers, next
  let btns='<button '+(GSTATE.page===1?'disabled':'')+' data-p="prev">‹</button>';
  const win=[];
@@ -757,6 +755,7 @@ function renderAll(){
  renderTable(sortRows(filtered()));
  if(typeof renderGallery==='function'&&typeof GSTATE!=='undefined'){GSTATE.page=1;renderGallery();}
  applyColVis();
+ if(typeof window!=='undefined')window.PaveResearchRefresh?.();
 }
 initGalleryFilters();
 renderGallery();
@@ -776,15 +775,34 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 
 /* ---------- wiring ---------- */
 const bind=(id,ev,fn)=>document.getElementById(id).addEventListener(ev,fn);
-bind('fQ','input',e=>{state.q=e.target.value;renderTable(sortRows(filtered()));});
-[['tUniq','uniq'],['tMulti','multi'],['tConf','conf']].forEach(([id,k])=>{
- const el=document.getElementById(id);
- el.addEventListener('click',()=>{state[k]=!state[k];el.classList.toggle('on',state[k]);renderAll();});
+bind('fQ','input',e=>{state.q=e.target.value;
+ const u=new URL(location.href);
+ if(state.q.trim())u.searchParams.set('q',state.q);else u.searchParams.delete('q');
+ history.replaceState(history.state,'',u);
+ renderTable(sortRows(filtered()));});
+const registerFilters=[['tUniq','uniq'],['tMulti','multi'],['tConf','conf']];
+function updateRegisterFilters(){
+ for(const [id,k] of registerFilters){
+  const el=document.getElementById(id);
+  el.classList.toggle('on',state[k]);
+  el.setAttribute('aria-pressed',String(state[k]));
+ }
+}
+for(const [id,k] of registerFilters) bind(id,'click',()=>{
+ state[k]=!state[k];
+ if(k==='uniq')state.multi=false;
+ if(k==='multi')state.uniq=false;
+ updateRegisterFilters();
+ renderTable(sortRows(filtered()));
 });
 bind('fReset','click',()=>{
  Object.assign(state,{q:'',uniq:false,multi:false,conf:false});
  document.getElementById('fQ').value='';
- ['tUniq','tMulti','tConf'].forEach(i=>document.getElementById(i).classList.remove('on'));
+ updateRegisterFilters();
+ if(new URLSearchParams(location.search).has('q')){
+  const u=new URL(location.href);u.searchParams.delete('q');
+  history.replaceState(history.state,'',u);
+ }
  gfClearAll();
 });
 document.querySelectorAll('.ms-btn[data-dim]').forEach(b=>b.addEventListener('click',()=>openMS(b.dataset.dim,b)));
@@ -812,7 +830,7 @@ bind('btnCsv','click',()=>{
   return '"'+String(x).replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"';}).join(',')).join('\n');
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));
- a.download='pavedata_atlas_v1.3_filtered.csv';a.click();URL.revokeObjectURL(a.href);
+ a.download='pavedata_atlas_v1.4_filtered.csv';a.click();URL.revokeObjectURL(a.href);
 });
 
 renderAll();

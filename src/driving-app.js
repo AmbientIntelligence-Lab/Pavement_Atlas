@@ -1,3 +1,4 @@
+import {wheelInputs,integrateRide,constantPass} from './ride-core.js';
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -108,7 +109,8 @@ function moveTraffic(dt,phase){
 const descriptions={smooth:'A smooth reference surface. Select a distress to compare the animated vehicle response.',pothole:'A localized depression in the study lane. Displacement sets the example depth; appearance and spring response are illustrative.',cracks:'Three transverse openings create short inputs at the wheel paths. The setting controls example displacement, not crack width or a condition rating.',longitudinal:'An opening parallel to travel in the left wheel path. Steering within the lane changes whether the wheel crosses it; displacement is illustrative.',alligator:'A connected fatigue-crack pattern in the wheel paths. The example rough profile is synthetic, not an observed condition rating.',rutting:'Two long wheel-path depressions. The example profile eases into and out of the rutted section.',patch:'A raised repair patch with an example edge transition. Displacement sets its illustrative height.',raveling:'An example loss of surface aggregate with irregular local roughness. The displacement parameter does not classify real raveling severity.',manhole:'A circular utility cover with an example level difference. Move within the lane to compare crossing and avoiding it.'};
 function disposeGroup(group){while(group.children.length){const child=group.children[0];group.remove(child);child.traverse(o=>{o.geometry?.dispose();for(const m of [o.material].flat().filter(Boolean))m.dispose();});}}
 function buildDistress(){
- disposeGroup(distressGroup);const type=$('distress').value,depth=+$('severity').value/1000;const dark=surfaceMaterial('#30383c'),edge=surfaceMaterial('#4b5051'),patch=surfaceMaterial('#595c5b');
+ disposeGroup(distressGroup);const type=$('distress').value,depth=+$('severity').value/1000;
+ if(model)resetPreview();const dark=surfaceMaterial('#30383c'),edge=surfaceMaterial('#4b5051'),patch=surfaceMaterial('#595c5b');
  $('distress-description').textContent=descriptions[type];$('surface-tag').textContent=$('distress').selectedOptions[0].textContent;$('severity').disabled=type==='smooth';$('severity-label').textContent=type==='smooth'?'Reference':`${Math.round(depth*1000)} mm`;
  if(type==='pothole'){
   const shape=new THREE.Shape();for(let i=0;i<=48;i++){const angle=i*Math.PI/24,r=1+.10*Math.sin(i*2.7)+.045*Math.cos(i*1.2);const x=Math.cos(angle)*1.34*r,y=Math.sin(angle)*1.05*r;i?shape.lineTo(x,y):shape.moveTo(x,y);}const hole=new THREE.Mesh(new THREE.ShapeGeometry(shape),dark);hole.rotation.x=-Math.PI/2;hole.position.set(-31,.021,lane);distressGroup.add(hole);
@@ -130,15 +132,6 @@ function buildDistress(){
  for(const x of [-45,-18]){const cone=new THREE.Mesh(new THREE.ConeGeometry(.15,.5,14),surfaceMaterial('#d8873d'));cone.position.set(x,.28,-6.5);cone.castShadow=true;distressGroup.add(cone);box(distressGroup,[.38,.035,.38],[x,.023,-6.5],surfaceMaterial('#333d43'));}
  dirty=true;
 }
-function roadHeight(x,z){const type=$('distress').value,d=+$('severity').value/1000;if(type==='smooth'||Math.abs(z-lane)>1.75)return 0;
- if(type==='pothole'){const r=Math.sqrt(((x+31)/1.4)**2+((z-lane)/1.15)**2);return r<1?-d*Math.pow(Math.cos(r*Math.PI/2),2):0;}
- if(type==='cracks'){let result=0;for(const at of [-40,-32,-24]){const t=Math.abs(x-at);if(t<.17)result-=d*(1-t/.17);}return result;}
- if(type==='longitudinal'){const envelope=THREE.MathUtils.smoothstep(x,-44,-42)*(1-THREE.MathUtils.smoothstep(x,-21,-18)),offset=Math.abs(z-(lane+.78+Math.sin((x+43)/.48*.89)*.08));return offset<.16?-d*envelope*(1-offset/.16):0;}
- if(type==='alligator'){const envelope=THREE.MathUtils.smoothstep(x,-42,-40)*(1-THREE.MathUtils.smoothstep(x,-25,-23));return -d*.30*envelope*(.5+.5*Math.sin(x*6.8+z*3.7))*(.5+.5*Math.cos(x*2.7-z*4.3));}
- if(type==='raveling'){const envelope=THREE.MathUtils.smoothstep(x,-42,-40)*(1-THREE.MathUtils.smoothstep(x,-25,-23));return d*.30*envelope*(Math.sin(x*12+z*8)+Math.sin(x*7.2-z*5))*.5;}
- if(type==='manhole'){const r=Math.hypot(x+31,z-lane-.78);return r<.77?d*(1-THREE.MathUtils.smoothstep(r,.6,.77)):0;}
- if(type==='rutting'){const envelope=THREE.MathUtils.smoothstep(x,-43,-39)*(1-THREE.MathUtils.smoothstep(x,-23,-19));const wheel=Math.min(Math.abs(z-(lane-.83)),Math.abs(z-(lane+.83)));return wheel<.5?-d*envelope*Math.max(0,1-wheel/.5):0;}
- if(type==='patch')return d*THREE.MathUtils.smoothstep(x,-40.5,-39.5)*(1-THREE.MathUtils.smoothstep(x,-24.5,-23.5));return 0;}
 function makeSketch(){disposeGroup(sketchGroup);if(!model)return;const color='#3a94ba';for(let i=0;i<9;i++){const angle=-.55+i*.1375;addLine([[0,1.5,0],[Math.cos(angle)*16,.08,Math.sin(angle)*16]],color,.012,sketchGroup);}const ring=[];for(let i=0;i<=64;i++){const a=i*Math.PI/32;ring.push([Math.cos(a)*9,.035,Math.sin(a)*9]);}addLine(ring,color,.022,sketchGroup);sketchGroup.visible=$('sensing').checked;}
 function buildWeather(){
  for(const side of [-1,1]){const light=new THREE.SpotLight('#e0efff',0,48,.32,.65,1.4);light.position.set(2.4,.85,side*.64);light.target.position.set(28,.12,side*2.0);headlightGroup.add(light,light.target);headlights.push(light);}
@@ -157,12 +150,13 @@ function animateWeather(){
  if(!rain?.visible)return;rain.position.set(scenario.x,0,scenario.z);for(let i=0;i<rainCount;i++){const x=((i*.618033)%1)*80-28,z=((i*.754877)%1)*52-26,y=((i*.56984)*32-scenario.time*15)%32;const at=i*6;rainPositions[at]=x;rainPositions[at+1]=(y+32)%32;rainPositions[at+2]=z;rainPositions[at+3]=x-.09;rainPositions[at+4]=(y+32)%32-.65;rainPositions[at+5]=z+.035;}rain.geometry.attributes.position.needsUpdate=true;
 }
 function loadVehicle(key,notify=true){
- if(!FLEET[key])return;if(model){scene.remove(model.vehicle);disposeModel(model);}model=createFleetModel(key);model.setOptional(false);model.vehicle.position.set(scenario.x,.025,scenario.z);scene.add(model.vehicle);model.setGhost(scenario.camera==='cabin');
+ if(!Object.hasOwn(FLEET,key))return;if(model){scene.remove(model.vehicle);disposeModel(model);}model=createFleetModel(key);model.setOptional(false);model.vehicle.position.set(scenario.x,.025,scenario.z);scene.add(model.vehicle);model.setGhost(scenario.camera==='cabin');
  $('vehicle').value=key;$('vehicle-title').textContent=model.spec.name;$('vehicle-role').textContent=model.spec.role;$('vehicle-note').textContent=model.spec.note;$('sensor-link').href=`av-model-simulation.html?vehicle=${key}`;showVehicleDatasets($('related-datasets'),key);makeSketch();scenario.body=scenario.bodyVelocity=0;for(const car of traffic){if(car.axis!=='main'||car.dir!==1)continue;const clearance=model.spec.length*.5+5.2,delta=car.p-scenario.x;if(Math.abs(delta)<clearance)car.p=scenario.x+(delta>=0?1:-1)*clearance;}animateWeather();dirty=true;
+ resetPreview();
  if(notify&&embedded)parent.postMessage({type:'atlas-vehicle',vehicle:key},location.origin==='null'?'*':location.origin);
 }
-function reset(approach=false){Object.assign(scenario,{time:0,x:approach?-55:-62,z:lane,speed:0,distance:0,body:0,bodyVelocity:0,accel:0,lap:0});trace=[];traceWindow=[];lastTrace=0;lastUI=0;traffic.forEach((car,i)=>{car.p=car.axis==='cross'?-65+(i-4)*37:[-110,-18,45,110][i];car.speed=0;});model.vehicle.position.set(scenario.x,.025,lane);model.vehicle.rotation.set(0,0,0);if(approach&&$('distress').value==='smooth'){$('distress').value='pothole';buildDistress();}updateCamera(1,true);moveTraffic(0,signalPhase(0));paintSignals(signalPhase(0));animateWeather();updateUI();drawChart();$('trace-status').textContent='Generated with a simplified damped spring response. This is not IRI, a condition rating, or sensor output.';dirty=true;}
-function setRunning(value){scenario.running=value;keys.clear();$('play').textContent=value?'Pause driving':scenario.distance?'Resume driving':'Start driving';$('run-status').textContent=value?'Driving · generated scenario':scenario.distance?'Paused':'Ready to drive';dirty=true;}
+function reset(approach=false){Object.assign(scenario,{time:0,x:approach?-55:-62,z:lane,speed:0,distance:0,body:0,bodyVelocity:0,accel:0,lap:0});trace=[];traceWindow=[];lastTrace=0;lastUI=0;traffic.forEach((car,i)=>{car.p=car.axis==='cross'?-65+(i-4)*37:[-110,-18,45,110][i];car.speed=0;});model.vehicle.position.set(scenario.x,.025,lane);model.vehicle.rotation.set(0,0,0);if(approach&&$('distress').value==='smooth'){$('distress').value='pothole';buildDistress();}updateCamera(1,true);moveTraffic(0,signalPhase(0));paintSignals(signalPhase(0));animateWeather();updateUI();updateTrace();dirty=true;}
+function setRunning(value){if(!renderer&&value)return;if(value&&fixed)selectTrace(false);scenario.running=value;keys.clear();$('play').textContent=value?'Pause driving':scenario.distance?'Resume driving':'Start driving';$('run-status').textContent=value?'Driving · generated scenario':scenario.distance?'Paused':'Ready to drive';dirty=true;}
 function updatePhysics(dt){
  scenario.time+=dt;const phase=signalPhase(scenario.time),stop=stopDistance(scenario.x,1,'main',phase,model.spec.length*.5);let available=stop,desired=$('cruise').checked?+$('target-speed').value/3.6:scenario.speed;
  if(!$('cruise').checked){desired=Math.max(0,scenario.speed+(keys.has('w')||keys.has('arrowup')?2.6:keys.has('s')||keys.has('arrowdown')?-6:-.7)*dt);desired=Math.min(desired,16);}
@@ -175,14 +169,14 @@ function updatePhysics(dt){
  if(scenario.x>220){scenario.x=-150;scenario.lap++;traffic.filter(c=>c.axis==='main'&&c.dir===1&&Math.abs(c.p-scenario.x)<20).forEach(c=>c.p=-100);}
  const steer=(keys.has('a')||keys.has('arrowleft')?1:0)-(keys.has('d')||keys.has('arrowright')?1:0);
  if(steer)scenario.z=THREE.MathUtils.clamp(scenario.z+steer*dt*Math.min(scenario.speed*.25,1.2),lane-.9,lane+.9);else if($('cruise').checked)scenario.z=THREE.MathUtils.damp(scenario.z,lane,1.5,dt);
- const axle=model.spec.length*.30,halfTrack=model.spec.width*.40,front=(roadHeight(scenario.x+axle,scenario.z-halfTrack)+roadHeight(scenario.x+axle,scenario.z+halfTrack))*.5,rear=(roadHeight(scenario.x-axle,scenario.z-halfTrack)+roadHeight(scenario.x-axle,scenario.z+halfTrack))*.5,target=(front+rear)*.5;
- const omega=model.key==='aurora'?7.5:10.5;scenario.accel=omega**2*(target-scenario.body)-2*.72*omega*scenario.bodyVelocity;scenario.bodyVelocity+=scenario.accel*dt;scenario.body+=scenario.bodyVelocity*dt;
+ const {axle,front,rear,target}=wheelInputs(model.spec,$('distress').value,+$('severity').value,scenario.x,scenario.z-lane);
+ integrateRide(scenario,model.key,target,dt);
  model.vehicle.position.set(scenario.x,.028+scenario.body,scenario.z);model.vehicle.rotation.z=THREE.MathUtils.damp(model.vehicle.rotation.z,(front-rear)/(axle*2),6,dt);model.vehicle.rotation.y=THREE.MathUtils.damp(model.vehicle.rotation.y,-steer*.045,5,dt);
- for(const wheel of model.wheels){if(model.key==='cybercab')wheel.rotation.z-=traveled/model.spec.radius;else wheel.rotation.z-=traveled/model.spec.radius;}
+ for(const wheel of model.wheels){wheel.rotation.z-=traveled/model.spec.radius;}
  sketchGroup.position.set(scenario.x,.015,scenario.z);sketchGroup.rotation.y=Math.sin(scenario.time*.45)*.06;
  moveTraffic(dt,phase);paintSignals(phase);
  for(const p of pedestrians){p.group.position.x=p.start+Math.sin(scenario.time*.055+p.phase)*12;p.group.rotation.y=p.speed>0?Math.PI/2:-Math.PI/2;p.legs.forEach((leg,i)=>leg.rotation.x=Math.sin(scenario.time*4+p.phase+i*Math.PI)*.25);}
- if(scenario.time-lastTrace>.05){lastTrace=scenario.time;const row={t:scenario.time,x:scenario.x,speed:scenario.speed,body:scenario.body,accel:scenario.accel,surface:$('distress').value,severity:+$('severity').value,vehicle:model.key,lighting:$('time-of-day').value,weather:$('weather').value};trace.push(row);if(trace.length>18000)trace.shift();traceWindow.push(row);while(traceWindow.length&&traceWindow[0].t<scenario.time-12)traceWindow.shift();}
+ if(scenario.time-lastTrace>=1/60-1e-10){lastTrace=scenario.time;const row={t:scenario.time,front,rear,target,distance:scenario.distance,x:scenario.x,speed:scenario.speed,body:scenario.body,accel:scenario.accel,surface:$('distress').value,severity:+$('severity').value,vehicle:model.key,lighting:$('time-of-day').value,weather:$('weather').value};trace.push(row);if(trace.length>18000)trace.shift();traceWindow.push(row);while(traceWindow.length&&traceWindow[0].t<scenario.time-12)traceWindow.shift();}
  scenario.trafficMessage=stop<35&&phase.main!=='green'?(scenario.speed<.3?'Waiting at the signal':'Approaching a red / amber signal'):following?'Following traffic':Math.abs(scenario.x+31)<16?'Crossing the surface study zone':'Cruising the urban route';
 }
 const desiredCamera=new THREE.Vector3(),lookAt=new THREE.Vector3();
@@ -196,13 +190,105 @@ function updateCamera(dt,snap=false){
 }
 function updateUI(){
  $('hud-speed').textContent=Math.round(scenario.speed*3.6);$('hud-state').textContent=scenario.running?scenario.trafficMessage||'Driving the urban route':'Paused · controls remain available';
- $('body-response').textContent=(scenario.body*1000).toFixed(1);$('vertical-response').textContent=scenario.accel.toFixed(2);$('distance-response').textContent=Math.round(scenario.distance);
+
  const phase=signalPhase(scenario.time);$('signal-label').textContent=`Main road: ${phase.main}`;$('signal-countdown').textContent=`${Math.ceil(phase.remaining)} s`;$('signal-dot').style.background={green:'#248056',amber:'#986710',red:'#b33c35'}[phase.main];
- $('export-run').disabled=trace.length<2;
+ if(!fixed)$('export-run').disabled=trace.length<2;
+}
+const track=$('trace-time'),reducedTrace=matchMedia('(prefers-reduced-motion: reduce)');
+let fixed=true,preview=[],sampleIndex=720,previewID=null,chartPosition=null;
+let series=[];
+const mm=n=>(n*1000).toFixed(2);
+function resetPreview(){
+ stopPreview();
+ preview=constantPass(model.spec,model.key,$('distress').value,+$('severity').value,+$('target-speed').value);
+ if(fixed)updateTrace();
+}
+function stopPreview(){
+ if(previewID!==null)cancelAnimationFrame(previewID);
+ previewID=null;$('play-trace').textContent='Play trace';
+}
+function selectTrace(value){
+ stopPreview();fixed=value;updateTrace();
+}
+function updateTrace(){
+ $('constant-mode').setAttribute('aria-pressed',String(fixed));$('live-mode').setAttribute('aria-pressed',String(!fixed));
+ $('trace-cursor').hidden=!fixed;
+ $('play-trace').hidden=reducedTrace.matches;
+ $('export-run').disabled=fixed?!preview.length:trace.length<2;
+ series=$('front-rear').checked?
+  [['front','Front axle','#7853a2',[6,3]],['rear','Rear axle','#b34b25',[2,3]]]:
+  [['target','Mean road input','#23618c',[6,3]]];
+ series.push(['body','Vehicle body','#007469',[]]);
+ $('trace-legend').innerHTML=series.map(([key,name,color,dash])=>'<span style="--trace-color:'+color+';--trace-style:'+(dash[0]===2?'dotted':dash.length?'dashed':'solid')+'">'+name+'</span>').join('');
+ $('trace-context').textContent=fixed?$('distress').selectedOptions[0].textContent+' · '+$('target-speed').value+' km/h · 120 Hz':'Last 12 seconds · variable speed';
+ $('trace-status').textContent=fixed?'The pass is generated at a constant speed without traffic. Move the time marker to read both curves.':
+  'The live trace uses the driving controls above. Launch or resume the route to collect samples.';
+ drawChart();
+}
+function readTrace(p){
+ $('road-response').textContent=mm(p?.target||0);
+ $('body-response').textContent=mm(p?.body||0);
+ $('vertical-response').textContent=(p?.accel||0).toFixed(2);
+ $('distance-response').textContent=(p?.distance||0).toFixed(1);
+ $('trace-time-label').textContent=(p?.t||0).toFixed(2)+' s';
+ track.value=String(sampleIndex);
+ track.setAttribute('aria-valuetext',(p?.t||0).toFixed(2)+' s, input '+mm(p?.target||0)+' mm, body '+mm(p?.body||0)+' mm');
 }
 function drawChart(){
- const canvas=$('response-chart'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}const ctx=chartContext;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const left=44,right=w-8,top=12,bottom=h-27,range=Math.max(20,...traceWindow.map(p=>Math.abs(p.body*1000)*1.3));const y=v=>(top+bottom)/2-v/range*(bottom-top)/2;
- ctx.font='11px -apple-system, Segoe UI, sans-serif';ctx.fillStyle='#65717c';ctx.strokeStyle='#e4e8eb';ctx.lineWidth=1;for(const value of [-range,0,range]){const at=y(value);ctx.beginPath();ctx.moveTo(left,at);ctx.lineTo(right,at);ctx.stroke();ctx.fillText(`${Math.round(value)}`,3,at+4);}ctx.fillText('mm',3,top-2);ctx.fillText('−12 s',left,bottom+21);ctx.fillText('now',Math.max(left,right-24),bottom+21);ctx.strokeStyle='#167bac';ctx.lineWidth=2;ctx.beginPath();traceWindow.forEach((p,i)=>{const x=left+(p.t-(scenario.time-12))/12*(right-left);i?ctx.lineTo(x,y(p.body*1000)):ctx.moveTo(x,y(p.body*1000));});ctx.stroke();if(!traceWindow.length){ctx.fillStyle='#65717c';ctx.fillText('Start driving to record a generated response.',left+10,(top+bottom)/2-12);}
+ const canvas=$('response-chart'),w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h||!chartContext)return;
+ const dpr=Math.min(devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+ const ctx=chartContext;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const samples=fixed?preview:traceWindow,selected=fixed?preview[sampleIndex]:samples.at(-1);
+ const left=43,right=w-13,top=24,bottom=h-32;
+ const start=fixed?0:scenario.time-12;
+ let maximum=2;
+ for(const v of samples)for(const [key]of series)maximum=Math.max(maximum,Math.abs(v[key]*1000)*1.08);
+ const range=Math.ceil(maximum/(maximum>10?5:1))*(maximum>10?5:1);
+ const y=v=>(top+bottom)/2-v/range*(bottom-top)/2;
+ const x=t=>left+(t-start)/12*(right-left);
+ chartPosition={left,right};
+ ctx.font='12px "Public Sans",Arial,sans-serif';ctx.fillStyle='#536777';ctx.lineWidth=1;
+ ctx.textAlign='left';ctx.fillText('mm',3,12);
+ ctx.textAlign='right';
+ for(const value of [-range,-range/2,0,range/2,range]){
+  const at=y(value);ctx.strokeStyle=value===0?'#9bafbf':'#e1e8ed';
+  ctx.beginPath();ctx.moveTo(left,at);ctx.lineTo(right,at);ctx.stroke();ctx.fillText(String(value),left-8,at+4);
+ }
+ for(let i=0;i<=12;i+=w<430?4:2){
+  const pos=x(start+i);
+  ctx.strokeStyle='#ebeff3';ctx.beginPath();ctx.moveTo(pos,top);ctx.lineTo(pos,bottom);ctx.stroke();
+  ctx.textAlign=i===12?'right':i===0?'left':'center';
+  const text=fixed?i+' s':i===12?'Now':(i-12)+' s';
+  ctx.fillText(text,pos,bottom+21);
+ }
+ for(const [key,,color,dash]of series){
+  ctx.strokeStyle=color;ctx.lineJoin='round';ctx.lineWidth=key==='body'?2.5:1.85;ctx.setLineDash(dash);ctx.beginPath();
+  samples.forEach((v,i)=>{const px=x(v.t),py=y(v[key]*1000);if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py);});ctx.stroke();
+ }
+ ctx.setLineDash([]);
+ if(selected){
+  const pos=x(selected.t);
+  ctx.strokeStyle='#596d80';ctx.lineWidth=1.25;ctx.beginPath();ctx.moveTo(pos,top);ctx.lineTo(pos,bottom);ctx.stroke();
+  for(const [key,,color]of series){
+   ctx.fillStyle=color;ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.beginPath();
+   ctx.arc(pos,y(selected[key]*1000),4.3,0,Math.PI*2);ctx.fill();ctx.stroke();
+  }
+ }else{
+  ctx.fillStyle='#435969';ctx.textAlign='left';ctx.fillText('Start driving to record a trace.',left+5,(top+bottom)/2-14,right-left-7);
+ }
+ readTrace(selected);
+}
+function exportTrace(){
+ const values=fixed?preview:trace;
+ if(!values.length)return;
+ const columns='basis,mode,vehicle,surface,lighting,weather,example_displacement_mm,time_s,route_x_m,distance_m,speed_m_s,front_input_mm,rear_input_mm,mean_input_mm,body_displacement_m,vertical_acceleration_m_s2';
+ const mode=fixed?'constant':'live';
+ const csv=[columns,...values.map(p=>['illustrative_simulation',mode,p.vehicle,p.surface,p.lighting,p.weather,p.surface==='smooth'?0:p.severity,p.t.toFixed(6),p.x.toFixed(6),p.distance.toFixed(6),p.speed.toFixed(6),(p.front*1000).toFixed(6),(p.rear*1000).toFixed(6),(p.target*1000).toFixed(6),p.body.toFixed(9),p.accel.toFixed(6)].join(','))].join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download='pavedata-generated-'+mode+'-'+model.key+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('trace-status').textContent='Saved '+values.length+' generated samples. Keep these separate from measured data.';
 }
 try{
  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));$('drive-viewport').prepend(renderer.domElement);sun=setSceneLighting(scene,renderer,{urban:true});const environment=new RoomEnvironment(),pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(environment,.05).texture;environment.dispose();pm.dispose();buildStreet();buildTraffic();buildWeather();$('drive-loading').hidden=true;
@@ -210,22 +296,50 @@ try{
 }catch(error){$('drive-loading').textContent='This scene needs WebGL 2 and browser hardware acceleration. You can still select vehicles and browse their datasets below.';$('play').disabled=true;$('approach').disabled=true;$('sensing').disabled=true;document.querySelectorAll('[data-camera],[data-key]').forEach(b=>b.disabled=true);}
 $('vehicle').innerHTML=Object.entries(FLEET).map(([key,spec])=>`<option value="${key}">${spec.name}</option>`).join('');
 $('vehicle').onchange=()=>{loadVehicle($('vehicle').value);updateCamera(1,true);};
-$('target-speed').oninput=()=>{$('speed-label').textContent=`${$('target-speed').value} km/h`;};
+$('target-speed').oninput=()=>{$('speed-label').textContent=`${$('target-speed').value} km/h`;resetPreview();};
 $('distress').onchange=buildDistress;$('severity').oninput=buildDistress;
-$('weather').onchange=updateWeather;$('time-of-day').onchange=updateWeather;
+if(renderer){$('weather').onchange=updateWeather;$('time-of-day').onchange=updateWeather;}
+else{for(const id of ['weather','time-of-day','cruise','live-mode'])$(id).disabled=true;}
 $('play').onclick=()=>setRunning(!scenario.running);$('reset').onclick=()=>{setRunning(false);reset();};$('approach').onclick=()=>{reset(true);$('cruise').checked=true;setRunning(true);};
 $('sensing').onchange=()=>{sketchGroup.visible=$('sensing').checked;dirty=true;};
 document.querySelectorAll('[data-camera]').forEach(button=>button.onclick=()=>{scenario.camera=button.dataset.camera;document.querySelectorAll('[data-camera]').forEach(b=>b.setAttribute('aria-pressed',b===button));model.setGhost(scenario.camera==='cabin');updateCamera(1,true);dirty=true;});
 function keyDown(event){const k=event.key.toLowerCase();if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' ','r'].includes(k))return;event.preventDefault();if(k===' '){if(!event.repeat)setRunning(!scenario.running);return;}if(k==='r'){reset();return;}if(k==='w'||k==='arrowup'){$('cruise').checked=false;if(!scenario.running)setRunning(true);}keys.add(k);}
 $('drive-viewport').addEventListener('keydown',keyDown);window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
 document.querySelectorAll('[data-key]').forEach(button=>{button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);if(button.dataset.key==='w'){$('cruise').checked=false;if(!scenario.running)setRunning(true);}keys.add(button.dataset.key);button.setAttribute('aria-pressed','true');});const release=()=>{keys.delete(button.dataset.key);button.setAttribute('aria-pressed','false');};button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);button.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(button.dataset.key==='w'){$('cruise').checked=false;if(!scenario.running)setRunning(true);}keys.add(button.dataset.key);}});button.addEventListener('keyup',release);});
-$('export-run').onclick=()=>{const header='Generated illustrative simulation; not measured pavement or sensor data\nvehicle,surface,lighting,weather,example_displacement_mm,time_s,route_x_m,speed_m_s,body_displacement_m,vertical_acceleration_m_s2\n';const csv=header+trace.map(p=>[p.vehicle,p.surface,p.lighting,p.weather,p.surface==='smooth'?0:p.severity,p.t.toFixed(3),p.x.toFixed(3),p.speed.toFixed(3),p.body.toFixed(6),p.accel.toFixed(6)].join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`pavedata-generated-${model.key}-trace.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('trace-status').textContent=`Exported ${trace.length} generated samples. The CSV is illustrative and must not be treated as field measurements.`;};
-window.addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='atlas-vehicle'||e.origin!==location.origin&&e.origin!=='null')return;if(e.data.vehicle!==model?.key)loadVehicle(e.data.vehicle,false);});
-document.addEventListener('visibilitychange',()=>{keys.clear();clock.getDelta();});
+$('export-run').onclick=exportTrace;
+$('constant-mode').onclick=()=>selectTrace(true);
+$('live-mode').onclick=()=>selectTrace(false);
+$('front-rear').onchange=updateTrace;
+track.oninput=()=>{stopPreview();sampleIndex=+track.value;drawChart();};
+$('response-chart').onclick=e=>{
+ if(!fixed||!chartPosition)return;
+ stopPreview();
+ const {left,right}=chartPosition,pos=e.clientX-e.currentTarget.getBoundingClientRect().left;
+ sampleIndex=THREE.MathUtils.clamp(Math.round((pos-left)/(right-left)*(preview.length-1)),0,preview.length-1);
+ drawChart();
+};
+$('play-trace').onclick=()=>{
+ if(previewID!==null){stopPreview();return;}
+ if(sampleIndex>=preview.length-1||sampleIndex===720)sampleIndex=0;
+ const zero=performance.now()-sampleIndex/120*1000;
+ function tick(t){
+  sampleIndex=Math.min(preview.length-1,Math.max(0,Math.round((t-zero)/1000*120)));
+  drawChart();
+  if(sampleIndex===preview.length-1||document.hidden||reducedTrace.matches)stopPreview();
+  else previewID=requestAnimationFrame(tick);
+ }
+ $('play-trace').textContent='Pause trace';previewID=requestAnimationFrame(tick);
+};
+reducedTrace.addEventListener('change',()=>{stopPreview();updateTrace();});
+new ResizeObserver(()=>drawChart()).observe($('response-chart'));
+window.addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='atlas-vehicle'||e.origin!==location.origin&&e.origin!=='null')return;if(e.data.vehicle!==model?.key){loadVehicle(e.data.vehicle,false);updateCamera(1,true);}});
+document.addEventListener('visibilitychange',()=>{keys.clear();clock.getDelta();if(document.hidden)stopPreview();});
+let chartVisible=false;
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;clock.getDelta();}).observe($('drive-viewport'));
+new IntersectionObserver(entries=>{chartVisible=entries[0].isIntersecting;if(!chartVisible)stopPreview();clock.getDelta();}).observe($('response-chart'));
 const resize=()=>{const w=$('drive-viewport').clientWidth,h=$('drive-viewport').clientHeight;if(renderer){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}drawChart();dirty=true;};new ResizeObserver(resize).observe($('drive-viewport'));
 if(embedded)new ResizeObserver(()=>parent.postMessage({type:'atlas-driving-height',height:Math.ceil(document.documentElement.getBoundingClientRect().height)},location.origin==='null'?'*':location.origin)).observe(document.body);
-loadVehicle(FLEET[params.get('vehicle')]?params.get('vehicle'):'waymo',false);buildDistress();reset();resize();paintSignals(signalPhase(0));
+loadVehicle(Object.hasOwn(FLEET,params.get('vehicle'))?params.get('vehicle'):'waymo',false);buildDistress();reset();resize();paintSignals(signalPhase(0));
 if(reduced)$('run-status').textContent='Ready · motion starts only when requested';
-function frame(){requestAnimationFrame(frame);const delta=Math.min(clock.getDelta(),.05);if(!renderer||!visible||document.hidden)return;if(scenario.running){let remaining=delta;while(remaining>0){const step=Math.min(remaining,1/120);updatePhysics(step);remaining-=step;}updateCamera(delta);animateWeather();dirty=true;}if(scenario.time-lastUI>.1||dirty&&!scenario.running){lastUI=scenario.time;updateUI();drawChart();}if(dirty){renderer.render(scene,camera);dirty=false;}}
+function frame(){requestAnimationFrame(frame);const delta=Math.min(clock.getDelta(),.05);if(!renderer||(!visible&&(fixed||!chartVisible))||document.hidden)return;if(scenario.running){let remaining=delta;while(remaining>0){const step=Math.min(remaining,1/120);updatePhysics(step);remaining-=step;}updateCamera(delta);animateWeather();dirty=true;}if(scenario.time-lastUI>.1||dirty&&!scenario.running){lastUI=scenario.time;updateUI();if(!fixed)drawChart();}if(dirty&&visible){renderer.render(scene,camera);dirty=false;}}
 requestAnimationFrame(frame);

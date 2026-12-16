@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore ideal pavement camera geometry and see how tilt, height, speed and frame rate change ground sampling and overlap.">
+<title>Camera footprint and sampling · PaveData Atlas 1.4</title>
+<link rel="preload" href="assets/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/lab.css">
+<link rel="stylesheet" href="src/research.css">
+<link rel="stylesheet" href="src/capture.css">
+</head>
+<body class="research-page capture-page">
+<a class="skip-link" href="#workspace">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+ <a class="brand" href="index.html" aria-label="PaveData Atlas 1.4 home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 8 4h8l5 16M12 7v2m0 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PaveData Atlas <span class="edition">1.4</span></a>
+ <button class="atlas-menu-toggle" id="atlasMenu" aria-controls="atlasLinks" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Menu</button>
+ <div class="nav-links" id="atlasLinks">
+  <details><summary>Datasets</summary><div>
+   <a href="index.html#register">Dataset register</a><a href="index.html#gallery">Image gallery</a><a href="index.html#filters" id="navFilters">Global filters</a><a href="index.html#readiness">Evidence screening</a>
+  </div></details>
+  <details><summary>Explore</summary><div>
+   <a href="index.html#geo">World map</a><a href="index.html#modal">Sensor modalities</a><a href="index.html#ann">Annotations</a><a href="index.html#acq">Acquisition</a><a href="index.html#viewpoint">Camera viewpoint</a><a href="index.html#tasks">AI tasks</a><a href="index.html#distress">Distress types</a>
+  </div></details>
+  <a href="index.html#findings">Findings</a>
+  <details><summary>Evaluation</summary><div>
+   <a href="evaluation.html">Task and model guide</a><a href="evaluation.html#cases">Release checks</a><a href="profile.html">Metadata profile</a><a href="methods.html">Methods and sources</a><a href="research/PaveData-1.4.zip" download>Research kit (ZIP)</a>
+  </div></details>
+  <details><summary>Vehicles</summary><div>
+   <a href="index.html#av-models">Sensor explorer</a><a href="index.html#drive">Driving simulator</a><a href="capture.html">Camera geometry</a><a href="methods.html#vehicles">3D model sources</a>
+  </div></details>
+  <a href="guide.html">Guide</a>
+  <a class="atlas-contribute" href="submit.html">Contribute</a>
+ </div>
+</div></nav>
+<main id="workspace">
+<header class="lab-intro">
+ <div><h1>Camera footprint and sampling</h1>
+ <p>How much pavement appears twice in consecutive frames? Adjust a hypothetical camera above a flat road and inspect how much ground a pixel represents at different image rows.</p></div>
+ <a class="a-action" href="av-model-simulation.html?vehicle=lab">View a survey vehicle</a>
+</header>
+<div class="lab-jumps"><a href="#geometry">Frame overlap</a><a href="#sampling">Pixel scale</a><a href="#assumptions">Geometry and limits</a><a href="profile.html?example=patch">Record a capture</a></div>
+<section class="lab-section lab-surface" id="geometry">
+ <div class="camera-menu"><h2>One step between frames</h2>
+  <div class="lab-actions" role="group" aria-label="Example camera settings">
+   <button type="button" class="a-action" data-setting="survey">Downward</button>
+   <button type="button" class="a-action" data-setting="oblique">Oblique</button>
+   <button type="button" class="a-action" data-setting="sparse">Sparse frames</button>
+  </div>
+ </div>
+ <p class="sim-note">Synthetic illustration. The presets are teaching examples. They do not describe a particular camera or vehicle.</p>
+ <div class="camera-work">
+  <div id="captureOptions">
+   <label for="mount">Height above pavement <output id="mountValue" for="mount"></output></label>
+   <input type="range" id="mount" min="0.5" max="4" step="0.1" value="2">
+   <label for="pitch">Pitch below horizontal <output id="pitchValue" for="pitch"></output></label>
+   <input type="range" id="pitch" min="29" max="90" step="1" value="54" aria-describedby="minAngle">
+   <small id="minAngle"></small>
+   <label for="angle">Horizontal field of view <output id="angleValue" for="angle"></output></label>
+   <input type="range" id="angle" min="30" max="105" step="1" value="76">
+   <label class="lab-select"><span>Image size (pixels)</span><select id="pixelSize">
+    <option value="1280">1280 × 720</option><option value="1920" selected>1920 × 1080</option><option value="3840">3840 × 2160</option></select></label>
+   <label for="speed">Travel speed <output id="speedValue" for="speed"></output></label>
+   <input type="range" id="speed" min="0" max="110" step="1" value="36">
+   <label for="rate">Frame rate <output id="rateValue" for="rate"></output></label>
+   <input type="range" id="rate" min="1" max="60" step="1" value="10">
+   <label for="shutter">Exposure duration <output id="shutterValue" for="shutter"></output></label>
+   <input type="range" id="shutter" min="0.1" max="8" step="0.1" value="0.5">
+  </div>
+  <div class="footprint-detail">
+   <div id="captureMetrics" role="status"></div>
+   <div id="footprint"></div>
+   <div class="frame-legend"><span>First frame</span><span>Next frame</span><span>Shared area</span></div>
+   <p id="overlapStory"></p>
+   <div class="lab-actions"><button class="a-action" type="button" id="runFrame">Replay one step</button>
+    <button class="a-action" type="button" id="linkCapture">Copy settings link</button>
+    <button class="a-action" type="button" id="svgCapture">Save diagram</button>
+   </div>
+   <div class="lab-message" id="captureMessage" role="status"></div>
+  </div>
+ </div>
+</section>
+<section class="lab-section" id="sampling">
+ <h2>What does one pixel cover?</h2>
+ <p>Choose an image row or select the graph. The corresponding line appears in the first footprint above. Values apply at the image center column and use a distortion-free pinhole model.</p>
+ <div class="scale-work lab-surface">
+  <div><div id="scaleGraph"></div>
+  <label for="sampleRow">Position from top <output id="rowOutput" for="sampleRow"></output></label>
+  <input type="range" id="sampleRow" min="0" max="100" step="1" value="50"></div>
+  <div><h3 id="rowName">At the selected row</h3><dl class="lab-pairs" id="rowResults" aria-live="polite"></dl><p id="motionNote"></p></div>
+ </div>
+ <div class="lab-actions"><button class="a-action primary" type="button" id="saveSample">Save 101 samples (CSV)</button><button class="a-action" type="button" id="svgSampling">Save scale graph</button></div>
+ <details class="research-table" id="sampleData"><summary>View the sampling table</summary><div id="sampleTable"></div></details>
+</section>
+<section class="lab-section" id="assumptions">
+ <h2>Geometry and limits</h2>
+ <p>Assume a centered pinhole camera, square pixels, a horizontal road plane, steady forward translation, fixed pitch and no yaw or roll. Coordinates increase along the road and toward the bottom of the image. A pitch of 90° looks straight down. The lower limit keeps the top ray at least 5° below the horizon.</p>
+ <p>With height <i>h</i>, pitch <i>θ</i>, image width <i>W</i>, row count <i>H</i> and horizontal field of view <i>α</i>, the focal length in pixels is <i>f = W / (2 tan(α/2))</i>. At a continuous row fraction <i>t</i>, set <i>v = (t − 0.5)H / f</i> and <i>D = sin θ + v cos θ</i>. Intersect the center ray with the road to get the forward distance <i>X = h(cos θ − v sin θ) / D</i>. Negative X lies behind the mounting point.</p>
+ <p>The two local ground spacings are <i>h / (fD)</i> across and <i>h / (fD²)</i> along travel, in metres per pixel. The diagram uses the continuous image edges. Consecutive frames shift by speed divided by frame rate. Shared area is the intersection of the two ground trapezoids, divided by the area of one frame.</p>
+ <p>Motion in pixels is a first-order estimate from travel during one exposure divided by local along-road spacing. Lens distortion, vibration, rolling shutter, lighting, perspective away from the center column and nonplanar pavement change the result. Field measurements need calibration and independent reference observations. These calculations supply no detection or severity threshold.</p>
+ <p>See the <a href="https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html">OpenCV camera model and calibration reference</a>, the <a href="https://carla.readthedocs.io/en/latest/ref_sensors/">CARLA sensor reference</a> and the <a href="evaluation.html?task=distress">distress measurement protocol</a>. The equations here describe the Atlas teaching model.</p>
+</section>
+</main>
+<footer class="lab-footer"><div><a href="index.html">PaveData Atlas 1.4</a><a href="index.html#register">Register</a><a href="index.html#findings">Findings</a><a href="evaluation.html">Evaluation</a><a href="profile.html">Metadata</a><a href="methods.html">Sources</a><a href="research/PaveData-1.4.zip" download>Research kit</a><a href="https://github.com/AmbientIntelligence-Lab/Pavement_Atlas">GitHub</a></div></footer>
+<script src="data/study.js"></script>
+<script src="src/evidence-core.js"></script>
+<script src="src/research-ui.js"></script>
+<script src="src/figures.js"></script>
+<script src="src/camera-core.js"></script>
+<script src="src/capture.js"></script>
+</body></html>

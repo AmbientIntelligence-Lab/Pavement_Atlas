@@ -1,0 +1,113 @@
+.planner{display:grid;grid-template-columns:248px minmax(0,1fr);align-items:start;gap:clamp(20px,3vw,44px);margin-top:32px}
+.tasks-nav{position:sticky;top:82px}
+.tasks-nav .lab-select{display:none}
+#taskChoices{display:flex;flex-direction:column;gap:3px}
+#taskChoices button{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:6px;color:var(--ink2);border:none;padding:11px 14px;background:transparent;border-radius:8px;font-size:14px;line-height:1.4;font-weight:510}
+#taskChoices button svg{opacity:0}
+#taskChoices button:hover{color:var(--tone);background:#ecf2f6}
+#taskChoices button[aria-pressed=true]{background:#deecf9;color:#084e89;font-weight:660}
+#taskChoices button[aria-pressed=true] svg{opacity:1}
+#planArea h2{max-width:44ch;font-size:clamp(23px,2.45vw,30px)}
+.plan-fields{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:32px;margin-top:16px}
+.plan-fields .lab-pairs{align-content:start}
+.plan-fields .lab-pairs>div{grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:14px}
+.plan-fields .lab-pairs>div:last-child{border:0}
+.plan-fields dt{font-weight:520}
+.plan-steps{border-top:1px solid var(--rule);margin-top:13px;padding-top:23px}
+.plan-steps h3{font-size:17px}
+.plan-steps p+h3{margin-top:20px}
+#planArea .plan-links{display:flex;gap:8px 23px;flex-wrap:wrap;margin-top:18px;font-size:14px;font-weight:560}
+#planArea .lab-actions{margin-top:25px}
+.case-work{margin:22px 0 14px}
+#caseControls{margin:0 0 25px;padding-bottom:22px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1.12fr 2fr 1fr}
+.case-top{display:flex;justify-content:space-between;align-items:flex-start;gap:22px}
+.case-top h3{font-size:clamp(19px,2vw,24px);text-wrap:pretty}
+.case-top h3 a{color:var(--navy)}
+.case-top p{font-size:14px;overflow-wrap:anywhere}
+.case-top .lab-status{font-size:16px;font-weight:645;padding:8px 14px}
+#gateFlow{display:grid;grid-template-columns:repeat(var(--gates),minmax(0,1fr));gap:24px;margin:25px 0 16px}
+#gateFlow button{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:13px 8px;border:1px solid var(--rule);background:#fff;border-radius:10px;font-size:14px;font-weight:610;letter-spacing:-.012em;min-width:0}
+#gateFlow button:hover{border-color:#8ca7bf}
+#gateFlow button[aria-pressed=true]{background:#f4f9fc;border-color:var(--tone)}
+#gateFlow button:not(:last-child)::after{content:'';width:20px;height:12px;position:absolute;top:calc(50% - 6px);right:-23px;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 20 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6h15m-4-4 4 4-4 4' stroke='%23758ca2' stroke-width='1.5' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E")}
+#gateInfo{background:#eff5fa;border-radius:9px;padding:15px 18px}
+#gateInfo p{font-size:14px;color:#2e4e66;max-width:100%}
+#gateInfo strong{color:var(--navy)}
+.decision-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px 44px;margin:25px 0}
+.decision-pair h3{font-size:18px}
+.decision-pair .threshold,#caseDetails .source-limits{color:var(--ink3);font-size:14px}
+#caseDetails{margin-bottom:18px}
+#moduleDetails{border-bottom:1px solid var(--rule)}
+#moduleBody{padding:6px 0 20px}
+#moduleBody p{font-size:14px}
+.module-line{display:grid;grid-template-columns:144px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--grid);font-size:14px}
+.module-line p{margin-top:3px}
+.module-line:first-of-type{margin-top:15px}
+.lab-section .case-spec{max-width:94ch;font-size:14px;margin-top:17px}
+#modelList{margin:24px 0 18px;border-top:1px solid var(--rule)}
+.model-row{display:grid;grid-template-columns:minmax(180px,26%) minmax(0,1fr);gap:12px 38px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.model-row h3{font-size:18px;letter-spacing:-.012em}
+.model-row svg,.case-top a svg{margin-left:3px}
+.model-version{font-size:13px;color:var(--ink3);margin-top:8px}
+.model-row p{max-width:82ch}
+.model-row p+p{margin-top:7px}
+.model-row b{font-weight:640}
+.assessment-toolbar{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:22px 0 17px;flex-wrap:wrap}
+.assessment-toolbar .research-controls{margin:0}
+#listStats{font-size:14px;color:var(--ink2);margin:8px 0 15px}
+#allCases{background:white;padding:0 23px;border-radius:14px}
+#allCases a.case-row{display:grid;grid-template-columns:45px minmax(0,2fr) minmax(140px,1fr) 100px 20px;align-items:center;gap:20px;padding:15px 0;line-height:1.5;font-size:14px;color:var(--ink2);border-bottom:1px solid var(--grid)}
+#allCases .case-row span:nth-child(2){color:var(--navy)}
+#allCases .case-row b{font-weight:630}
+#allCases .case-row:last-child{border:0}
+#allCases .case-row:hover{text-decoration:none}
+#allCases .case-row:hover span:nth-child(2){color:var(--tone);text-decoration:underline}
+#allCases .case-row svg{color:var(--tone)}
+#allCases .empty-note{padding-block:16px}
+@media(max-width:1050px){
+  .plan-fields .lab-pairs>div{grid-template-columns:1fr;gap:4px}
+  .plan-fields dt{font-size:13px}
+  .planner{grid-template-columns:220px minmax(0,1fr)}
+  #gateFlow button{font-size:13px}
+  #gateFlow button .lab-status{font-size:12px}
+  #caseControls{grid-template-columns:1fr 1fr}
+  #caseControls label:nth-child(2){order:3;grid-column:1/-1}
+}
+@media(max-width:900px){
+  .planner{display:block}
+  .tasks-nav{position:static}
+  #taskChoices{display:none}
+  .tasks-nav .lab-select{display:grid;margin-bottom:16px}
+  .tasks-nav select{font-size:16px}
+  #gateFlow{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  #gateFlow button:not(:last-child)::after{display:none}
+  .decision-pair{gap:18px 28px}
+  #allCases{padding:0 18px}
+  #allCases a.case-row{grid-template-columns:34px minmax(0,2fr) minmax(128px,1fr) 83px;gap:10px}
+  #allCases .case-row svg{display:none}
+}
+@media(max-width:650px){
+  .planner{margin-top:22px}
+  .plan-fields,.decision-pair,.model-row{grid-template-columns:1fr;gap:0}
+  .plan-fields .lab-pairs>div{padding-block:10px}
+  .plan-fields .lab-pairs:first-child>div:last-child{border-bottom:1px solid var(--grid)}
+  #planArea .lab-actions button,#planArea .lab-actions a,.case-work .lab-actions .a-action{flex:auto;padding-inline:9px}
+  .model-row{gap:16px}
+  .decision-pair{gap:19px}
+  .case-top{flex-direction:column;gap:10px}
+  .case-top .lab-status{font-size:14px}
+  #caseControls{grid-template-columns:minmax(0,1fr)}
+  #caseControls label:nth-child(2){order:initial}
+  #gateFlow{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:13px}
+  #gateFlow button{font-size:12.5px;padding:10px 6px}
+  #gateFlow button .lab-status{font-size:12px}
+  .module-line{display:block}
+  .module-line>div+div{margin-top:8px}
+  #allCases a.case-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 12px}
+  #allCases .case-row span:first-child{font-size:13px}
+  #allCases .case-row>span:nth-child(2){grid-column:1/-1;grid-row:2}
+  #allCases .case-row>span:nth-child(3){grid-column:1/-1;grid-row:3;font-size:13px}
+  #allCases .case-row>span:nth-child(4){grid-column:2;grid-row:1}
+  #gateInfo{padding:13px}
+  .lab-section .lab-actions .a-action{font-size:13px}
+}

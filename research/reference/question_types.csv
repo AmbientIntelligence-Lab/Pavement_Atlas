@@ -1,0 +1,53 @@
+kind,code,question_type,templates,images,turns,pixel_tokens,ratio_tokens,metric_tokens
+correction,L,location,4,447,556,3,0,0
+correction,M,morphology or distribution,1,158,170,0,0,0
+correction,Q,other or mixed scale,2,225,254,68,87,0
+correction,R,relative coverage,3,249,272,41,95,0
+correction,S,severity,1,210,216,0,0,0
+correction,X,pixel dimension or area,9,444,543,320,0,0
+correction,all,all,20,746,2011,432,182,0
+multi_turn,A,maintenance,6,527,997,0,0,0
+multi_turn,B,severity and maintenance,4,733,1604,0,1,0
+multi_turn,C,category,9,763,2601,0,0,0
+multi_turn,F,visual interference,2,280,492,0,0,0
+multi_turn,G,scene description,6,671,1127,0,0,0
+multi_turn,K,multiplicity,4,476,890,0,0,0
+multi_turn,L,location,10,763,2601,3,0,0
+multi_turn,M,morphology or distribution,7,611,1492,0,0,0
+multi_turn,O,co-occurrence,2,196,398,0,0,0
+multi_turn,P,presence,17,763,3917,0,0,0
+multi_turn,Q,other or mixed scale,2,713,1285,434,929,0
+multi_turn,R,relative coverage,6,518,918,0,509,0
+multi_turn,S,severity,6,527,997,0,0,0
+multi_turn,X,pixel dimension or area,10,476,2178,1147,0,0
+multi_turn,all,all,91,763,21497,1584,1439,0
+pooled,A,maintenance,23,774,1801,6,0,0
+pooled,B,severity and maintenance,8,764,1949,2,1,0
+pooled,C,category,33,899,3800,0,0,0
+pooled,F,visual interference,7,318,657,0,0,0
+pooled,G,scene description,26,830,1851,0,0,0
+pooled,K,multiplicity,14,552,1247,0,0,0
+pooled,L,location,36,910,4396,18,1,0
+pooled,M,morphology or distribution,23,768,2288,0,0,0
+pooled,O,co-occurrence,7,238,603,0,0,0
+pooled,P,presence,52,942,5893,0,0,0
+pooled,Q,other or mixed scale,8,783,1977,779,1420,0
+pooled,R,relative coverage,21,736,1775,148,1067,0
+pooled,S,severity,25,796,1933,0,0,0
+pooled,X,pixel dimension or area,39,778,3698,2158,0,0
+pooled,all,all,322,976,33868,3111,2489,0
+single_turn,A,maintenance,17,448,804,6,0,0
+single_turn,B,severity and maintenance,4,277,345,2,0,0
+single_turn,C,category,24,592,1199,0,0,0
+single_turn,F,visual interference,5,109,165,0,0,0
+single_turn,G,scene description,20,436,724,0,0,0
+single_turn,K,multiplicity,10,228,357,0,0,0
+single_turn,L,location,24,634,1239,12,1,0
+single_turn,M,morphology or distribution,16,362,626,0,0,0
+single_turn,O,co-occurrence,5,139,205,0,0,0
+single_turn,P,presence,35,751,1976,0,0,0
+single_turn,Q,other or mixed scale,5,314,438,277,404,0
+single_turn,R,relative coverage,14,337,585,107,463,0
+single_turn,S,severity,20,429,720,0,0,0
+single_turn,X,pixel dimension or area,25,438,977,691,0,0
+single_turn,all,all,224,835,10360,1095,868,0

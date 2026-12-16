@@ -1,5 +1,16 @@
 # Credits and third-party content
 
+## Research and interface additions in 1.4
+
+The [source and reuse statement](research/SOURCES.md) identifies provider materials and transformations, including the CC BY-NC-SA 4.0 PaveBench derivatives, RSCD provider restrictions, CC BY 4.0 drive prediction aggregates and US DOT roadway events. Refer to it before redistributing data or analytical figures. The ZIP supplies compact inputs, examples and code. It excludes full image collections and raw dialogue text. The research snapshot and suggested checks were developed with AI assistance. Independent assessment is outstanding.
+
+[Public Sans](https://github.com/uswds/public-sans) is served locally as a [Latin variable WOFF2](https://fonts.gstatic.com/s/publicsans/v21/ijwRs572Xtc6ZYQws9YVwnNGfJ4.woff2) under the [upstream notices](licenses/Public-Sans.md). It builds on Libre Franklin. The Latin file's SHA-256 is 5ed4d31c988e73b258894244f209069ebe77dc7e564861954b21198b6de90d68.
+
+The [interactive design bibliography](methods.html#graphics) cites Distill, Heer and Robertson, D3, Observable Plot, Vega-Lite and Our World in Data. The [vehicle resource guide](methods.html#vehicles) lists alternative models, rendering examples and simulator documentation. These links supply references. The new plots, animation logic, overlap diagrams and camera geometry implementation were created for this edition. No third-party chart service or alternative vehicle model is embedded.
+
+The [model index](research/reference/models.json) links 19 model, software and study references. The index includes 11 fixed repository revisions. Model weights and implementations remain with the original providers.
+
+
 ## three.js
 
 Version r128, MIT license. Copyright 2010-2021 Three.js Authors. https://threejs.org — https://github.com/mrdoob/three.js/blob/r128/LICENSE
@@ -101,4 +112,4 @@ Catalog metadata and selection rules were imported from the user-supplied **Comp
 
 [OpenConstruction's dataset directory](https://www.openconstruction.org/dataset.html), [detail-page example](https://www.openconstruction.org/datasets/detail.html?id=camhighways) and [schema reference](https://www.openconstruction.org/schema.html) informed the emphasis on source provenance, access information and structured metadata. The Atlas pages, layout and interactions are independently implemented. The submission schema also refers to [Schema.org Dataset](https://schema.org/Dataset); this does not imply full equivalence between all Atlas fields and Schema.org properties.
 
-The contribution XLSX writer, form, validation flow and Google Apps Script receiver were written for this update. The receiver uses the documented Google Apps Script and Drive APIs; no third-party email credentials or libraries are distributed in the browser. The site uses system fonts and authored SVG interface icons.
+The contribution XLSX writer, form, validation flow and Google Apps Script receiver were written for this update. The receiver uses the documented Google Apps Script and Drive APIs; no third-party email credentials or libraries are distributed in the browser. The interface includes authored SVG icons and system font fallbacks.

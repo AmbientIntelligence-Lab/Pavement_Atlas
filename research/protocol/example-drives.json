@@ -1,0 +1,209 @@
+{
+  "profile": "1.4",
+  "example": false,
+  "sources": [
+    {
+      "id": "manifest",
+      "url": "https://doi.org/10.5281/zenodo.24526637",
+      "locator": "Taher, Kadhem and Naser (2026) v5, manifest_with_split_v3.csv. Linked pairs in split script. Adapted to metadata only.",
+      "checked": "2026-12-16T06:05:00Z",
+      "sha256": "04e9fb6d530dc765d856349dea01bdeb910d2412e6d207c37ce75f2a17d52ee5",
+      "basis": "manifest",
+      "reviewer_role": "software"
+    }
+  ],
+  "findings": [],
+  "releases": [
+    {
+      "id": "drives",
+      "family": "Taher et al. road damage crops",
+      "distribution": "https://doi.org/10.5281/zenodo.24526637",
+      "version": "v5, v3 core",
+      "lineage": [],
+      "counts": [
+        {
+          "id": "manifest-count",
+          "unit": "object crops",
+          "count": 21041,
+          "subset": "full manifest",
+          "kind": "listed",
+          "basis": "manifest"
+        }
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "license_scope": "CC BY 4.0, Zenodo declaration. Confirm upstream imagery rights independently.",
+      "retrieval": "manifest",
+      "manifest_sha256": "04e9fb6d530dc765d856349dea01bdeb910d2412e6d207c37ce75f2a17d52ee5"
+    }
+  ],
+  "captures": [
+    {
+      "id": "frame-1-320",
+      "release": "drives",
+      "platform": "not resolved in this extraction",
+      "sensor": "camera",
+      "trip": "drive-1",
+      "vehicle": null,
+      "connectivity": "unknown",
+      "automation": "unknown",
+      "part_of_trip": null,
+      "time": null,
+      "clock": null,
+      "pose_accuracy_m": null,
+      "sample_rate_hz": null,
+      "calibration": null,
+      "processing": [],
+      "privacy": "metadata only",
+      "domain": "road imagery",
+      "available_at": null,
+      "site": null,
+      "support": null
+    },
+    {
+      "id": "frame-5-0",
+      "release": "drives",
+      "platform": "not resolved in this extraction",
+      "sensor": "camera",
+      "trip": "drive-5",
+      "vehicle": null,
+      "connectivity": "unknown",
+      "automation": "unknown",
+      "part_of_trip": null,
+      "time": null,
+      "clock": null,
+      "pose_accuracy_m": null,
+      "sample_rate_hz": null,
+      "calibration": null,
+      "processing": [],
+      "privacy": "metadata only",
+      "domain": "road imagery",
+      "available_at": null,
+      "site": null,
+      "support": null
+    },
+    {
+      "id": "frame-4-0",
+      "release": "drives",
+      "platform": "not resolved in this extraction",
+      "sensor": "camera",
+      "trip": "drive-4",
+      "vehicle": null,
+      "connectivity": "unknown",
+      "automation": "unknown",
+      "part_of_trip": null,
+      "time": null,
+      "clock": null,
+      "pose_accuracy_m": null,
+      "sample_rate_hz": null,
+      "calibration": null,
+      "processing": [],
+      "privacy": "metadata only",
+      "domain": "road imagery",
+      "available_at": null,
+      "site": null,
+      "support": null
+    }
+  ],
+  "items": [
+    {
+      "id": "frame-1-320-box-0",
+      "release": "drives",
+      "capture": "frame-1-320",
+      "parent_group": "component-1",
+      "derived_from": [],
+      "sha256": null,
+      "kind": "crop",
+      "transform": [
+        "object crop"
+      ],
+      "split": "train",
+      "target_type": "one of D00, D10, D20, D40",
+      "encoding": "provider class D10",
+      "quality_review": null,
+      "dialogue_group": null,
+      "prompt_template": null,
+      "role_pattern": null
+    },
+    {
+      "id": "frame-5-0-box-0",
+      "release": "drives",
+      "capture": "frame-5-0",
+      "parent_group": "component-5",
+      "derived_from": [],
+      "sha256": null,
+      "kind": "crop",
+      "transform": [
+        "object crop"
+      ],
+      "split": "val",
+      "target_type": "one of D00, D10, D20, D40",
+      "encoding": "provider class D20",
+      "quality_review": null,
+      "dialogue_group": null,
+      "prompt_template": null,
+      "role_pattern": null
+    },
+    {
+      "id": "frame-4-0-box-0",
+      "release": "drives",
+      "capture": "frame-4-0",
+      "parent_group": "component-4",
+      "derived_from": [],
+      "sha256": null,
+      "kind": "crop",
+      "transform": [
+        "object crop"
+      ],
+      "split": "test",
+      "target_type": "one of D00, D10, D20, D40",
+      "encoding": "provider class D40",
+      "quality_review": null,
+      "dialogue_group": null,
+      "prompt_template": null,
+      "role_pattern": null
+    }
+  ],
+  "segments": [],
+  "surveys": [],
+  "treatments": [],
+  "matches": [],
+  "evaluations": [
+    {
+      "id": "evaluation",
+      "task": "patch",
+      "purpose": "Check disjoint published sessions and declared pairs",
+      "target_population": "Three example rows, first entry per role. Rebuild in full for an experiment.",
+      "claim": "benchmark",
+      "identity": "pass",
+      "fit": "pass",
+      "permission": "pending",
+      "independence": "pass",
+      "linkage": "na",
+      "releases": [
+        "drives"
+      ],
+      "inputs": [
+        "frame-1-320-box-0",
+        "frame-5-0-box-0",
+        "frame-4-0-box-0"
+      ],
+      "references": [],
+      "information_cutoff": null,
+      "horizon_days": null,
+      "budget": null,
+      "split_units": [
+        "parent_group",
+        "trip",
+        "capture"
+      ],
+      "metric": "macro F1",
+      "uncertainty_unit": "linked component",
+      "tolerance": null,
+      "intended_use": "file and grouping audit only",
+      "basis": [
+        "manifest"
+      ]
+    }
+  ],
+  "annotations": []
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Select a task and an inspected release. Review the sampling unit, metric, candidate models, evidence gaps and threshold sensitivity.">
+<title>Plan a pavement evaluation · PaveData Atlas 1.4</title>
+<link rel="preload" href="assets/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/lab.css">
+<link rel="stylesheet" href="src/research.css">
+<link rel="stylesheet" href="src/evaluation.css">
+</head>
+<body class="research-page evaluation-page">
+<a class="skip-link" href="#workspace">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+ <a class="brand" href="index.html" aria-label="PaveData Atlas 1.4 home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 8 4h8l5 16M12 7v2m0 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PaveData Atlas <span class="edition">1.4</span></a>
+ <button class="atlas-menu-toggle" id="atlasMenu" aria-controls="atlasLinks" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Menu</button>
+ <div class="nav-links" id="atlasLinks">
+  <details><summary>Datasets</summary><div>
+   <a href="index.html#register">Dataset register</a><a href="index.html#gallery">Image gallery</a><a href="index.html#filters" id="navFilters">Global filters</a><a href="index.html#readiness">Evidence screening</a>
+  </div></details>
+  <details><summary>Explore</summary><div>
+   <a href="index.html#geo">World map</a><a href="index.html#modal">Sensor modalities</a><a href="index.html#ann">Annotations</a><a href="index.html#acq">Acquisition</a><a href="index.html#viewpoint">Camera viewpoint</a><a href="index.html#tasks">AI tasks</a><a href="index.html#distress">Distress types</a>
+  </div></details>
+  <a href="index.html#findings">Findings</a>
+  <details><summary>Evaluation</summary><div>
+   <a href="evaluation.html">Task and model guide</a><a href="evaluation.html#cases">Release checks</a><a href="profile.html">Metadata profile</a><a href="methods.html">Methods and sources</a><a href="research/PaveData-1.4.zip" download>Research kit (ZIP)</a>
+  </div></details>
+  <details><summary>Vehicles</summary><div>
+   <a href="index.html#av-models">Sensor explorer</a><a href="index.html#drive">Driving simulator</a><a href="capture.html">Camera geometry</a><a href="methods.html#vehicles">3D model sources</a>
+  </div></details>
+  <a href="guide.html">Guide</a>
+  <a class="atlas-contribute" href="submit.html">Contribute</a>
+ </div>
+</div></nav>
+<main id="workspace">
+<header class="lab-intro">
+ <div><h1>Plan a pavement evaluation</h1><p>Start with a question. Choose the unit to keep independent, compare models against a simple baseline and test a specific release before committing to a benchmark.</p></div>
+ <a class="a-action" href="profile.html">Metadata profile</a>
+</header>
+<div class="lab-jumps"><a href="#taskPlan">Study plan</a><a href="#cases">Release checks</a><a href="#modelOptions">Model alternatives</a><a href="#assessmentList">All 21 assessments</a></div>
+<noscript>This planner needs JavaScript. <a href="research/PaveData-1.4.zip" download>Download the task and release tables</a> to read them offline.</noscript>
+<section class="lab-section planner" id="taskPlan" aria-label="Task reference">
+ <nav aria-label="Choose a task" class="tasks-nav"><div id="taskChoices"></div><label class="lab-select">Evaluation task<select id="mobileTask"></select></label></nav>
+ <div class="lab-surface" id="planArea">
+  <div id="taskDetails"></div>
+  <div class="lab-actions">
+   <button class="a-action primary" id="savePlan" type="button">Save study plan</button>
+   <a href="#cases" class="a-action">Check a release</a>
+   <button class="a-action" id="copyPlan" type="button">Copy link</button>
+  </div>
+  <div class="lab-message" id="planFeedback" role="status"></div>
+ </div>
+</section>
+<section class="lab-section" id="cases" aria-labelledby="caseTitle">
+ <h2 id="caseTitle">Check a release for this use</h2>
+ <p>These provisional checks cover 21 questions about 16 register records. The result belongs to the named edition, task and comparison. A different task can change the answer.</p>
+ <div class="lab-surface case-work">
+  <div class="research-controls" id="caseControls"></div>
+  <div class="case-top" id="caseRecord"></div>
+  <div id="gateFlow" aria-label="Conditions for the selected benchmark"></div>
+  <div id="gateInfo"></div>
+  <div id="caseDetails"></div>
+  <details id="moduleDetails" class="research-table"><summary>See applicable evidence criteria</summary><div id="moduleBody"></div></details>
+  <div class="lab-actions"><button class="a-action" type="button" id="caseCopy">Copy case link</button><button class="a-action" type="button" id="caseExport">Save case JSON</button><a class="a-action" href="research/protocol/review-guide.md">Review procedure</a></div>
+  <div class="lab-message" id="caseFeedback" role="status"></div>
+ </div>
+ <p class="case-spec">The default rule treats a strong reorientation match as a reason to halt. Under the byte-only rule, the split objection requires confirmed byte identity. Only C06 changes. Other failures can still block a comparison. All 21 permission decisions remain pending.</p>
+</section>
+<section class="lab-section" id="modelOptions">
+ <h2>Model alternatives</h2><p id="modelSummary"></p>
+ <div id="modelList"></div>
+ <p class="case-spec">The Atlas links to source projects. It does not host weights, run these candidates or rank their performance. A source revision identifies a repository snapshot. Check license terms and record the exact weights, preprocessing, training inputs and dependencies separately.</p>
+ <div class="lab-actions"><a href="research/reference/models.json" class="a-action" download>Download all references</a><a href="#taskPlan" class="a-action">Choose another task</a></div>
+</section>
+<section class="lab-section" id="assessmentList">
+ <h2>All 21 assessments</h2>
+ <p>Choose a row to open that assessment. “Blocked” means a specified requirement failed. “Pending” means at least one condition remains unverified. The cases were selected to investigate different risks, so the counts do not estimate the prevalence of failures in the register.</p>
+ <div class="assessment-toolbar"><div class="research-controls" id="listControls"></div><button id="saveAssessments" type="button" class="a-action">Download selection</button></div>
+ <div id="listStats" aria-live="polite"></div>
+ <div id="allCases"></div>
+ <div class="lab-footnote"><p>These AI-assisted checks have no independent blinded verification. Read the <a href="methods.html#judgments">evidence rules</a> or <a href="submit.html">send a correction</a> with the ID, edition and supporting locator.</p></div>
+</section>
+</main>
+<footer class="lab-footer"><div><a href="index.html">PaveData Atlas 1.4</a><a href="index.html#register">Register</a><a href="index.html#findings">Findings</a><a href="evaluation.html">Evaluation</a><a href="profile.html">Metadata</a><a href="methods.html">Sources</a><a href="research/PaveData-1.4.zip" download>Research kit</a><a href="https://github.com/AmbientIntelligence-Lab/Pavement_Atlas">GitHub</a></div></footer>
+<script src="data/study.js"></script>
+<script src="src/evidence-core.js"></script>
+<script src="src/research-ui.js"></script>
+<script src="data/models.js"></script>
+<script src="src/evaluation.js"></script>
+</body></html>

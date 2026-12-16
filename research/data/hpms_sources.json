@@ -1,0 +1,43 @@
+{
+  "views": [
+    {
+      "id": "42um-tgh5",
+      "url": "https://data.transportation.gov/resource/42um-tgh5.json?%24select=route_id%2Croute_number%2Cfacility_type%2Ccounty_id%2Croutename%2Cmin%28begin_point%29+as+b%2Cmax%28end_point%29+as+e%2Ccount%28%2A%29+as+n&%24group=route_id%2Croute_number%2Cfacility_type%2Ccounty_id%2Croutename&%24where=stateid%3D48+AND+county_id%3D29+AND+f_system%3D1+AND+route_number+in+%2810%2C35%2C37%29&%24order=route_number%2Croute_id%2Cb&%24limit=300",
+      "rows": 3,
+      "sha256": "94d7055316a9e183ec28d5770d9ba3130c3bf0590d98d67637de4e3c6e0de51f",
+      "checked": "2026-12-16T05:34:28+00:00"
+    },
+    {
+      "id": "trfk-mhda",
+      "url": "https://data.transportation.gov/resource/trfk-mhda.json?%24select=datayear%2Cstateid%2Crouteid%2Cbeginpoint%2Cendpoint%2Cdataitem%2Csectionlength%2Cvaluenumeric%2Cvaluetext%2Cvaluedate%2Cnatroute_id&%24where=stateid%3D48+AND+dataitem+IN+%28%27IRI%27%2C%27YEAR_LAST_IMPROVEMENT%27%29+AND+%28%28routeid%3D%27IH0010-KG%27+AND+endpoint%3E544.421+AND+beginpoint%3C594.904%29+OR+%28routeid%3D%27IH0035-KG%27+AND+endpoint%3E132.536+AND+beginpoint%3C173.887%29+OR+%28routeid%3D%27IH0037-KG%27+AND+endpoint%3E118.435+AND+beginpoint%3C143.653%29%29&%24order=routeid%2Cdataitem%2Cbeginpoint%2Cendpoint%2Cvaluedate%2Cvaluenumeric%2Cvaluetext&%24limit=6500",
+      "rows": 1115,
+      "sha256": "d6c1a5d050334b77118c4fb93ea5442b35c29bec1ff3d5a0188f7eeba2746872",
+      "checked": "2026-12-16T05:34:29+00:00"
+    },
+    {
+      "id": "fsfq-kawt",
+      "url": "https://data.transportation.gov/resource/fsfq-kawt.json?%24select=datayear%2Cstateid%2Crouteid%2Cbeginpoint%2Cendpoint%2Cdataitem%2Csectionlength%2Cvaluenumeric%2Cvaluetext%2Cvaluedate%2Cnatroute_id&%24where=stateid%3D48+AND+dataitem+IN+%28%27IRI%27%2C%27YEAR_LAST_IMPROVEMENT%27%29+AND+%28%28routeid%3D%27IH0010-KG%27+AND+endpoint%3E544.421+AND+beginpoint%3C594.904%29+OR+%28routeid%3D%27IH0035-KG%27+AND+endpoint%3E132.536+AND+beginpoint%3C173.887%29+OR+%28routeid%3D%27IH0037-KG%27+AND+endpoint%3E118.435+AND+beginpoint%3C143.653%29%29&%24order=routeid%2Cdataitem%2Cbeginpoint%2Cendpoint%2Cvaluedate%2Cvaluenumeric%2Cvaluetext&%24limit=6500",
+      "rows": 1169,
+      "sha256": "758bd14e6044b84a9ce37cfcbf66b0a454e81bf7f42f4be160df0c706de2cf15",
+      "checked": "2026-12-16T05:34:30+00:00"
+    },
+    {
+      "id": "8gz6-23ex",
+      "url": "https://data.transportation.gov/resource/8gz6-23ex.json?%24select=datayear%2Cstateid%2Crouteid%2Cbeginpoint%2Cendpoint%2Cdataitem%2Csectionlength%2Cvaluenumeric%2Cvaluetext%2Cvaluedate%2Cnatroute_id&%24where=stateid%3D48+AND+dataitem+IN+%28%27IRI%27%2C%27YEAR_LAST_IMPROVEMENT%27%29+AND+%28%28routeid%3D%27IH0010-KG%27+AND+endpoint%3E544.421+AND+beginpoint%3C594.904%29+OR+%28routeid%3D%27IH0035-KG%27+AND+endpoint%3E132.536+AND+beginpoint%3C173.887%29+OR+%28routeid%3D%27IH0037-KG%27+AND+endpoint%3E118.435+AND+beginpoint%3C143.653%29%29&%24order=routeid%2Cdataitem%2Cbeginpoint%2Cendpoint%2Cvaluedate%2Cvaluenumeric%2Cvaluetext&%24limit=6500",
+      "rows": 1175,
+      "sha256": "beb336c135af7c4050dccc9fbc193cc300571e4c8cd74f21a6bc7369d64c220e",
+      "checked": "2026-12-16T05:34:31+00:00"
+    },
+    {
+      "id": "4wpf-u82y",
+      "url": "https://data.transportation.gov/resource/4wpf-u82y.json?%24select=datayear%2Cstateid%2Crouteid%2Cbeginpoint%2Cendpoint%2Cdataitem%2Csectionlength%2Cvaluenumeric%2Cvaluetext%2Cvaluedate%2Cnatroute_id&%24where=stateid%3D48+AND+dataitem+IN+%28%27IRI%27%2C%27YEAR_LAST_IMPROVEMENT%27%29+AND+%28%28routeid%3D%27IH0010-KG%27+AND+endpoint%3E544.421+AND+beginpoint%3C594.904%29+OR+%28routeid%3D%27IH0035-KG%27+AND+endpoint%3E132.536+AND+beginpoint%3C173.887%29+OR+%28routeid%3D%27IH0037-KG%27+AND+endpoint%3E118.435+AND+beginpoint%3C143.653%29%29&%24order=routeid%2Cdataitem%2Cbeginpoint%2Cendpoint%2Cvaluedate%2Cvaluenumeric%2Cvaluetext&%24limit=6500",
+      "rows": 1177,
+      "sha256": "6ad59c2581a2c6d369b6b04dcab4b2021bf25326954d45cd61dbea74eabc8d48",
+      "checked": "2026-12-16T05:34:32+00:00"
+    }
+  ],
+  "event_file_sha256": "20720c723309fa19b90ae8e3b95209be00602769f43a54dddd0b733ab4c67dee",
+  "agency": "Federal Highway Administration, Office of Highway Policy Information",
+  "source": "HPMS Spatial All Sections 2024 and Roadway Events Data 2021–2024",
+  "terms": "Public Domain U.S. Government per data.transportation.gov view metadata"
+}

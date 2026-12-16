@@ -1,9 +1,15 @@
-# Atlas 1.2 integration
+# PaveData Atlas 1.4
 
-This is an extension of the supplied Atlas, preserving its visual system: light #f5f5f7 page, white surfaces, #1d1d1f text, #0071e3 interaction accent, system sans serif typography and rounded controls. Existing section titles, explanatory content, illustrations, workbook and dataset records are retained.
+The register, research tools and educational scenes use a light canvas (#f5f6f8), white panels, dark text (#1d2430), navy headings (#173953) and blue actions (#075eb2). Public Sans is served locally, with system fallbacks and tabular figures. Teal, blue, rust and indigo distinguish marks. The source images retain their original colors.
 
-The new sensor explorer uses those same colors and type conventions. Its desktop layout is model selector, model header, interactive stage beside inspector, then searchable sensor index. Under 900px the inspector moves below the stage; under 500px the sensor index becomes one column and the model selector becomes two columns. Hardware colors describe sensor families, independent of the Atlas action accent.
+## Research displays
 
-The global filters use the original controls in a three-column in-page panel, reducing to two and one columns. They remain one shared filter state. The two simulations share vehicle source geometry and selection, but keep independent camera and scene state.
+Each analytical view states the unit, denominator and interpretation beside the plot. Controls change the chart, caption, table, link and exported values together. Keep the CSV in simple tabular form and embed the title, units and source in the SVG. Include labels and position or shape differences where color alone could hide a comparison. The opening dot matrix preserves positions as the selected training tasks change. A dash denotes an unavailable quantity.
 
-No existing site-wide visual redesign or changes to dataset claims are included.
+The record comparison limits the choice to one scoring profile. A closed interval that meets another at its endpoint overlaps it. Keep empirical plots, documentation bounds and generated vehicle traces separate. Vehicle colors indicate sensor families independently of the research plot palette.
+
+## Interaction
+
+The narrow layout stacks the controls, figure and reading guide. Full tables can scroll independently. Grouped navigation uses native disclosures, keyboard focus and Escape. Figures have table alternatives. Movement is opt-in or brief and reduced-motion preferences are respected. The vehicle scenes share the selection and retain independent camera positions.
+
+Design references and external model alternatives are linked from [Methods and sources](methods.html#graphics). All dynamic figures in the study are authored locally. No external chart service, font API or hosted model is required at runtime.

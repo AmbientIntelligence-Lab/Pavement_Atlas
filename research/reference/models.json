@@ -1,0 +1,299 @@
+{
+  "checked": "2026-12-16",
+  "models": {
+    "dino": {
+      "name": "DINOv2",
+      "url": "https://github.com/facebookresearch/dinov2",
+      "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "permalink": "https://github.com/facebookresearch/dinov2/tree/7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "use": "Freeze a visual encoder and fit a small supervised head on the training groups. Compare at fixed input scale.",
+      "check": "Record the exact encoder, pretraining history and crop rule. Small cracks may vanish on resized inputs."
+    },
+    "siglip": {
+      "name": "SigLIP 2 Base",
+      "url": "https://huggingface.co/google/siglip2-base-patch16-224",
+      "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+      "permalink": "https://huggingface.co/google/siglip2-base-patch16-224/tree/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+      "use": "Compare image and label-text embeddings using a fixed prompt bank, then compare with a supervised linear probe.",
+      "check": "Freeze label wording before evaluation. A similarity score is not a calibrated probability."
+    },
+    "rtdetr": {
+      "name": "RT-DETR",
+      "url": "https://github.com/lyuwenyu/RT-DETR",
+      "revision": "0e359ab8821311d31108c3956111bf261a556056",
+      "permalink": "https://github.com/lyuwenyu/RT-DETR/tree/0e359ab8821311d31108c3956111bf261a556056",
+      "use": "Fine-tune a detector on harmonized box classes. Report recall on small objects and latency on the named device.",
+      "check": "Declare image resolution, backbone, transforms and postprocessing. Preserve empty frames and group all tiled copies."
+    },
+    "road": {
+      "name": "RoadDamageDetector",
+      "url": "https://github.com/sekilab/RoadDamageDetector",
+      "revision": "e3be59406501ec95c2c2940a72bc2799bbede035",
+      "permalink": "https://github.com/sekilab/RoadDamageDetector/tree/e3be59406501ec95c2c2940a72bc2799bbede035",
+      "use": "Use the original road-damage detection project as a domain reference when comparing class definitions and deployment assumptions.",
+      "check": "Check historical class codes, dependencies and training coverage before using a model across releases."
+    },
+    "detectron": {
+      "name": "Detectron2",
+      "url": "https://github.com/facebookresearch/detectron2",
+      "revision": "120de07ce38535a4ad7de8b0d88112a6d4f693c5",
+      "permalink": "https://github.com/facebookresearch/detectron2/tree/120de07ce38535a4ad7de8b0d88112a6d4f693c5",
+      "use": "Fit a reproducible two-stage detector or instance segmentation baseline with a pinned configuration.",
+      "check": "This is a framework. Record the exact architecture, initialization, class mapping and tuning budget."
+    },
+    "omni": {
+      "name": "OmniCrack30k nnU-Net",
+      "url": "https://github.com/ben-z-original/omnicrack30k",
+      "revision": "767dbd64c1d26dbd700edbf9aa2d203380dc1364",
+      "permalink": "https://github.com/ben-z-original/omnicrack30k/tree/767dbd64c1d26dbd700edbf9aa2d203380dc1364",
+      "use": "Compare a structural crack segmentation model with a mask network trained on local road scenes.",
+      "check": "Audit constituent collections and shared ancestors before testing a pretrained model on another crack collection."
+    },
+    "sam": {
+      "name": "SAM 2",
+      "url": "https://github.com/facebookresearch/sam2",
+      "revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "permalink": "https://github.com/facebookresearch/sam2/tree/2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "use": "Use fixed prompts to assess annotation assistance or mask correction on a separate review sample.",
+      "check": "Log every click, box and correction. Report the human effort separately. Target-derived prompts preclude an autonomous comparison."
+    },
+    "deep": {
+      "name": "DeepLabV3 ResNet-50",
+      "url": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.segmentation.deeplabv3_resnet50.html",
+      "revision": null,
+      "permalink": null,
+      "use": "Train a semantic mask head with the local class and void conventions. Use it as a supervised comparison.",
+      "check": "Preserve thin structures when resizing labels. Keep validation thresholds fixed on the held-out sites."
+    },
+    "raft": {
+      "name": "RAFT-Stereo",
+      "url": "https://github.com/princeton-vl/RAFT-Stereo",
+      "revision": "6e93ed2169bd858dbb43033988563f3b0bb49506",
+      "permalink": "https://github.com/princeton-vl/RAFT-Stereo/tree/6e93ed2169bd858dbb43033988563f3b0bb49506",
+      "use": "Estimate disparity for rectified image pairs and compare an RGB-only defect model with a fusion model.",
+      "check": "Disparity is an intermediate quantity. Check the camera baseline, focal length, occlusion and valid region before measuring geometry."
+    },
+    "aa": {
+      "name": "Attention aggregation",
+      "url": "https://github.com/hlwang1124/AAFramework",
+      "revision": null,
+      "permalink": null,
+      "use": "Use the pothole segmentation implementation as a comparison on the same inputs and site split.",
+      "check": "Check the transformed-disparity convention and source-domain exposure. Do not share target sites across adaptation and evaluation."
+    },
+    "rocket": {
+      "name": "ROCKET classifier",
+      "url": "https://www.sktime.net/en/stable/api_reference/auto_generated/sktime.classification.kernel_based.RocketClassifier.html",
+      "revision": null,
+      "permalink": null,
+      "use": "Model equally sampled sensor windows using a random-kernel transform and a linear classifier.",
+      "check": "Report channel scaling, sample rate, window length, random seed and missing-data handling. Split drives before constructing windows."
+    },
+    "logit": {
+      "name": "Logistic regression",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html",
+      "revision": null,
+      "permalink": null,
+      "use": "Fit a regularized reference model to training-only standardized predictors. Freeze a decision threshold on validation groups.",
+      "check": "Keep the same observation window, groups and class definitions as the complex model. Check calibration on held-out data."
+    },
+    "qwen": {
+      "name": "Qwen3-VL 4B Instruct",
+      "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "permalink": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/tree/ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "use": "Ask fixed questions with the original image, a masked image and a shuffled image. Grade supported answers and abstentions separately.",
+      "check": "Store the processor revision, image tiling policy, system prompt, decoding settings and retrieval pool. Remove near-duplicate image groups."
+    },
+    "molmo": {
+      "name": "Molmo 7B-D",
+      "url": "https://huggingface.co/allenai/Molmo-7B-D-0924",
+      "revision": "cab33fb7f1a40091911f81165f8481920621948f",
+      "permalink": "https://huggingface.co/allenai/Molmo-7B-D-0924/tree/cab33fb7f1a40091911f81165f8481920621948f",
+      "use": "Ask for point-based evidence when a visible feature has a localized reference. Evaluate location separately from the answer.",
+      "check": "Verify the coordinate transform and the matching tolerance. A point inside a defect does not establish its area, severity or cause."
+    },
+    "hgb": {
+      "name": "Histogram gradient boosting",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html",
+      "revision": null,
+      "permalink": null,
+      "use": "Fit a nonlinear tabular model to history available at the index date, with lag and exposure variables.",
+      "check": "Do not use future maintenance or post-survey summaries. Validate over later cycles and held-out corridors."
+    },
+    "chronos": {
+      "name": "Chronos-2",
+      "url": "https://huggingface.co/amazon/chronos-2",
+      "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+      "permalink": "https://huggingface.co/amazon/chronos-2/tree/29ec3766d36d6f73f0696f85560a422f50e8498c",
+      "use": "Compare a pretrained time-series forecaster against simple persistence on a sufficiently long, aligned panel.",
+      "check": "State the sampling grid, missingness and covariates known at origin. Three adjacent survey comparisons alone are insufficient."
+    },
+    "calibration": {
+      "name": "Probability calibration",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "revision": null,
+      "permalink": null,
+      "use": "Estimate calibration on a separate period or on group-disjoint out-of-fold probabilities before priority selection.",
+      "check": "Calibrating and reporting on the same decisions inflates apparent reliability. Report observed priority rates by risk band."
+    },
+    "cp": {
+      "name": "OR-Tools CP-SAT",
+      "url": "https://developers.google.com/optimization/cp/cp_solver",
+      "revision": null,
+      "permalink": null,
+      "use": "Use a separate integer optimization stage for an explicit inspection budget and network constraints, then compare covered priorities.",
+      "check": "This is a decision solver. Document integer scaling, limits and feasibility. It supplies no treatment-effect evidence."
+    },
+    "roadbench": {
+      "name": "RoadBench study",
+      "url": "https://arxiv.org/abs/2507.17353",
+      "revision": null,
+      "permalink": null,
+      "use": "Use the published road-damage vision–language design as a domain comparison when defining localization and reasoning tasks.",
+      "check": "This link is a paper. Verify availability, licensing and training sources independently before attempting a replication."
+    }
+  },
+  "plans": {
+    "patch": {
+      "name": "Patch classification",
+      "question": "Does a new parent image contain the declared damage class?",
+      "baseline": "Always predict the largest training class. Add a linear probe on frozen features.",
+      "stress": "Resplit by parent and site. Recalculate class shares and false negatives on low-contrast surfaces.",
+      "limit": "A positive crop is not an estimate of damaged lane area.",
+      "models": [
+        "dino",
+        "siglip"
+      ],
+      "more": "balance"
+    },
+    "box": {
+      "name": "Defect detection",
+      "question": "Can the detector locate defects in a previously unseen road scene?",
+      "baseline": "Fit a supervised detector with a fixed image scale, confidence policy and label map.",
+      "stress": "Separate overlapping flights and neighboring frames. Check small boxes, seams, repairs, manholes and empty frames.",
+      "limit": "A box identifies an image region. Depth and material loss need their own references.",
+      "models": [
+        "rtdetr",
+        "detectron",
+        "road"
+      ],
+      "more": "overlap"
+    },
+    "mask": {
+      "name": "Crack segmentation",
+      "question": "Which pixels support the claim of a crack in the specified view?",
+      "baseline": "Compare with an independently trained semantic segmenter. Add the empty-mask rule as a diagnostic.",
+      "stress": "Audit parent crops and pretraining compilations. Vary the boundary tolerance at the original resolution.",
+      "limit": "Do not report metric width from pixel counts without a scale and camera model.",
+      "models": [
+        "deep",
+        "omni",
+        "sam"
+      ],
+      "more": "overlap"
+    },
+    "stereo": {
+      "name": "Stereo pothole mapping",
+      "question": "Does geometry improve pothole delineation on new sites?",
+      "baseline": "Use the same segmentation architecture with RGB only, then add the aligned disparity channel.",
+      "stress": "Repeat with missing or shifted disparity and report errors inside and outside the valid stereo region.",
+      "limit": "The mask is not a volume. Verify metric geometry separately.",
+      "models": [
+        "aa",
+        "raft",
+        "deep"
+      ],
+      "more": "bounds"
+    },
+    "signal": {
+      "name": "Vehicle signals",
+      "question": "Can synchronized windows identify surface class on a new drive?",
+      "baseline": "Compare speed alone with summary features such as acceleration RMS, using training-only standardization.",
+      "stress": "Hold out vehicles, trips and locations. Test timing offsets, speed strata and mounting changes.",
+      "limit": "A vehicle response depends on suspension, speed and sensing. It is not a direct IRI measurement.",
+      "models": [
+        "logit",
+        "rocket"
+      ],
+      "more": "drives"
+    },
+    "weather": {
+      "name": "Surface state",
+      "question": "Do wetness or snow indicators transfer to another drive?",
+      "baseline": "Fit independent attribute classifiers and show a constant-prevalence reference.",
+      "stress": "Separate repeated routes and sessions. Compare day, night, shadow and glare with missing labels excluded explicitly.",
+      "limit": "Wetness and snow labels do not imply crack or pothole supervision.",
+      "models": [
+        "siglip",
+        "dino",
+        "logit"
+      ],
+      "more": "copies"
+    },
+    "joint": {
+      "name": "Joint visual learning",
+      "question": "Do shared representations improve each task on disjoint observations?",
+      "baseline": "Use three independent single-task runs with the same data permission, split, backbone and tuning budget.",
+      "stress": "Make one union of fitting and tuning inputs. Protect all test parents across tasks and report losses after regrouping.",
+      "limit": "A multitask comparison cannot rely on independence within each folder alone.",
+      "models": [
+        "dino",
+        "detectron",
+        "deep"
+      ],
+      "more": "overlap"
+    },
+    "dialogue": {
+      "name": "Visual questions",
+      "question": "Does the answer depend on visible evidence in an unseen image?",
+      "baseline": "Predict the most frequent training answer by prompt template, with a global-mode comparison.",
+      "stress": "Hold out image families across tasks. Shuffle images, hide pixels, perturb prompts and check unsupported units and abstentions.",
+      "limit": "A fluent intervention suggestion cannot establish a measured condition or a maintenance priority.",
+      "models": [
+        "qwen",
+        "molmo",
+        "roadbench"
+      ],
+      "more": "language"
+    },
+    "distress": {
+      "name": "Distress quantity",
+      "question": "What fraction of the observed asphalt lane area has fatigue cracking?",
+      "baseline": "Compare the recorded field quantity with an explicitly calibrated, area-weighted segmentation estimate.",
+      "stress": "Recompute for alternative view transforms and tolerances. Exclude unrated area explicitly and separate severity conventions.",
+      "limit": "Visibility and surveyed area must be known. A mask fraction alone cannot stand in for a condition index.",
+      "models": [
+        "deep",
+        "omni",
+        "sam"
+      ],
+      "more": "sections"
+    },
+    "forecast": {
+      "name": "Roughness prediction",
+      "question": "Can prior observations predict roughness at a defined future inspection?",
+      "baseline": "Carry the most recent comparable IRI forward. Compare with a historical route median using the same eligible targets.",
+      "stress": "Freeze information at prediction time. Hold out corridors and future years. Compare exact and covered intervals and flag unrecorded work.",
+      "limit": "A retrospective comparison on future section boundaries is not an operational forecast.",
+      "models": [
+        "hgb",
+        "chronos"
+      ],
+      "more": "sections"
+    },
+    "maintenance": {
+      "name": "Inspection priority",
+      "question": "Which lane sections merit inspection under an explicit budget?",
+      "baseline": "Compare an agency-approved rule with a calibrated risk model at the same budget and review coverage.",
+      "stress": "Hold out agencies or future cycles. Audit high-consequence misses and sections with deferred work or missing costs.",
+      "limit": "Inspection priority cannot identify the causal benefit of a repair. Retain independent engineering review.",
+      "models": [
+        "logit",
+        "calibration",
+        "cp"
+      ],
+      "more": "sections"
+    }
+  }
+}

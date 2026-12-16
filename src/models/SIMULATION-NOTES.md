@@ -1,4 +1,4 @@
-# PaveData Atlas 1.3 simulation notes
+# PaveData Atlas 1.4 simulation notes
 
 The sensor explorer and driving scene are educational, browser-based Three.js / WebGL 2 visualizations. They use local procedural geometry and bundled scripts. They do not load a commercial simulator, vehicle digital twin, manufacturer CAD, calibrated sensor model or measured pavement profile.
 
@@ -27,6 +27,12 @@ For each step, the simplified model samples the profile at front and rear wheel 
 The illustrative damping ratio is 0.72. Angular frequency is 7.5 rad/s for the freight tractor and 10.5 rad/s for other examples. These constants are authored for visual communication and have not been fitted to vehicles. They must not be used to predict ride quality, comfort, damage, tire loads or actual sensor output. Integration uses small time steps; the graph shows the last 12 seconds. Exports retain up to 18,000 generated samples and identify vehicle, surface, example displacement, time, route position, speed, body displacement and vertical acceleration.
 
 The chart and CSV are not measured pavement data, IRI, PCI, a distress rating, or a calibrated vehicle response. Only the linked datasets' own documentation can establish labels, measurement procedures, calibration and use rights.
+
+## Controlled traverse and capture examples
+
+A separate 12-second calculation fixes speed, centerline and the four contact trajectories. Model axle spacing is 60% of the nominal length and track width 80% of the nominal width. Position is −31 m plus speed times elapsed time relative to 6 s. A velocity-first Euler step advances the response at 240 Hz. Every second step is stored, giving 1,441 samples including both endpoints. The reported acceleration is the input to the latest integration step. The live case steps at up to 1/120 s and saves samples after at least 1/60 s. Use the exported time stamps for analysis.
+
+The [camera example](../../capture.html) varies height, pitch, field of view, image size, speed, frame rate and exposure. It projects a distortion-free ideal pinhole camera onto a level plane. It uses no specifications from the vehicle meshes. See the assumptions and formulas on that page.
 
 ## Technical behavior
 

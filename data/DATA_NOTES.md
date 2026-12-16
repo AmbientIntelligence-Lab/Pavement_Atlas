@@ -1,4 +1,8 @@
-# Pavement Atlas v1.3 data provenance
+# PaveData Atlas 1.4 data provenance
+
+Version 1.4 retains the 1.3 catalog snapshot, with the original checks below. Supplemental evidence dated 16 December 2026 is stored separately under [research](../research/README.md). The original workbooks, record JSON and rubrics have not been recoded from the newer checks. Fields from that layer only appear in the browser and its separately labeled metadata export. For reuse, distinguish a catalog entry, a particular distribution and the claimed evaluation unit.
+
+## Historical catalog snapshot
 
 The website catalog uses the user-supplied `Compared_All_Platforms_TH_v4.0.xlsx` and the revised v4.0 rules in `Compared_All_Platforms_TH_v4.0.docx`. Original copies are included in this folder. Their SHA-256 hashes and import validation results are recorded in `provenance.json`.
 

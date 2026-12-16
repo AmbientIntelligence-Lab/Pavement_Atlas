@@ -4,18 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Contribute pavement datasets to PaveData Atlas. Share source evidence, acquisition details and reuse terms for curator review.">
-  <title>Contribute a dataset · PaveData Atlas</title>
+  <title>Contribute a dataset · PaveData Atlas 1.4</title>
   <link rel="stylesheet" href="src/submissions.css">
   <script type="module" src="src/submissions.js"></script>
+<link rel="preload" href="assets/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/research.css">
+<link rel="stylesheet" href="src/common-pages.css">
 </head>
-<body>
+<body class="atlas-subpage submit-page">
 <a class="skip-link" href="#main">Skip to contribution form</a>
-<header class="site-header"><nav aria-label="Main navigation" class="nav-inner">
-  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 20 5-16h4l5 16M12 7v3m0 4v3"/></svg></span>PaveData Atlas</a>
-  <div class="nav-links"><a href="index.html#register">Explore datasets</a><a href="schema.html">Metadata guide</a><a href="submit.html" aria-current="page">Contribute</a></div>
-</nav></header>
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+ <a class="brand" href="index.html" aria-label="PaveData Atlas 1.4 home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 8 4h8l5 16M12 7v2m0 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PaveData Atlas <span class="edition">1.4</span></a>
+ <button class="atlas-menu-toggle" id="atlasMenu" aria-controls="atlasLinks" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Menu</button>
+ <div class="nav-links" id="atlasLinks">
+  <details><summary>Datasets</summary><div>
+   <a href="index.html#register">Dataset register</a><a href="index.html#gallery">Image gallery</a><a href="index.html#filters" id="navFilters">Global filters</a><a href="index.html#readiness">Evidence screening</a>
+  </div></details>
+  <details><summary>Explore</summary><div>
+   <a href="index.html#geo">World map</a><a href="index.html#modal">Sensor modalities</a><a href="index.html#ann">Annotations</a><a href="index.html#acq">Acquisition</a><a href="index.html#viewpoint">Camera viewpoint</a><a href="index.html#tasks">AI tasks</a><a href="index.html#distress">Distress types</a>
+  </div></details>
+  <a href="index.html#findings">Findings</a>
+  <details><summary>Evaluation</summary><div>
+   <a href="evaluation.html">Task and model guide</a><a href="evaluation.html#cases">Release checks</a><a href="profile.html">Metadata profile</a><a href="methods.html">Methods and sources</a><a href="research/PaveData-1.4.zip" download>Research kit (ZIP)</a>
+  </div></details>
+  <details><summary>Vehicles</summary><div>
+   <a href="index.html#av-models">Sensor explorer</a><a href="index.html#drive">Driving simulator</a><a href="capture.html">Camera geometry</a><a href="methods.html#vehicles">3D model sources</a>
+  </div></details>
+  <a href="guide.html">Guide</a>
+  <a class="atlas-contribute" href="submit.html">Contribute</a>
+ </div>
+</div></nav>
+<script src="src/research-ui.js"></script>
 <main id="main" class="page-shell">
-  <div class="page-intro"><a class="back-link" href="index.html">← Back to Atlas</a><h1>Share a dataset.<br>Strengthen the reference.</h1><p>Help researchers find pavement data they can understand and reuse. Submit a new resource or a correction, with the evidence our curators need to review it.</p></div>
+  <div class="page-intro"><a class="back-link" href="index.html">← Back to Atlas</a><h1>Contribute a dataset or correction</h1><p>Provide a source link and the <a href="schema.html">details for curator review</a>. For a correction, include the Atlas ID and the evidence for the change. The <a href="profile.html">1.4 research graph</a> is optional and stays on your device.</p></div>
   <div class="contribution-layout">
     <div>
       <div class="delivery-note" id="delivery-note"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 6l8 7 8-7"/></svg><div><strong>Email preparation mode</strong><p>We will create an Excel file and a pre-addressed email. Attach the file and send it from your email app to complete your contribution.</p></div></div>
@@ -71,7 +92,7 @@
     </aside>
   </div>
 </main>
-<footer class="site-footer"><span>PaveData Atlas · v1.3</span><a href="schema.html">Metadata guide</a><a href="index.html">Return to the Atlas</a></footer>
+<footer class="site-footer"><span>PaveData Atlas · v1.4</span><a href="schema.html">Metadata guide</a><a href="index.html">Return to the Atlas</a></footer>
 </body>
 </html>
 

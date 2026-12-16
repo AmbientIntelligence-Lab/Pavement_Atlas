@@ -1,0 +1,31 @@
+{
+  "omitted": {
+    "multi_turn": {
+      "rows": 275,
+      "users": 2008,
+      "assistants": 28
+    }
+  },
+  "arrays": {
+    "single_turn": {
+      "rows": 10360,
+      "images": 835,
+      "turns": 10360
+    },
+    "multi_turn": {
+      "rows": 2601,
+      "images": 763,
+      "turns": 21497
+    },
+    "correction": {
+      "rows": 2011,
+      "images": 746,
+      "turns": 2011
+    },
+    "pooled": {
+      "rows": 14972,
+      "images": 976,
+      "turns": 33868
+    }
+  }
+}

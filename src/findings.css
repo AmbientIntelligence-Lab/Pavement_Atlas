@@ -1,0 +1,130 @@
+#findings{margin-top:29px;padding-top:15px}
+.figure-book{background:white;border-radius:16px;min-width:0;overflow:clip;box-shadow:0 7px 30px #142c4b08;font-family:var(--display)}
+#figureMenu{display:flex;align-items:stretch;gap:5px;padding:0 22px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;border-bottom:1px solid var(--rule)}
+#figureMenu button{color:var(--ink2);flex:auto;flex-shrink:0;appearance:none;background:transparent;border:none;border-bottom:3px solid transparent;padding:18px 9px 15px;font:560 14px/1.4 var(--display);letter-spacing:-.015em}
+#figureMenu button:hover{background:#f2f7fc;color:var(--tone-dark)}
+#figureMenu button[aria-selected=true]{color:var(--tone);font-weight:690;border-bottom-color:var(--tone)}
+#figureMenu button:focus-visible,#figurePage:focus-visible{outline-offset:-4px}
+#figurePage{padding:27px 32px 10px;min-width:0;font-variant-numeric:tabular-nums}
+.figure-lead>div:first-child{flex:1 1 auto}
+#plotTitle{font-size:clamp(20px,2.15vw,27px);font-weight:670;line-height:1.25;color:var(--ink);letter-spacing:-.03em;margin:0 0 9px}
+#plotIntro{font:420 15px/1.6 var(--display);color:var(--ink2);margin:0;max-width:78ch}
+.figure-tools{display:flex;gap:7px;flex-shrink:0}
+.figure-tools button{font:510 13px/1.25 var(--display);padding:8px 10px;min-height:36px;border:1px solid var(--rule);background:#fff;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#254663}
+.figure-tools button:hover{background:#eef6ff;border-color:#bdd3e8}
+.figure-tools svg{width:15px;height:15px}
+#plotControls{border-bottom:1px solid var(--grid);padding-bottom:19px;margin-top:18px}
+.figure-body{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(260px,31%);gap:clamp(20px,3.8vw,55px);margin:25px 0 21px}
+.plot-main{min-width:0;align-self:start}
+#plotMount{width:100%;min-height:100px;position:relative}
+#plotMount svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y pinch-zoom}
+#plotMount .mark-hit{cursor:pointer}
+#plotMount .mark-hit:hover rect{fill:#2156840d;stroke:#6b93b3;stroke-width:1}
+#plotLegend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 19px;margin:17px 0 3px;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+#plotLegend span{display:inline-flex;align-items:center;gap:7px}
+#plotLegend i{border-radius:50%;width:10px;height:10px;background:var(--mark);display:inline-block;flex-shrink:0}
+#plotLegend .ring{background:none;border:2px solid var(--mark)}
+#plotLegend .bar{border-radius:2px}
+#plotLegend .line,#plotLegend .dash{width:17px;height:0;border-top:2px solid var(--mark);border-radius:0}
+#plotLegend .dash{border-top-style:dashed}
+#plotAside{position:sticky;top:80px;align-self:start;padding:0 0 0 clamp(17px,2vw,30px);border-left:1px solid var(--rule);color:var(--ink2);font-size:14px;line-height:1.57}
+#plotAside h4{margin:0 0 10px;line-height:1.28;letter-spacing:-.025em;color:var(--navy);font-size:20px;font-weight:670}
+#plotAside p{margin:10px 0;text-wrap:pretty}
+#plotAside b{font-weight:680;color:#1a4455}
+.plot-metrics{margin:18px 0;color:var(--ink2);font-size:13px;line-height:1.45}
+.plot-metrics>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-block-start:1px solid var(--grid)}
+.plot-metrics>div:last-child{border-bottom:1px solid var(--grid)}
+.plot-metrics dd{margin:0;text-align:right;font-weight:620;color:var(--ink)}
+.research-jump{display:inline-flex;align-items:center;gap:5px;font-weight:570;margin-top:6px}
+#plotFoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,31%);align-items:start;gap:20px 42px;padding:17px 0;border-top:1px solid var(--rule);font-size:13px;line-height:1.6}
+#plotFoot p{margin:0;color:var(--ink2);max-width:85ch}
+.plot-sources svg{vertical-align:middle;margin-left:3px}
+.plot-note{font-size:14px;padding:8px 0 18px;color:var(--ink2)}
+.plot-note summary{cursor:pointer;font-weight:570;color:var(--tone)}
+.plot-note>div{padding:10px 0}
+.plot-tip{position:fixed;pointer-events:none;max-width:min(340px,90vw);font:500 13px/1.5 var(--display);font-variant-numeric:tabular-nums;z-index:100;background:#173953;color:white;border-radius:8px;padding:11px 13px;box-shadow:0 6px 20px #1f3a501f}
+#plotFeedback:not(:empty){margin:0 auto 10px;background:#f1f6fa;font-size:14px;line-height:1.5;color:var(--navy);padding:12px;border-radius:7px}
+#plotFeedback input{width:100%;margin-top:4px}
+.evaluation-ribbon{scroll-margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px 14px 6px}
+.evaluation-ribbon h3{font:665 24px/1.3 var(--display);letter-spacing:-.026em;color:var(--navy);margin:0 0 8px}
+.evaluation-ribbon p{font-size:15px;line-height:1.6;max-width:67ch;margin:0;color:var(--ink2)}
+.evaluation-ribbon>div:last-child{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:1010px){
+  #figurePage{padding:24px 23px 10px}
+  #figureMenu{padding:0 12px}
+  #figureMenu button{font-size:13px;padding:16px 8px 13px}
+  .evaluation-ribbon{padding-inline:2px}
+  .evaluation-ribbon>div:last-child{flex-shrink:0}
+}
+@media(max-width:850px){
+  .figure-body{grid-template-columns:1fr;margin:18px 0;gap:22px}
+  #plotAside{position:static;padding:19px 0 0;border-left:0;border-top:1px solid var(--rule)}
+  #plotAside p{max-width:74ch}
+  .plot-metrics{margin:13px 0}
+  #plotFoot{grid-template-columns:1fr;gap:10px;padding-block:13px}
+  .evaluation-ribbon{align-items:flex-start;flex-direction:column;gap:15px}
+  #figureMenu{display:grid;grid-template-columns:repeat(4,1fr);padding:6px;gap:2px}
+  #figureMenu button{font-size:13px;line-height:1.25;white-space:normal;border-radius:7px;border:none;padding:10px 5px}
+  #figureMenu button[aria-selected=true]{background:#e5f1fa}
+}
+@media(max-width:520px){
+  #findings{margin-top:15px}
+  #figurePage{padding:20px 15px 6px}
+  #figureMenu button{font-size:12px;padding:9px 3px}
+  #plotIntro{font-size:14px;line-height:1.55}
+  #plotLegend{font-size:12px;gap:7px 14px;margin-top:12px}
+  .figure-tools{gap:6px}
+  .figure-tools button{min-height:39px}
+  .figure-lead{gap:13px}
+  #plotControls{margin-block:15px;padding-bottom:14px}
+  #plotControls label:not(.check){flex:1 1 140px}
+  #plotControls select{font-size:14px;padding-left:9px}
+  #plotControls .check{font-size:13px}
+  .evaluation-ribbon .a-action{font-size:13px;padding-inline:10px}
+  #figurePage .lab-table th:first-child{max-width:130px;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  #figureMenu{grid-template-columns:repeat(3,1fr)}
+  .figure-tools button{padding:7px 8px;font-size:12px}
+  #plotControls label:not(.check){flex-basis:100%}
+}
+@media print{
+  #figureMenu,#plotControls,.figure-tools,.plot-tip{display:none!important}
+  .figure-body{display:block}
+  #plotAside{position:static;padding:16px 0 0;border:0}
+  #plotMount svg{max-height:18cm}
+}
+
+#releaseYears{padding:25px;font-variant-numeric:tabular-nums}
+#releaseYears h3{font-size:21px;font-weight:680;letter-spacing:-.025em;margin:0}
+#releaseYears .research-head{margin:0 0 10px}
+#releaseYears :is(p,h4){margin:8px 0;line-height:1.55}
+#releaseYears .year-guide{color:var(--ink2);font-size:14px}
+.release-grid{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(300px,31%);gap:33px;margin-block:23px}
+.release-grid[hidden]{display:none}
+#scatterBox{min-width:0}
+#scatterBox [data-year-point]{cursor:pointer}
+#scatterBox [data-year-point]:hover circle:first-of-type{fill:var(--ink)}
+#yearDetail{padding-left:24px;border-left:1px solid var(--rule);min-width:0}
+#yearDetail .research-controls{display:grid;gap:11px;grid-template-columns:minmax(0,1fr)}
+#yearDetail :is(select,label){width:100%;min-width:0}
+#yearDetail select{max-width:100%;text-overflow:ellipsis}
+#yearResult{margin:17px 0 14px;overflow-wrap:anywhere}
+#yearResult p{color:var(--ink2);font-size:14px}
+#yearResult strong{font-size:19px;font-weight:670;color:#00695f}
+#yearResult h4{font-size:15px}
+.year-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.year-nav .a-action{font-size:13px;min-height:39px;padding:8px 11px}
+@media(max-width:800px){
+  .release-grid{display:flex;flex-direction:column;gap:20px}
+  #scatterBox,#yearDetail{width:100%;padding:0;border:0}
+  #yearDetail{display:contents}
+  #yearDetail .research-controls{order:-1;width:100%;grid-template-columns:minmax(110px,1fr) minmax(120px,2fr)}
+  #yearResult,.year-nav{margin:0}
+}
+@media(max-width:480px){
+  #releaseYears{padding:18px 14px}
+  #yearDetail .research-controls{grid-template-columns:minmax(0,1fr)}
+  .year-nav .a-action{font-size:12px;padding:8px}
+  #yearTable .lab-table th:first-child{min-width:4rem}
+}

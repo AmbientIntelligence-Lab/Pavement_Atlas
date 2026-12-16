@@ -1,0 +1,62 @@
+.capture-page #geometry{margin-top:28px}
+.camera-menu{display:flex;align-items:center;gap:12px 20px;justify-content:space-between;flex-wrap:wrap}
+.camera-menu .lab-actions{margin:0}
+.camera-menu .a-action,.camera-work .a-action{min-height:39px;font-size:13.5px;padding:9px 14px}
+.camera-menu .a-action[aria-pressed=true]{border-color:#a3d4cc;background:#e1f3ee;color:#006456}
+#geometry .sim-note{font-size:14px;margin:12px 0 22px}
+.camera-work{display:grid;grid-template-columns:minmax(215px,28%) minmax(0,1fr);gap:clamp(23px,4vw,48px);padding-top:24px;border-top:1px solid var(--grid)}
+#captureOptions{display:flex;flex-direction:column;min-width:0}
+.capture-page label[for]{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--ink2);font-weight:510}
+.capture-page output{color:var(--navy);font-weight:655;white-space:nowrap}
+.capture-page input[type=range]{width:100%;accent-color:var(--tone);cursor:pointer;margin:6px 0 17px;padding:0;height:22px}
+#pitch{margin-bottom:6px}
+#minAngle{font-size:12px;color:var(--ink3);margin-bottom:14px}
+#captureOptions .lab-select{margin-bottom:22px}
+#captureOptions .lab-select span{font-size:14px;font-weight:510}
+.footprint-detail{min-width:0;border-left:1px solid var(--grid);padding-left:clamp(18px,3vw,42px)}
+#captureMetrics{display:grid;grid-template-columns:1fr .85fr 1fr;gap:10px;margin:0 0 20px}
+#captureMetrics strong{display:block;color:var(--navy);font-weight:665;font-size:clamp(20px,2.2vw,27px);letter-spacing:-.034em;line-height:1.3}
+#captureMetrics div:first-child strong{color:var(--sea)}
+#captureMetrics span{font-weight:490;font-size:14px;color:var(--ink3)}
+#footprint svg,#scaleGraph svg{display:block;max-width:100%;height:auto}
+.frame-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 19px;padding:12px 0 17px;font-weight:465;color:var(--ink2);font-size:13px}
+.frame-legend span{display:inline-flex;align-items:center;gap:7px}
+.frame-legend span::before{content:'';width:16px;height:10px;border:1.6px solid #286596;background:#dcebf8}
+.frame-legend span:nth-child(2)::before{background:#eee8f6;border-color:#74519d;border-style:dashed}
+.frame-legend span:nth-child(3)::before{background:#8fd1c1;border-color:#00786f}
+#overlapStory,#motionNote{font-size:14px}
+.scale-work{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:clamp(28px,4vw,48px)}
+.scale-work>div{min-width:0}
+#scaleGraph{cursor:crosshair;margin:0 0 18px}
+.scale-work .lab-pairs>div{grid-template-columns:1fr auto;gap:8px}
+#rowResults{margin:10px 0 17px}
+#rowResults dd{font-weight:620}
+#sampleData{margin-top:14px}
+#sampleRow{margin-bottom:0}
+#assumptions i{font-family:Georgia,serif;font-size:1.04em;color:var(--navy)}
+@media(max-width:850px){
+ .camera-work,.scale-work{grid-template-columns:minmax(0,1fr);gap:22px}
+ .footprint-detail{border:0;padding:0}
+ #captureOptions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 24px;align-items:center}
+ #captureOptions .lab-select,#minAngle{grid-column:1/-1}
+ #captureOptions .lab-select{margin:10px 0;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+ #captureOptions :is(input[type=range],#pitch){margin:0}
+ #minAngle{margin:-3px 0 2px}
+ #captureMetrics{padding-top:17px;border-top:1px solid var(--grid)}
+}
+@media(max-width:530px){
+ .camera-menu .lab-actions{gap:6px}
+ .camera-menu .a-action,.camera-work .a-action{font-size:13px;min-height:40px;padding:8px 10px}
+ #captureOptions{grid-template-columns:minmax(0,1fr);gap:6px}
+ #captureOptions .lab-select{display:flex;justify-content:space-between;gap:6px;margin:5px 0 13px}
+ #captureOptions .lab-select select{font-size:13px}
+ #captureOptions input[type=range]{margin-bottom:7px}
+ #minAngle{margin:0 0 9px}
+ #captureMetrics{gap:6px}
+ #captureMetrics strong{font-size:clamp(16px,4.9vw,20px)}
+ #captureMetrics span{font-size:12.5px}
+ .frame-legend{gap:7px 12px;font-size:12.5px}
+ .frame-legend span{gap:5px}
+ .frame-legend span::before{width:12px}
+ .scale-work .lab-pairs>div{font-size:13px}
+}

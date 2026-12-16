@@ -1,0 +1,141 @@
+{
+  "profile": "1.4",
+  "example": false,
+  "sources": [
+    {
+      "id": "s17522874",
+      "url": "https://zenodo.org/records/17522874/files/HRP4K.zip?download=1",
+      "locator": "HRP4K/train.json, verified member SHA-256",
+      "checked": "2026-12-16T04:30:00Z",
+      "sha256": "4ecd641fba3e3d689fb4faa031a39b377e4940919289e3b95f2c7e4cbb67f0b3",
+      "basis": "manifest",
+      "reviewer_role": "software"
+    },
+    {
+      "id": "s17522874z",
+      "url": "https://doi.org/10.5281/zenodo.17522874",
+      "locator": "Zenodo release and ZIP central directory",
+      "checked": "2026-12-16T04:30:00Z",
+      "sha256": null,
+      "basis": "manifest",
+      "reviewer_role": "software"
+    },
+    {
+      "id": "s21941931",
+      "url": "https://zenodo.org/records/21941931/files/HRP4K.zip?download=1",
+      "locator": "HRP4K/train.json, verified member SHA-256",
+      "checked": "2026-12-16T04:30:00Z",
+      "sha256": "4ecd641fba3e3d689fb4faa031a39b377e4940919289e3b95f2c7e4cbb67f0b3",
+      "basis": "manifest",
+      "reviewer_role": "software"
+    },
+    {
+      "id": "s21941931z",
+      "url": "https://doi.org/10.5281/zenodo.21941931",
+      "locator": "Zenodo release and ZIP central directory",
+      "checked": "2026-12-16T04:30:00Z",
+      "sha256": null,
+      "basis": "manifest",
+      "reviewer_role": "software"
+    }
+  ],
+  "findings": [
+    {
+      "id": "h17522874v",
+      "subject": "h17522874",
+      "criterion": "train image coverage",
+      "state": "N",
+      "basis": [
+        "s17522874",
+        "s17522874z"
+      ],
+      "note": "Referenced training JPEGs absent: 1917",
+      "supersedes": null
+    },
+    {
+      "id": "h21941931v",
+      "subject": "h21941931",
+      "criterion": "train image coverage",
+      "state": "Y",
+      "basis": [
+        "s21941931",
+        "s21941931z"
+      ],
+      "note": "Referenced training JPEGs absent: 0",
+      "supersedes": null
+    }
+  ],
+  "releases": [
+    {
+      "id": "h17522874",
+      "family": "HRP4K",
+      "distribution": "https://zenodo.org/records/17522874/files/HRP4K.zip?download=1",
+      "version": "1.0",
+      "lineage": [],
+      "counts": [
+        {
+          "id": "h17522874n0",
+          "unit": "JPEG members",
+          "count": 2286,
+          "subset": "train",
+          "kind": "listed",
+          "basis": "s17522874z"
+        },
+        {
+          "id": "h17522874n1",
+          "unit": "COCO image records",
+          "count": 4203,
+          "subset": "train",
+          "kind": "listed",
+          "basis": "s17522874"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "license_scope": "Check release and intended use",
+      "retrieval": "incomplete",
+      "manifest_sha256": null
+    },
+    {
+      "id": "h21941931",
+      "family": "HRP4K",
+      "distribution": "https://zenodo.org/records/21941931/files/HRP4K.zip?download=1",
+      "version": "1.01",
+      "lineage": [
+        {
+          "parent": "h17522874",
+          "relation": "supersedes",
+          "basis": "s21941931z"
+        }
+      ],
+      "counts": [
+        {
+          "id": "h21941931n0",
+          "unit": "JPEG members",
+          "count": 4203,
+          "subset": "train",
+          "kind": "listed",
+          "basis": "s21941931z"
+        },
+        {
+          "id": "h21941931n1",
+          "unit": "COCO image records",
+          "count": 4203,
+          "subset": "train",
+          "kind": "listed",
+          "basis": "s21941931"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "license_scope": "Check release and intended use",
+      "retrieval": "manifest",
+      "manifest_sha256": null
+    }
+  ],
+  "captures": [],
+  "items": [],
+  "segments": [],
+  "surveys": [],
+  "treatments": [],
+  "matches": [],
+  "evaluations": []
+}

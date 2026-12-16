@@ -9,3 +9,5 @@ Thumbs.db
 __pycache__/
 verification/test-*.xlsx
 _site/
+research/results/
+research/.venv/

@@ -1,0 +1,84 @@
+/* Reuse the current navigation and typography on the register, guide and contribution pages. */
+.atlas-subpage{font-family:var(--display);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+.atlas-subpage .nav{position:sticky;top:0;z-index:90}
+.atlas-subpage .nav-inner{display:flex;flex-wrap:nowrap;padding:0 22px;min-height:0;margin:auto;align-items:center}
+.atlas-subpage .brand{display:flex;align-items:center;flex-shrink:0;text-decoration:none}
+.atlas-subpage .brand span{margin:0}
+.atlas-subpage .brand .logo{display:grid;place-items:center}
+.atlas-subpage .nav-links{margin:0 0 0 auto;width:auto}
+.atlas-subpage .nav-links a{text-decoration:none}
+.atlas-subpage :is(h1,h2,h3){color:var(--navy)}
+.atlas-subpage .page-intro>p{color:var(--ink2);font-size:17px}
+.atlas-subpage .page-intro h1{margin:22px 0 16px}
+.atlas-subpage .page-intro a,.atlas-subpage .guide nav a{text-decoration:underline;text-decoration-color:#a6c5df}
+.atlas-subpage .page-intro a:hover,.atlas-subpage .guide nav a:hover{text-decoration-color:currentColor}
+.atlas-subpage .btn.primary,.atlas-subpage .button.primary{background:var(--tone);border-color:var(--tone);color:#fff}
+.atlas-subpage .btn.primary:hover,.atlas-subpage .button.primary:hover{background:var(--tone-dark)}
+.atlas-subpage .guide>nav{top:88px}
+.atlas-subpage .guide,.atlas-subpage .record{max-width:1212px}
+.atlas-subpage .guide p,.atlas-subpage .guide li{color:#34495e;max-width:80ch}
+.atlas-subpage .guide article{min-width:0}
+.atlas-subpage .guide>nav a{font-weight:530}
+.atlas-subpage .guide ol{padding-inline-start:22px}
+.atlas-subpage .guide li+li{margin-top:8px}
+.atlas-subpage .guide th,.atlas-subpage .guide td{vertical-align:top}
+.atlas-subpage .record h1{overflow-wrap:anywhere}
+.atlas-subpage .record-aside{top:87px;max-height:calc(100svh - 110px);overflow:auto;scrollbar-width:thin}
+.atlas-subpage .record-aside>p{overflow-wrap:anywhere}
+.atlas-subpage .record-samples img{object-fit:contain;background:#e7ecf0}
+.record-observations{margin:22px 0;padding:23px 26px;border-radius:14px;background:#fff;scroll-margin-top:15px}
+.record-observations h2{font-size:22px;margin:0 0 12px}
+.record-observations h3{font-size:17px;margin:18px 0 7px}
+.record-observations p{font-size:14px;color:var(--ink2);margin:8px 0 14px}
+.record-observations .probe{font-weight:620;font-size:15px;color:#056961}
+.record-observations .probe.unresolved{color:#97421e}
+.record-observations .record-assessment{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;text-decoration:none;border-bottom:1px solid var(--grid);padding:12px 0}
+.record-assessment:first-of-type{border-top:1px solid var(--grid)}
+.record-assessment span{font-size:15px;font-weight:580}
+.record-assessment:hover span{text-decoration:underline}
+.record-assessment small{display:block;color:var(--ink3);font-size:13px;margin-top:4px;font-weight:435}
+.record-assessment b{font-size:13px;font-weight:590;color:#184f83}
+.record-assessment b.blocked{color:#983f1c}
+.record-observations .record-more{display:flex;gap:9px 19px;flex-wrap:wrap;margin:17px 0 0}
+.atlas-subpage .breadcrumb{margin-bottom:21px}
+@media(max-width:895px){
+ .atlas-subpage .nav-inner{padding-inline:15px}
+ .atlas-subpage .nav-links{width:auto;margin:0}
+ .atlas-subpage .guide{grid-template-columns:165px minmax(0,1fr)}
+}
+@media(max-width:680px){
+ .atlas-subpage .record,.atlas-subpage .guide{padding-inline:15px}
+ .atlas-subpage .guide>nav{white-space:normal;flex-wrap:wrap;gap:9px 16px}
+ .atlas-subpage .guide table{font-size:13px;line-height:1.45}
+ .atlas-subpage .guide th,.atlas-subpage .guide td{padding:8px 6px;hyphens:auto}
+ .atlas-subpage .record-main{width:100%}
+ .atlas-subpage .record-aside{max-height:none;top:0;overflow:visible}
+ .atlas-subpage .record .meta{grid-template-columns:minmax(78px,30%) minmax(0,1fr)}
+ .atlas-subpage .record h2{font-size:22px}
+ .atlas-subpage .record-aside h2{font-size:20px}
+ .record-observations{padding:17px}
+ .record-observations .record-assessment{grid-template-columns:minmax(0,1fr);gap:5px}
+ .record-observations p{font-size:14px}
+ .atlas-subpage .page-intro>p{font-size:16px}
+ .atlas-subpage .site-footer{flex-wrap:wrap}
+}
+@media(max-width:420px){
+ .atlas-subpage .guide h1{font-size:32px}
+ .atlas-subpage .record h1{font-size:28px}
+ .atlas-subpage .record .meta{display:block}
+ .atlas-subpage .meta dt{border:0;font-weight:600;padding:12px 0 2px}
+ .atlas-subpage .meta dd{padding:2px 0 12px}
+}
+
+@media(max-width:650px){
+ .schema-page .table-wrap{border:0}
+ .schema-page table,.schema-page tbody,.schema-page caption,.schema-page td{display:block;width:100%;text-align:left}
+ .schema-page thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .schema-page caption{background:#e5edf5;padding:14px 16px;color:var(--navy)}
+ .schema-page tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;padding:14px 16px;border-bottom:1px solid var(--grid)}
+ .schema-page td{min-width:0;border:none;white-space:normal;padding:0;font-size:14px;line-height:1.55}
+ .schema-page td:first-child{min-width:0}
+ .schema-page td:nth-child(2){font-size:12px;color:var(--ink3);align-self:start}
+ .schema-page td:last-child{grid-column:1/-1;color:var(--ink2)}
+ .schema-page td code{font-size:12px;overflow-wrap:anywhere}
+}

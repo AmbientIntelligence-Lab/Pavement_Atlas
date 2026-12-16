@@ -66,3 +66,34 @@ vm.runInContext(app.match(/function updateAir[^\n]+/)[0]+'\n'+functionText('rend
 renderContext.updateAir();assert.ok(calls.includes('renderGallery'),'weight changes refresh year-sorted gallery scores');
 calls.length=0;renderContext.renderAll();assert.ok(calls.includes('updateWeightLabels'),'filter changes refresh screening cohort count');
 console.log(JSON.stringify({status:'PASS',negatedDistressRecords:5,licenseCases:licenseCases.length,catalogLicenseRecords:catalog.length},null,2));
+
+// Table-only controls combine with the group facets. A single click must
+// change the state once, and mutually exclusive platform counts must not mix.
+const handlers={},state={q:'',uniq:false,multi:false,conf:false};
+const buttons=new Map();
+for(const id of ['tUniq','tMulti','tConf','fQ']){
+ buttons.set(id,{classList:{toggle(){}},setAttribute(k,v){this[k]=v;}});
+}
+const registry=vm.createContext({
+ state,gfBase:()=>catalog,
+ bind:(id,evt,handler)=>{assert.equal(evt,'click');handlers[id]=handler;},
+ document:{getElementById:id=>buttons.get(id)},
+ sortRows:rows=>rows,renderTable(){},gfClearAll(){},
+ URLSearchParams,location:{search:''}
+});
+vm.runInContext(functionText('filtered')+'\n'+app.slice(
+ app.indexOf('const registerFilters='),app.indexOf("document.querySelectorAll('.ms-btn[data-dim]').forEach(b=>b.addEventListener")
+),registry);
+handlers.tUniq();assert.equal(registry.filtered().length,207);
+assert.equal(buttons.get('tUniq')['aria-pressed'],'true');
+handlers.tMulti();assert.equal(registry.filtered().length,26);
+assert.equal(buttons.get('tUniq')['aria-pressed'],'false');
+handlers.tConf();
+assert.deepEqual(registry.filtered().map(d=>d.id),catalog.filter(d=>d.plats.length>1&&d.confl.length).map(d=>d.id));
+handlers.fReset();assert.equal(registry.filtered().length,233);
+state.q='  ds-096  ';assert.deepEqual(registry.filtered().map(d=>d.id),['DS-096']);
+state.q='no match expected 4371';assert.equal(registry.filtered().length,0);
+handlers.fReset();assert.equal(registry.filtered().length,233);
+assert.equal(catalog.filter(d=>!d.yr).length,145);
+assert.equal(catalog.filter(d=>!d.yr&&d.cohort.toLowerCase().startsWith('unl')).length,0);
+console.log('PASS: register narrowing, conflicting values, text search, year coverage and reset.');

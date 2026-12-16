@@ -1,0 +1,82 @@
+[
+  {
+    "id": "hrp",
+    "synthetic": false,
+    "state": "inventory only",
+    "sources": 4,
+    "releases": 2,
+    "file": "protocol/example-hrp.json"
+  },
+  {
+    "id": "masks",
+    "synthetic": false,
+    "state": "blocked",
+    "sources": 3,
+    "releases": 1,
+    "file": "protocol/example-masks.json"
+  },
+  {
+    "id": "drives",
+    "synthetic": false,
+    "state": "pending",
+    "sources": 1,
+    "releases": 1,
+    "file": "protocol/example-drives.json"
+  },
+  {
+    "id": "hpms",
+    "synthetic": false,
+    "state": "pending",
+    "sources": 2,
+    "releases": 2,
+    "file": "protocol/example-hpms.json"
+  },
+  {
+    "id": "patch",
+    "synthetic": true,
+    "state": "conditions recorded",
+    "sources": 1,
+    "releases": 1,
+    "file": "protocol/example-patch.json"
+  },
+  {
+    "id": "dialogue",
+    "synthetic": true,
+    "state": "conditions recorded",
+    "sources": 1,
+    "releases": 1,
+    "file": "protocol/example-dialogue.json"
+  },
+  {
+    "id": "linked",
+    "synthetic": true,
+    "state": "pending",
+    "sources": 1,
+    "releases": 1,
+    "file": "protocol/example-linked.json"
+  },
+  {
+    "id": "distress",
+    "synthetic": true,
+    "state": "conditions recorded",
+    "sources": 1,
+    "releases": 1,
+    "file": "protocol/example-distress.json"
+  },
+  {
+    "id": "forecast",
+    "synthetic": true,
+    "state": "conditions recorded",
+    "sources": 1,
+    "releases": 1,
+    "file": "protocol/example-forecast.json"
+  },
+  {
+    "id": "maintenance",
+    "synthetic": true,
+    "state": "conditions recorded",
+    "sources": 1,
+    "releases": 1,
+    "file": "protocol/example-maintenance.json"
+  }
+]

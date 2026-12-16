@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Read the PaveData 1.4 schema, trace ten linked sample records and check a local graph without sending it to a server.">
+<title>PaveData metadata profile · PaveData Atlas 1.4</title>
+<link rel="preload" href="assets/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/lab.css">
+<link rel="stylesheet" href="src/research.css">
+<link rel="stylesheet" href="src/profile.css">
+</head>
+<body class="research-page profile-page">
+<a class="skip-link" href="#workspace">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+ <a class="brand" href="index.html" aria-label="PaveData Atlas 1.4 home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 8 4h8l5 16M12 7v2m0 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PaveData Atlas <span class="edition">1.4</span></a>
+ <button class="atlas-menu-toggle" id="atlasMenu" aria-controls="atlasLinks" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Menu</button>
+ <div class="nav-links" id="atlasLinks">
+  <details><summary>Datasets</summary><div>
+   <a href="index.html#register">Dataset register</a><a href="index.html#gallery">Image gallery</a><a href="index.html#filters" id="navFilters">Global filters</a><a href="index.html#readiness">Evidence screening</a>
+  </div></details>
+  <details><summary>Explore</summary><div>
+   <a href="index.html#geo">World map</a><a href="index.html#modal">Sensor modalities</a><a href="index.html#ann">Annotations</a><a href="index.html#acq">Acquisition</a><a href="index.html#viewpoint">Camera viewpoint</a><a href="index.html#tasks">AI tasks</a><a href="index.html#distress">Distress types</a>
+  </div></details>
+  <a href="index.html#findings">Findings</a>
+  <details><summary>Evaluation</summary><div>
+   <a href="evaluation.html">Task and model guide</a><a href="evaluation.html#cases">Release checks</a><a href="profile.html">Metadata profile</a><a href="methods.html">Methods and sources</a><a href="research/PaveData-1.4.zip" download>Research kit (ZIP)</a>
+  </div></details>
+  <details><summary>Vehicles</summary><div>
+   <a href="index.html#av-models">Sensor explorer</a><a href="index.html#drive">Driving simulator</a><a href="capture.html">Camera geometry</a><a href="methods.html#vehicles">3D model sources</a>
+  </div></details>
+  <a href="guide.html">Guide</a>
+  <a class="atlas-contribute" href="submit.html">Contribute</a>
+ </div>
+</div></nav>
+<main id="workspace">
+<header class="lab-intro">
+ <div><h1>PaveData metadata profile</h1>
+  <p>Record which release supplied an observation, which survey measured the target and what evidence supports an evaluation. The 1.4 profile connects those records by stable identifiers.</p></div>
+ <a href="research/protocol/pavedata.schema.json" class="a-action primary" download>Download JSON Schema</a>
+</header>
+<div class="lab-jumps"><a href="#examples">Trace an example</a><a href="#check">Check local JSON</a><a href="#dictionary">Field reference</a><a href="#validation">Reproduce the checks</a><a href="schema.html">Contribution form fields</a></div>
+<noscript>Download the <a href="research/PaveData-1.4.zip">offline kit</a> for examples, the checker and a field crosswalk.</noscript>
+<section class="lab-section lab-surface" id="examples">
+ <div class="research-controls" id="exampleMenu"></div>
+ <div class="example-heading"><h2 id="exampleName">Trace an example</h2><div id="exampleBadges"></div></div>
+ <p id="exampleSummary"></p>
+ <div id="entityMenu" class="research-controls"></div>
+ <div id="entityGraph" aria-label="Incoming and outgoing ID references"></div>
+ <div class="lab-actions">
+  <button id="entityBack" class="a-action" type="button" disabled>Previous entity</button>
+  <button id="saveExample" class="a-action" type="button">Save example JSON</button>
+  <button id="copyExample" class="a-action" type="button">Copy example link</button>
+  <button id="editExample" class="a-action" type="button">Try in checker</button>
+ </div>
+ <div id="exampleFeedback" class="lab-message" role="status"></div>
+ <div id="exampleFields"></div>
+ <details class="research-table"><summary>View the full JSON graph</summary><pre id="graphPreview" class="json-preview" tabindex="0"></pre></details>
+ <div class="lab-footnote"><p>Four examples describe source observations and six are synthetic test fixtures. “Conditions recorded” reports the contents of a graph. It does not certify permission or performance. <a id="exampleSource" href="methods.html#profile">Read the evidence notes</a>.</p></div>
+</section>
+<section class="lab-section" id="check">
+ <h2>Check a graph on your device</h2>
+ <p>Paste a graph or choose a JSON file. This check runs in the browser. It does not transmit, store or follow any URL in your file. Only use a trusted local device for sensitive data.</p>
+ <div class="local-work">
+  <div><label class="file-picker" for="graphFile">Choose a local graph <input id="graphFile" type="file" accept="application/json,.json"></label>
+    <label class="json-text" for="graphEditor">PaveData 1.4 JSON
+      <textarea id="graphEditor" rows="12" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="2000000" placeholder="Paste the complete graph here or load an example above."></textarea>
+    </label>
+    <div class="lab-actions"><button type="button" id="validateGraph" class="a-action primary">Check graph</button><button id="saveGraph" class="a-action" type="button" disabled>Save checked JSON</button><button id="clearGraph" class="a-action" type="button">Clear</button></div>
+  </div>
+  <div class="local-explainer">
+   <div id="checkReport" role="status" aria-live="polite"><h3>What the checker tests</h3><p>Field types, ID references and cycles, declared split units, section overlap, measurements and timing. It cannot detect information omitted from the graph.</p></div>
+   <details><summary>Limits of the browser check</summary>
+    <p>Use the reference Python checker for final work. The browser implements the fixed 1.4 vocabulary, handles timestamps at millisecond precision and uses JavaScript numbers and URL parsing. It accepts at most 2 million characters, 64 nested levels and 3,000 entities.</p>
+    <p>Structural validation does not independently verify a source, a permission statement, a negative label or the physical accuracy of a measurement.</p>
+   </details>
+  </div>
+ </div>
+</section>
+<section class="lab-section" id="dictionary">
+ <h2>Field reference</h2>
+ <p>The graph requires a version and an example flag. Array names describe records. A count belongs to the release it describes. Adjacent records use unique IDs, including the nested counts. Use a null value only where the schema permits one.</p>
+ <div class="research-controls"><label><span>Find a field</span><input type="search" id="fieldSearch" placeholder="Try lag, unit or date"></label><label><span>Entity</span><select id="defChoice"></select></label><button class="a-action" id="fieldReset" type="button">Reset</button></div>
+ <p id="fieldStats" role="status"></p><div id="fieldList"></div>
+</section>
+<section class="lab-section" id="validation">
+ <h2>Reproduce the checks</h2>
+ <p>Unpack the <a href="research/PaveData-1.4.zip" download>research kit</a> and open a terminal in its top-level folder. Use Python 3.10 or later for the graph checker. The full analytical environment was tested with Python 3.14.7.</p>
+ <pre tabindex="0" class="commands"><code>python -m pip install "jsonschema[format-nongpl]==4.26.0"
+python code/test_profile.py
+python code/check_profile.py protocol/example-masks.json</code></pre>
+ <p>The last command should accept the structure and report a blocked evaluation. The same encoded image occurs on both sides of the proposed split. Change the independence claim to “pass” in a working copy and the graph should fail the cross-record checks.</p>
+ <p>The suite includes 23 valid and 100 deliberately invalid controls. The public profile is a proposed application of existing metadata standards. The <a href="research/protocol/crosswalk.md">field crosswalk</a> documents links to DCAT, PROV-O and Croissant. Use the separate <a href="schema.html">contribution schema</a> when submitting a record to the Atlas.</p>
+</section>
+</main>
+<footer class="lab-footer"><div><a href="index.html">PaveData Atlas 1.4</a><a href="index.html#register">Register</a><a href="index.html#findings">Findings</a><a href="evaluation.html">Evaluation</a><a href="profile.html">Metadata</a><a href="methods.html">Sources</a><a href="research/PaveData-1.4.zip" download>Research kit</a><a href="https://github.com/AmbientIntelligence-Lab/Pavement_Atlas">GitHub</a></div></footer>
+<script src="data/study.js"></script>
+<script src="src/evidence-core.js"></script>
+<script src="src/research-ui.js"></script>
+<script src="data/profile-schema.js"></script>
+<script src="data/examples.js"></script>
+<script src="src/profile-check.js"></script>
+<script src="src/profile.js"></script>
+</body></html>

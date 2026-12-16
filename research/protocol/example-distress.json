@@ -1,0 +1,367 @@
+{
+  "profile": "1.4",
+  "example": true,
+  "sources": [
+    {
+      "id": "s",
+      "url": "https://example.org/synthetic",
+      "locator": "Synthetic field book, example 1",
+      "checked": "2026-12-16T00:00:00Z",
+      "sha256": null,
+      "basis": "synthetic",
+      "reviewer_role": "simulation"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "subject": "r",
+      "criterion": "C1",
+      "state": "Y",
+      "basis": [
+        "s"
+      ],
+      "note": "Synthetic split, three independent sources stipulated for testing",
+      "supersedes": null
+    }
+  ],
+  "releases": [
+    {
+      "id": "r",
+      "family": "Synthetic teaching record",
+      "distribution": "https://example.org/synthetic.zip",
+      "version": "demo",
+      "lineage": [],
+      "counts": [
+        {
+          "id": "n",
+          "unit": "captures",
+          "count": 3,
+          "subset": "all roles",
+          "kind": "synthetic",
+          "basis": "s"
+        }
+      ],
+      "license": null,
+      "license_scope": "Example only",
+      "retrieval": "complete",
+      "manifest_sha256": null
+    }
+  ],
+  "captures": [
+    {
+      "id": "c1",
+      "release": "r",
+      "platform": "inspection van",
+      "sensor": "camera",
+      "trip": "trip1",
+      "vehicle": "vehicle1",
+      "connectivity": "unknown",
+      "automation": "manual",
+      "part_of_trip": "km 1.00 to 1.10",
+      "time": "2021-04-06T12:00:00Z",
+      "clock": "UTC",
+      "pose_accuracy_m": 1.4,
+      "sample_rate_hz": 10,
+      "calibration": "synthetic K1",
+      "processing": [
+        "orthorectification"
+      ],
+      "privacy": "no real people or vehicles",
+      "domain": "asphalt, dry, daylight",
+      "site": "site1",
+      "available_at": "2021-04-06T13:00:00Z",
+      "support": {
+        "segment": "g1",
+        "start_m": 1001,
+        "end_m": 1099
+      }
+    },
+    {
+      "id": "c2",
+      "release": "r",
+      "platform": "inspection van",
+      "sensor": "camera",
+      "trip": "trip2",
+      "vehicle": "vehicle2",
+      "connectivity": "unknown",
+      "automation": "manual",
+      "part_of_trip": "km 1.00 to 1.10",
+      "time": "2023-04-06T12:00:00Z",
+      "clock": "UTC",
+      "pose_accuracy_m": 1.4,
+      "sample_rate_hz": 10,
+      "calibration": "synthetic K1",
+      "processing": [
+        "orthorectification"
+      ],
+      "privacy": "no real people or vehicles",
+      "domain": "asphalt, dry, daylight",
+      "site": "site2",
+      "available_at": "2023-04-06T13:00:00Z",
+      "support": {
+        "segment": "g2",
+        "start_m": 1001,
+        "end_m": 1099
+      }
+    },
+    {
+      "id": "c3",
+      "release": "r",
+      "platform": "inspection van",
+      "sensor": "camera",
+      "trip": "trip3",
+      "vehicle": "vehicle3",
+      "connectivity": "unknown",
+      "automation": "manual",
+      "part_of_trip": "km 1.00 to 1.10",
+      "time": "2025-04-06T12:00:00Z",
+      "clock": "UTC",
+      "pose_accuracy_m": 1.4,
+      "sample_rate_hz": 10,
+      "calibration": "synthetic K1",
+      "processing": [
+        "orthorectification"
+      ],
+      "privacy": "no real people or vehicles",
+      "domain": "asphalt, dry, daylight",
+      "site": "site3",
+      "available_at": "2025-04-06T13:00:00Z",
+      "support": {
+        "segment": "g3",
+        "start_m": 1001,
+        "end_m": 1099
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "release": "r",
+      "capture": "c1",
+      "parent_group": "p1",
+      "derived_from": [],
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "kind": "image",
+      "transform": [],
+      "split": "train",
+      "target_type": "fatigue_area",
+      "encoding": "survey-compatible example",
+      "quality_review": "not a field observation",
+      "dialogue_group": null,
+      "prompt_template": null,
+      "role_pattern": null
+    },
+    {
+      "id": "i2",
+      "release": "r",
+      "capture": "c2",
+      "parent_group": "p2",
+      "derived_from": [],
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "kind": "image",
+      "transform": [],
+      "split": "val",
+      "target_type": "fatigue_area",
+      "encoding": "survey-compatible example",
+      "quality_review": "not a field observation",
+      "dialogue_group": null,
+      "prompt_template": null,
+      "role_pattern": null
+    },
+    {
+      "id": "i3",
+      "release": "r",
+      "capture": "c3",
+      "parent_group": "p3",
+      "derived_from": [],
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "kind": "image",
+      "transform": [],
+      "split": "test",
+      "target_type": "fatigue_area",
+      "encoding": "survey-compatible example",
+      "quality_review": "not a field observation",
+      "dialogue_group": null,
+      "prompt_template": null,
+      "role_pattern": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "g1",
+      "network": "Synthetic network",
+      "network_version": "synthetic-fixed",
+      "agency": "A",
+      "corridor": "corridor1",
+      "route": "road1",
+      "direction": "N",
+      "lane": "1",
+      "start_m": 1000,
+      "end_m": 1100,
+      "crs": "local engineering grid",
+      "linear_reference": "ascending chainage",
+      "width_m": 3.6
+    },
+    {
+      "id": "g2",
+      "network": "Synthetic network",
+      "network_version": "synthetic-fixed",
+      "agency": "A",
+      "corridor": "corridor2",
+      "route": "road2",
+      "direction": "N",
+      "lane": "1",
+      "start_m": 1000,
+      "end_m": 1100,
+      "crs": "local engineering grid",
+      "linear_reference": "ascending chainage",
+      "width_m": 3.6
+    },
+    {
+      "id": "g3",
+      "network": "Synthetic network",
+      "network_version": "synthetic-fixed",
+      "agency": "A",
+      "corridor": "corridor3",
+      "route": "road3",
+      "direction": "N",
+      "lane": "1",
+      "start_m": 1000,
+      "end_m": 1100,
+      "crs": "local engineering grid",
+      "linear_reference": "ascending chainage",
+      "width_m": 3.6
+    }
+  ],
+  "surveys": [
+    {
+      "id": "y1",
+      "segment": "g1",
+      "date": "2021-04-08T12:00:00Z",
+      "available_at": "2021-04-08T18:00:00Z",
+      "metric": "fatigue_area",
+      "value": 18.0,
+      "unit": "m2",
+      "status": "observed",
+      "method": "synthetic combined non-overlapping severity polygons",
+      "basis": "s",
+      "width_m": 3.6,
+      "uncertainty": null
+    },
+    {
+      "id": "y2",
+      "segment": "g2",
+      "date": "2023-04-08T12:00:00Z",
+      "available_at": "2023-04-08T18:00:00Z",
+      "metric": "fatigue_area",
+      "value": 18.0,
+      "unit": "m2",
+      "status": "observed",
+      "method": "synthetic combined non-overlapping severity polygons",
+      "basis": "s",
+      "width_m": 3.6,
+      "uncertainty": null
+    },
+    {
+      "id": "y3",
+      "segment": "g3",
+      "date": "2025-04-08T12:00:00Z",
+      "available_at": "2025-04-08T18:00:00Z",
+      "metric": "fatigue_area",
+      "value": 18.0,
+      "unit": "m2",
+      "status": "observed",
+      "method": "synthetic combined non-overlapping severity polygons",
+      "basis": "s",
+      "width_m": 3.6,
+      "uncertainty": null
+    }
+  ],
+  "treatments": [],
+  "matches": [
+    {
+      "id": "m1",
+      "item": "i1",
+      "survey": "y1",
+      "segment": "g1",
+      "overlap": 0.98,
+      "lag_days": 2,
+      "origin": null,
+      "work_history": "documented",
+      "method": "illustrative matched extent on one lane",
+      "quality_flag": "accepted",
+      "basis": "s"
+    },
+    {
+      "id": "m2",
+      "item": "i2",
+      "survey": "y2",
+      "segment": "g2",
+      "overlap": 0.98,
+      "lag_days": 2,
+      "origin": null,
+      "work_history": "documented",
+      "method": "illustrative matched extent on one lane",
+      "quality_flag": "accepted",
+      "basis": "s"
+    },
+    {
+      "id": "m3",
+      "item": "i3",
+      "survey": "y3",
+      "segment": "g3",
+      "overlap": 0.98,
+      "lag_days": 2,
+      "origin": null,
+      "work_history": "documented",
+      "method": "illustrative matched extent on one lane",
+      "quality_flag": "accepted",
+      "basis": "s"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "e",
+      "task": "distress",
+      "purpose": "test rules on synthetic inputs",
+      "target_population": "synthetic asphalt section",
+      "claim": "benchmark",
+      "identity": "pass",
+      "fit": "pass",
+      "permission": "pass",
+      "independence": "pass",
+      "linkage": "pass",
+      "releases": [
+        "r"
+      ],
+      "inputs": [
+        "i1",
+        "i2",
+        "i3"
+      ],
+      "references": [
+        "y1",
+        "y2",
+        "y3"
+      ],
+      "information_cutoff": null,
+      "horizon_days": null,
+      "budget": null,
+      "split_units": [
+        "section"
+      ],
+      "metric": "absolute error, percentage points",
+      "uncertainty_unit": "section",
+      "tolerance": {
+        "min_overlap": 0.95,
+        "max_abs_lag_days": 7,
+        "max_position_error_m": 3
+      },
+      "intended_use": "teaching example only",
+      "basis": [
+        "s"
+      ]
+    }
+  ]
+}

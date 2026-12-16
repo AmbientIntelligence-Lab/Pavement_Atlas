@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="PaveData Atlas: 233 dataset and release records for pavement and autonomous-driving research, with source links, evidence-based screening, filters and interactive simulations.">
-<meta property="og:title" content="PaveData Atlas 1.3 — Pavement-AI Dataset Explorer">
+<meta property="og:title" content="PaveData Atlas 1.4 — Pavement data and evaluation for AI research">
 <meta property="og:description" content="Explore 233 pavement and autonomous-driving dataset references, their collection methods, source evidence and reuse terms.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230a84ff%27/%3E%3Cpath d=%27M14 46 26 16h12l12 30%27 stroke=%27%23fff%27 stroke-width=%276%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<title>PaveData Atlas 1.3 — Pavement-AI Dataset Explorer</title>
+<title>PaveData Atlas 1.4 — Pavement data and evaluation for AI research</title>
 <style>
 :root{
   --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
@@ -37,14 +37,6 @@ button,input,select{font:inherit;color:inherit} button{cursor:pointer}
 .nav-links a{color:var(--ink2);font-size:12.5px;padding:7px 11px;border-radius:980px;white-space:nowrap;transition:background .15s,color .15s}
 .nav-links a:hover{background:rgba(0,0,0,.05);color:var(--ink);text-decoration:none}
 
-/* ---------- hero ---------- */
-.hero{max-width:900px;margin:auto;text-align:center;padding:76px 22px 30px}
-.eyebrow{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em;text-transform:none}
-.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.022em;font-weight:700;margin:10px 0 16px}
-.hero h1 .grad{background:linear-gradient(100deg,#0a84ff 10%,#5e5ce6 55%,#bf5af2 95%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:18px;color:var(--ink2);max-width:720px;margin:0 auto;letter-spacing:-.005em}
-.hero-cta{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{border:0;border-radius:980px;padding:11px 22px;font-size:14.5px;font-weight:500;transition:transform .12s ease,background .15s;display:inline-flex;align-items:center;gap:7px}
 .btn:active{transform:scale(.97)}
 .btn-fill{background:var(--accent);color:#fff}
@@ -136,12 +128,12 @@ main{max-width:1200px;margin:auto;padding:10px 22px 80px}
 .reg-panel{border-radius:var(--r-lg);overflow:hidden}
 .reg-filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;padding:16px 18px 6px}
 .reg-filters2{display:flex;gap:10px;align-items:center;padding:8px 18px 14px;flex-wrap:wrap}
-.f label{display:block;font-size:10.5px;font-weight:650;color:var(--ink3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.f label{display:block;font-size:10.5px;font-weight:650;color:var(--ink3);margin-bottom:4px;letter-spacing:.01em}
 .f input,.f select{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;outline:none;font-size:13.5px;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
 .f select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%236e6e73' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 11px center;padding-right:28px}
 .f input:focus,.f select:focus{border-color:var(--accent);box-shadow:0 0 0 3.5px rgba(0,113,227,.14)}
 .tgl{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);font-weight:550;border:1px solid var(--line);border-radius:980px;padding:6px 12px;background:#fff;transition:all .15s;cursor:pointer;user-select:none}
-.tgl input{display:none}
+.tgl:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .tgl.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
 .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(0,113,227,.10);color:var(--accent);border-radius:980px;padding:5px 8px 5px 11px;font-size:12px;font-weight:600}
@@ -162,7 +154,7 @@ tbody tr:hover{background:rgba(0,113,227,.045)}
 .trow{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .tg{display:inline-block;border-radius:6px;padding:2.5px 7px;font-size:9.5px;font-weight:650;background:rgba(0,0,0,.055);color:var(--ink2)}
 .tg.pl{background:rgba(0,113,227,.1);color:var(--accent)}
-.tg.un{background:rgba(255,159,10,.15);color:#b06e00}
+.tg.un{background:rgba(255,159,10,.15);color:#875000}
 .tg.mr{background:rgba(52,199,89,.14);color:#1d7a3d}
 .tg.cf{background:rgba(255,69,58,.12);color:#c22e26}
 .pill{display:inline-block;border-radius:980px;padding:3.5px 9px;font-size:10px;font-weight:650;white-space:nowrap}
@@ -240,7 +232,7 @@ tbody tr:hover{background:rgba(0,113,227,.045)}
 .pager button:hover{border-color:var(--accent);color:var(--accent)}
 .pager button.cur{background:var(--accent);border-color:var(--accent);color:#fff}
 .pager button:disabled{opacity:.35;pointer-events:none}
-.dcard{display:flex;flex-direction:column;border-radius:var(--r-md);overflow:hidden;background:#fff;box-shadow:var(--shadow);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.dcard{position:relative;display:flex;flex-direction:column;border-radius:var(--r-md);overflow:hidden;background:#fff;box-shadow:var(--shadow);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
 @media(hover:hover){.dcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}}
 .dcard .cover{position:relative;height:170px;background:#1c1c1e}
 .dcard .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s cubic-bezier(.32,.72,0,1)}
@@ -252,7 +244,11 @@ tbody tr:hover{background:rgba(0,113,227,.045)}
 .dcard .meta-chips{display:flex;flex-wrap:wrap;gap:4px}
 .dcard .hl{font-size:11.5px;color:var(--ink2);line-height:1.45}
 .dcard .src-line{margin-top:auto;padding-top:8px;border-top:1px solid rgba(0,0,0,.05);font-size:10.5px;color:var(--ink3);display:flex;justify-content:space-between;gap:8px;align-items:center}
-.dcard .src-line a{font-weight:650;font-size:11px;white-space:nowrap}
+.dcard .src-line a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:32px;font-weight:650;font-size:12px;white-space:nowrap}
+.dcard .record-link::after{content:"";position:absolute;inset:0}
+.dcard:has(.record-link:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
+html body .dcard .record-link{color:inherit;text-decoration:none}
+.dcard:hover .record-link,.dcard .record-link:focus-visible{text-decoration:underline}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 /* sheet sample strip */
 .sh-samples{display:flex;gap:9px;overflow-x:auto;padding:4px 0 8px}
@@ -413,7 +409,7 @@ tbody tr:hover{background:rgba(0,113,227,.045)}
 .dr-lab{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink2);margin:0 4px;font-variant-numeric:tabular-nums;width:calc(100% - 8px);flex:1 0 calc(100% - 8px)}
 .dr-lab .dr-lv,.dr-lab .dr-hv{font-weight:700;color:var(--ink)}
 .dr-nr{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink3)}
-.dr-nr input{accent-color:var(--accent);width:13px;height:13px}
+.dr-nr input{accent-color:var(--accent);width:24px;height:24px;flex:0 0 24px;cursor:pointer}
 /* register bar v8 */
 .reg-bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 18px 6px}
 .ms-btn{border:1px solid var(--line);background:#fff;border-radius:980px;padding:8px 12px 8px 13px;font-size:12.5px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:7px;transition:all .15s;cursor:pointer}
@@ -423,7 +419,7 @@ tbody tr:hover{background:rgba(0,113,227,.045)}
 .ms-btn .ms-n:empty{display:none}
 .ms-btn::after{content:"▾";font-size:10px;opacity:.6}
 .reg-range{min-width:230px;flex:1}
-.reg-range label{font-size:10.5px;font-weight:650;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+.reg-range label{font-size:10.5px;font-weight:650;color:var(--ink3);letter-spacing:.01em}
 .ms-pop{position:absolute;z-index:65;width:310px;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border:1px solid rgba(0,0,0,.08);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden;transform-origin:top left;animation:msIn .18s cubic-bezier(.32,.72,0,1)}
 .ms-pop.open{display:flex}
 @keyframes msIn{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
@@ -442,6 +438,15 @@ tbody tr:hover{background:rgba(0,113,227,.045)}
 .ms-hint{font-size:10.5px;color:var(--ink3)}
 .th-f{border:0;background:transparent;color:var(--ink3);cursor:pointer;padding:0 0 0 5px;font-size:11px;vertical-align:middle}
 .th-f:hover,.th-f.on{color:var(--accent)}
+#register .th-f{min-width:28px;min-height:28px;padding:4px}
+#register .th-f svg{width:14px;height:14px}
+#register th{font-size:12.5px;letter-spacing:0;text-transform:none;padding-block:7px}
+#register .reg-sort{border:0;background:none;color:inherit;font:inherit;padding:5px 0;min-width:26px;min-height:28px;cursor:pointer}
+#register .reg-sort:hover,#register th[aria-sort] .reg-sort{color:var(--tone)}
+#register th[aria-sort="ascending"] .reg-sort::after{content:" ↑"}
+#register th[aria-sort="descending"] .reg-sort::after{content:" ↓"}
+#register .table-wrap{scroll-padding-top:55px}
+#register .ds-name{display:inline-block}
 .th-f.on::after{content:"●";font-size:7px;margin-left:2px}
 /* ===== v8 simulation controls & field guide ===== */
 .sim-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
@@ -597,33 +602,96 @@ svg.zoomed .map-cap{display:none}
 }
 </style>
 <link rel="stylesheet" href="src/atlas-v12.css"><link rel="stylesheet" href="src/atlas-v13.css">
+<link rel="preload" href="assets/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/research.css">
+<link rel="stylesheet" href="src/findings.css">
 </head>
 <body>
 <a class="skip-link" href="#register">Skip to dataset register</a>
 
-<nav class="nav"><div class="nav-inner">
- <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 9 5h6l5 13" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v2M12 13v2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>PaveData Atlas <span style="color:var(--ink3);font-weight:500">1.3</span></div>
- <div class="nav-links"><a href="#geo">World Map</a><a href="#modal">Modalities</a><a href="#ann">Annotations</a><a href="#acq">Acquisition</a><a href="#viewpoint">Viewpoint</a><a href="#tasks">AI tasks</a><a href="#distress">Distress types</a><a href="#av-models">AV models</a><a href="#drive">Drive it</a><a href="#register">Register</a><a href="#gallery">Gallery</a><a href="#filters" id="navFilters">Filters</a><a href="#readiness">Screening</a><a href="submit.html">Contribute</a><a href="guide.html">Guide</a></div>
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+ <a class="brand" href="index.html" aria-label="PaveData Atlas 1.4 home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 8 4h8l5 16M12 7v2m0 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PaveData Atlas <span class="edition">1.4</span></a>
+ <button class="atlas-menu-toggle" id="atlasMenu" aria-controls="atlasLinks" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Menu</button>
+ <div class="nav-links" id="atlasLinks">
+  <details><summary>Datasets</summary><div>
+   <a href="#register">Dataset register</a><a href="#gallery">Image gallery</a><a href="#filters" id="navFilters">Global filters</a><a href="#readiness">Evidence screening</a>
+  </div></details>
+  <details><summary>Explore</summary><div>
+   <a href="#geo">World map</a><a href="#modal">Sensor modalities</a><a href="#ann">Annotations</a><a href="#acq">Acquisition</a><a href="#viewpoint">Camera viewpoint</a><a href="#tasks">AI tasks</a><a href="#distress">Distress types</a>
+  </div></details>
+  <a href="#findings">Findings</a>
+  <details><summary>Evaluation</summary><div>
+   <a href="evaluation.html">Task and model guide</a><a href="evaluation.html#cases">Release checks</a><a href="profile.html">Metadata profile</a><a href="methods.html">Methods and sources</a><a href="research/PaveData-1.4.zip" download>Research kit (ZIP)</a>
+  </div></details>
+  <details><summary>Vehicles</summary><div>
+   <a href="#av-models">Sensor explorer</a><a href="#drive">Driving simulator</a><a href="capture.html">Camera geometry</a><a href="methods.html#vehicles">3D model sources</a>
+  </div></details>
+  <a href="guide.html">Guide</a>
+  <a class="atlas-contribute" href="submit.html">Contribute</a>
+ </div>
 </div></nav>
 
-<header class="hero">
- 
- <h1>Find the right data<br>for the road ahead.</h1>
- <p><b id="heroN">233</b> pavement and autonomous-driving datasets. Explore the evidence, compare collection methods, and follow the source links to the data you need.</p><p class="release-note">Atlas 1.3 · source workbook v4.0 · documentation-based screening</p>
- <div class="hero-cta">
-  <button class="btn btn-fill" onclick="document.getElementById('register').scrollIntoView({behavior:'auto'})">Browse the register</button>
-  <button class="btn btn-ghost" onclick="document.getElementById('geo').scrollIntoView({behavior:'auto'})">Explore the map</button>
+<header class="atlas-cover">
+ <div class="cover-inner">
+  <div class="cover-text">
+   <h1>Pavement data<br>for AI research</h1>
+   <p>Explore <b id="heroN">233</b> pavement and driving records. Trace a release to its source, check for overlap across tasks and plan an evaluation.</p>
+   <div class="cover-actions"><a class="a-action primary" href="#register">Browse datasets<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a><a class="a-action" href="evaluation.html">Plan a study</a></div>
+   <p class="cover-note">Includes the <a href="profile.html">PaveData 1.4 metadata profile</a> and <a href="research/PaveData-1.4.zip" download>offline research kit</a>.</p>
+  </div>
+  <figure class="cover-viz" aria-labelledby="coverTitle">
+   <figcaption><a href="?figure=overlap#findings" id="coverTitle">Where do PaveBench test images reappear?</a></figcaption>
+   <div class="dot-stage"><svg id="coverDots" role="img" viewBox="0 0 540 220" aria-label="Training matches among 1,188 segmentation test paths"></svg></div>
+   <div class="cover-choice" role="group" aria-label="Which training files should be checked?">
+    <span>Compare with</span>
+    <button data-cover="4" aria-pressed="false">Segmentation</button>
+    <button data-cover="1" aria-pressed="true">Classification</button>
+    <button data-cover="7" aria-pressed="false">All three</button>
+   </div>
+   <p id="coverResult" aria-live="polite">Each dot is one segmentation test path. Highlighted paths have an identical encoded image in the selected training set.</p>
+  </figure>
  </div>
 </header>
 
-<div class="kpis" id="kpis"></div>
-
 <main>
+<section class="section" id="findings" aria-labelledby="findingTitle">
+ <div class="research-head"><h2 id="findingTitle">Research findings</h2><a href="methods.html">Methods and sources<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></a></div>
+ <div class="figure-book">
+  <div id="figureMenu" role="tablist" aria-label="Choose an analysis"></div>
+  <div id="figurePage" role="tabpanel" tabindex="0">
+   <div class="figure-lead">
+    <div><h3 id="plotTitle">Check for shared images</h3><p id="plotIntro">Use the study controls to compare a fixed release or a filtered set of register records.</p></div>
+    <div class="figure-tools" aria-label="Figure tools">
+     <button type="button" id="copyFigure" title="Copy link to this view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 13 6-6m-4.2-.4 2-2a3.5 3.5 0 0 1 5 5l-2 2m-2.6 1.8-2 2a3.5 3.5 0 0 1-5-5l2-2"/></svg>Link</button>
+     <button type="button" id="saveSvg" title="Download a vector figure"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>SVG</button>
+     <button type="button" id="saveCsv" title="Download the table"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM3 8h14m-14 4h14M8 8v9"/></svg>CSV</button>
+    </div>
+   </div>
+   <div class="research-controls" id="plotControls"></div>
+   <div class="figure-body">
+    <div class="plot-main"><div id="plotMount"></div><div id="plotLegend"></div></div>
+    <div id="plotAside" role="group" aria-label="Reading the selected result"></div>
+   </div>
+   <div id="plotExtra"></div>
+   <div id="plotFoot"></div>
+   <details class="research-table"><summary>View data as a table</summary><div id="plotTable"></div></details>
+   <div id="plotFeedback" role="status"></div>
+   <div class="sr-only" id="plotLive" aria-live="polite" aria-atomic="true"></div>
+   <noscript>Interactive figures require JavaScript. <a href="research/PaveData-1.4.zip">Download the research tables, examples and code.</a></noscript>
+  </div>
+ </div>
+ <div class="evaluation-ribbon" id="evaluation">
+  <div><h3>Design a pavement study</h3><p>Choose a task, define the sampling unit and check a specific release against the claim you want to make.</p></div>
+  <div><a class="a-action primary" href="evaluation.html">Compare 11 tasks</a><a class="a-action" href="profile.html">Explore the schema</a></div>
+ </div>
+</section>
+
+<div class="kpis" id="kpis" aria-label="Full register summary"></div>
+
+
 <section class="section" id="geo">
  <div class="sec-head">
-  <h2>Where the pavement data comes from.</h2>
-  <p>Each dot is a country with at least one dataset whose collection location is reported.
-  Scroll or pinch to zoom, drag to pan. Click dots or rows to select <b>one or more</b> countries — for example United States and China together.</p></div>
+  <h2>Reported collection locations</h2><p>Each dot marks a country named in at least one record. Select a dot or a row to filter the Atlas. Multiple countries can describe the same release. The markers show country-level coverage.</p></div>
  <div class="map-wrap">
   <div class="card map-card"><div class="map-view"><div id="mapBox"></div>
    <div class="map-tools"><button id="mapZin" title="Zoom in" aria-label="Zoom in">+</button><button id="mapZout" title="Zoom out" aria-label="Zoom out">−</button><button id="mapReset" title="Reset view" aria-label="Reset view">⟲</button></div>
@@ -637,70 +705,58 @@ svg.zoomed .map-cap{display:none}
 
 <section class="section" id="modal">
  <div class="sec-head"><div class="kicker">Data modalities</div>
-  <h2>More than photographs.</h2>
-  <p>The inventory records visual, geometric and telemetry modalities. Illustrations are stylized examples —
-  follow a dataset's link for real imagery. Click a card to filter the register.</p></div>
+  <h2>Images, geometry and sensor signals</h2><p>Each card filters the register to records with that type of data. The illustrations are schematic. Use the original release to inspect sensor output.</p></div>
  <div class="grid c4" id="modGrid"></div>
 </section>
 
 <section class="section" id="ann">
  <div class="sec-head"><div class="kicker">Annotation types</div>
-  <h2>From a single label to every pixel.</h2>
-  <p>How ground truth is expressed across the inventory. Click a card to filter the register
-  to datasets reporting that annotation type.</p></div>
+  <h2>How the data are labeled</h2><p>Choose an annotation type to find matching records. Check the original label definitions and missing-value rules before combining them.</p></div>
  <div class="grid c3" id="annGrid"></div>
 </section>
 
 <section class="section" id="acq">
  <div class="sec-head"><div class="kicker">Acquisition platforms</div>
-  <h2>Captured from the road, the hand and the sky.</h2>
-  <p>The image source behind each dataset — also shown per dataset in the register. Click to filter.</p></div>
+  <h2>How observations were collected</h2><p>Choose an acquisition platform to filter the register. A single record can include observations from several platforms.</p></div>
  <div class="icon-cards" id="acqGrid"></div>
 </section>
 
 <section class="section" id="viewpoint">
  <div class="sec-head"><div class="kicker">Camera viewpoint</div>
-  <h2>Looking down at the surface, or ahead along the road?</h2>
-  <p>Whether a dataset's photos look straight down at the pavement (<b>nadir / top-down</b>) or ahead along
-  the road (<b>forward-facing / oblique</b>) decides which models, sensors and deployments they suit.
-  Viewpoint is only classified when stated in the source. A vehicle mount alone does not establish camera direction. Open a record to inspect the evidence. Click a card to filter.</p></div>
+  <h2>Which way does the camera face?</h2><p>A vehicle mount alone cannot establish camera direction. Select a documented viewpoint or open the <a href="capture.html">camera geometry example</a> to compare downward and oblique views.</p></div>
  <div class="icon-cards" id="viewGrid"></div>
  <div class="hint" id="viewHint"></div>
 </section>
 
 <section class="section" id="tasks">
  <div class="sec-head"><div class="kicker">Supported AI tasks</div>
-  <h2>What you can train on this data.</h2>
-  <p>Tasks as reported by the dataset records (multi-label). Click a row to filter the register.</p></div>
+  <h2>Tasks reported by the sources</h2><p>Choose a task to narrow the register. The categories can overlap. For a particular release, use the <a href="evaluation.html">evaluation guide</a> to check inputs, outcomes, permissions and splits.</p></div>
  <div class="card taskbars" id="taskList"></div>
 </section>
 
 <section class="section" id="distress">
  <div class="sec-head"><div class="kicker">Distress types</div>
-  <h2>The damage the datasets describe.</h2>
-  <p>Eight distress families with credited reference photographs and the number of datasets that label each.
-  Click a card to filter the register.</p></div>
+  <h2>Types of pavement distress</h2><p>Explore eight families of distress. Counts come from matching register descriptions and can overlap. Select a family and confirm the actual label vocabulary at the source.</p></div>
  <div class="grid c4" id="distGrid"></div>
- <div class="hint">Reference photographs illustrate each distress family; they are not samples from the listed datasets. Credits and original links are in CREDITS.md.</div>
+ <div class="hint">The illustrations come from separately credited photographs. See the <a href="CREDITS.md">original files, authors and licenses</a>.</div>
 </section>
 
 <section class="section" id="av-models">
- <div class="sec-head"><div class="kicker">AV model and sensor interactions</div><h2>Explore the vehicles. Meet their sensors.</h2><p>Explore autonomous passenger and freight models, a driver-assisted van, an ADAS car, and a lab survey vehicle. Inspect hardware, animate sensing directions, and find related public datasets for each collection setup.</p></div>
- <p class="av-open"><a href="av-model-simulation.html" target="_blank" rel="noopener">Open the standalone AV model simulation ↗</a></p>
+ <div class="sec-head"><h2>Vehicle sensors and camera coverage</h2><p>Explore autonomous passenger and freight models, a driver-assisted van, an ADAS car, and a lab survey vehicle. Inspect hardware, animate sensing directions, and find related public datasets for each collection setup.</p></div>
+ <p class="av-open"><a href="av-model-simulation.html" target="_blank" rel="noopener">Open the sensor explorer ↗</a> <a href="capture.html">Check camera geometry</a> <a href="methods.html#vehicles">Model references</a></p>
  <iframe id="avFrame" class="av-frame" src="av-model-simulation.html?embed=1" loading="lazy" title="Interactive AV models and sensor explorer"></iframe>
 </section>
 
 <section class="section" id="drive">
- <div class="sec-head"><h2>Driving and road-distress simulation.</h2><p>Explore an urban road network with crossroads, signal phases, surrounding traffic, and pavement defects. Compare six vehicle types, change the conditions, and switch camera views.</p></div>
+ <div class="sec-head"><h2>Driving and road distress</h2><p>Explore an urban road network with crossroads, signal phases, surrounding traffic, and pavement defects. Compare six vehicle types, change the conditions, and switch camera views.</p></div>
  <p class="av-open"><a href="driving-simulation.html" target="_blank" rel="noopener">Open the driving simulation in a full workspace ↗</a></p>
  <iframe id="driveFrame" class="drive-frame" src="driving-simulation.html?embed=1" loading="lazy" title="Urban driving and road-distress simulation"></iframe>
- <p class="hint">Educational simulation. Geometry, sensor coverage and ride response are illustrative; they do not validate an autonomous-driving system or provide measured pavement condition.</p>
+ <p class="hint">These synthetic traces illustrate a simplified ride response. Measuring pavement condition requires calibrated observations and a field reference.</p>
 </section>
 
 <section class="section" id="register">
- <div class="sec-head"><div class="kicker">The register</div>
-  <h2>One row per underlying dataset.</h2>
-  <p>Retained records from the v4.0 workbook, including the AV expansion. Open a dataset for source links, evidence, reuse terms and downloadable metadata.</p></div>
+ <div class="sec-head">
+  <h2>Dataset and release register</h2><p>Search 233 records from the v4.0 workbook, including families, copies and related releases. Open a record to inspect access, evidence and task-specific checks.</p></div>
  <!-- gallery section is injected after the register -->
  <div class="gf-chips"></div>
  <div class="card reg-panel">
@@ -721,29 +777,29 @@ svg.zoomed .map-cap{display:none}
    <div class="reg-range"><label>Image/frame count (log scale)</label><div id="regImgRange"></div></div>
   </div>
   <div class="reg-filters2">
-   <label class="tgl" id="tUniq"><input type="checkbox">Single-platform only</label>
-   <label class="tgl" id="tMulti"><input type="checkbox">Multi-platform only</label>
-   <label class="tgl" id="tConf"><input type="checkbox">Differing reported values</label>
+   <button type="button" class="tgl" id="tUniq" aria-pressed="false">Single-platform only</button>
+   <button type="button" class="tgl" id="tMulti" aria-pressed="false">Multi-platform only</button>
+   <button type="button" class="tgl" id="tConf" aria-pressed="false">Differing reported values</button>
    <button class="ms-btn" id="btnCols" style="border-radius:11px">Columns</button>
    <button class="btn btn-ghost" style="padding:6px 14px;font-size:12.5px" id="fReset">Reset all filters</button>
-   <span style="margin-left:auto;font-size:11.5px;color:var(--ink3)">Column filters are global. Evidence sorting groups records by cohort; compare scores within L16 or U13.</span>
+   <span style="margin-left:auto;font-size:13px;line-height:1.5;color:var(--ink3)">Search and the three buttons apply to this table. Column filters apply across the catalog. Compare evidence within L16 or U13.</span>
   </div>
-  <div class="reg-bar"><b><span id="nShown"></span> datasets</b>
+  <div class="reg-bar"><b aria-live="polite" aria-atomic="true"><span id="nShown"></span> <span id="nNoun">records</span></b>
    <button class="btn btn-fill" style="padding:7px 16px;font-size:12.5px" id="btnCsv">Export CSV</button></div>
-  <div class="table-wrap"><table>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable register"><table><caption class="sr-only">Current register selection. Use a column heading to sort.</caption>
    <thead><tr>
-    <th data-k="id">ID</th>
-    <th data-k="n">Dataset<button class="th-f" data-dim="plats" title="Filter by platform"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
-    <th data-k="yr">Year<button class="th-f" data-dim="yr" title="Filter by year range"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
-    <th data-k="ctry">Country<button class="th-f" data-dim="ctrys" title="Filter by country"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
-    <th data-k="img">Sample accounting<button class="th-f" data-dim="img" title="Filter by image count range"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
-    <th data-k="srcs">Image source<button class="th-f" data-dim="srcs" title="Filter by image source"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
-    <th data-k="view">Viewpoint<button class="th-f" data-dim="view" title="Filter by camera viewpoint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
-    <th data-k="tasks">AI tasks<button class="th-f" data-dim="tasks" title="Filter by AI task"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
-    <th data-k="acc">Access<button class="th-f" data-dim="acc" title="Filter by access"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
-    <th data-k="lic">License<button class="th-f" data-dim="lic" title="Filter by license family"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
-    <th data-k="air" title="Confirmed points at the current weights, and the upper bound">Readiness</th>
-    <th data-k="vp">Verify<button class="th-f" data-dim="vp" title="Filter by verification priority"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
+    <th data-k="id" scope="col"><button class="reg-sort" type="button" aria-label="Sort by ID">ID</button></th>
+    <th data-k="n" scope="col"><button class="reg-sort" type="button" aria-label="Sort by Dataset">Dataset</button><button class="th-f" data-dim="plats" title="Filter by platform"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
+    <th data-k="yr" scope="col"><button class="reg-sort" type="button" aria-label="Sort by Year">Year</button><button class="th-f" data-dim="yr" title="Filter by year range"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
+    <th data-k="ctry" scope="col"><button class="reg-sort" type="button" aria-label="Sort by Country">Country</button><button class="th-f" data-dim="ctrys" title="Filter by country"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
+    <th data-k="img" scope="col"><button class="reg-sort" type="button" aria-label="Sort by Sample accounting">Sample accounting</button><button class="th-f" data-dim="img" title="Filter by image count range"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
+    <th data-k="srcs" scope="col"><button class="reg-sort" type="button" aria-label="Sort by Image source">Image source</button><button class="th-f" data-dim="srcs" title="Filter by image source"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
+    <th data-k="view" scope="col"><button class="reg-sort" type="button" aria-label="Sort by Viewpoint">Viewpoint</button><button class="th-f" data-dim="view" title="Filter by camera viewpoint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
+    <th data-k="tasks" scope="col"><button class="reg-sort" type="button" aria-label="Sort by AI tasks">AI tasks</button><button class="th-f" data-dim="tasks" title="Filter by AI task"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
+    <th data-k="acc" scope="col"><button class="reg-sort" type="button" aria-label="Sort by Access">Access</button><button class="th-f" data-dim="acc" title="Filter by access"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
+    <th data-k="lic" scope="col"><button class="reg-sort" type="button" aria-label="Sort by License">License</button><button class="th-f" data-dim="lic" title="Filter by license family"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
+    <th data-k="air" title="Confirmed points at the current weights, and the upper bound" scope="col"><button class="reg-sort" type="button" aria-label="Sort by Evidence">Evidence</button></th>
+    <th data-k="vp" scope="col"><button class="reg-sort" type="button" aria-label="Sort by Verify">Verify</button><button class="th-f" data-dim="vp" title="Filter by verification priority"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"/></svg></button></th>
     <th>Link</th>
    </tr></thead><tbody id="tbody"></tbody>
   </table></div>
@@ -752,18 +808,15 @@ svg.zoomed .map-cap{display:none}
 
 <section class="section" id="gallery">
  <div class="sec-head"><div class="kicker">Sample gallery</div>
-  <h2>See the data itself.</h2>
-  <p>Every dataset whose public source page publishes sample images or collection-workflow figures.
-  Filter, sort and page through the cards; click a card for the full record with all collected samples.
-  Thumbnails are downscaled previews — all rights remain with the authors under each dataset's license.</p></div>
+  <h2>Source images and collection diagrams</h2><p>Browse selected previews from public documentation. Open a card for the record and its credited sources. All previews retain their original rights and terms.</p></div>
  <div class="gf-chips"></div>
  <div class="card gal-filters">
   <div class="f"><label>Search</label><input id="gQ" placeholder="Name, distress, country…"></div>
-  <div class="f"><label>Platform</label><select id="gPlat"></select></div>
-  <div class="f"><label>AI task</label><select id="gTask"></select></div>
-  <div class="f"><label>Year from</label><select id="gY0"></select></div>
-  <div class="f"><label>Year to</label><select id="gY1"></select></div>
-  <div class="f"><label>Sort</label><select id="gSort">
+  <div class="f"><label for="gPlat">Platform</label><select id="gPlat"></select></div>
+  <div class="f"><label for="gTask">AI task</label><select id="gTask"></select></div>
+  <div class="f"><label for="gY0">Year from</label><select id="gY0"></select></div>
+  <div class="f"><label for="gY1">Year to</label><select id="gY1"></select></div>
+  <div class="f"><label for="gSort">Sort</label><select id="gSort">
     <option value="yr_d">Year ↓</option><option value="yr_a">Year ↑</option>
     <option value="name">Name A→Z</option><option value="img_d">Images ↓</option>
     <option value="air_d">Readiness (confirmed) ↓</option><option value="nsam_d">Samples shown ↓</option>
@@ -772,47 +825,58 @@ svg.zoomed .map-cap{display:none}
  <div class="gal-count"><b><span id="gN"></span> datasets with source samples</b><span id="gPageInfo"></span></div>
  <div class="gal" id="galGrid"></div>
  <div class="pager" id="galPager"></div>
- <div class="hint">Sources: official README / documentation figures and record files of the linked repositories, collected per dataset. Attribution shown on every card and in the record sheet.</div>
+ <div class="hint">See the original documentation page or repository for each preview. Attribution appears with the record.</div>
 </section>
 
-<section class="section" id="filters" aria-label="Global dataset filters"><div class="sec-head"><h2>Choose the datasets to screen.</h2><p>Global filters narrow the map, dataset views, register, gallery and screening together. Your vehicle and driving settings stay independent.</p></div><div class="gf-chips"></div><aside class="gf-side" id="gfSide" aria-label="Global dataset filters">
+<section class="section" id="filters" aria-label="Global dataset filters"><div class="sec-head"><h2>Filter the register</h2><p>Global filters narrow the map, dataset views, register, gallery and screening together. Your vehicle and driving settings stay independent.</p></div><div class="gf-chips"></div><div role="group" class="gf-side" id="gfSide" aria-label="Global dataset filters">
  <div class="gf-head">
   <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z"/></svg>Global filters<button class="x" id="gfClose" aria-label="Close">✕</button></h2>
-  <div class="gf-scope"><b>Applies to all dataset sections</b>
-   Selections here narrow the whole page — not just the register. Multi-select within a group (OR — e.g. United States <i>and</i> China), combined across groups (AND). Counts show how many datasets a value would match given the other groups.
+  <div class="gf-scope"><b>How the filters combine</b>
+   Select alternatives within a group and require a match across groups. Counts account for selections in other groups. The evidence bounds can follow these filters. Other research figures use their own populations.
    <div class="tags"><span>Map</span><span>Modalities</span><span>Annotations</span><span>Acquisition</span><span>Viewpoint</span><span>AI tasks</span><span>Distress</span><span>Readiness screening</span><span>Register</span><span>Gallery</span></div>
   </div>
-  <div class="gf-count" id="gfCount"></div>
+  <div class="gf-count" id="gfCount" role="status" aria-atomic="true"></div>
  </div>
  <div class="gf-body" id="gfGroups"></div>
  <div class="gf-foot">
-  <span class="note">Filters stay on until you clear or reset them — clear them to re-identify a new selection.</span>
+  <span class="note">Clear all to start a new selection.</span>
   <button class="btn btn-ghost" style="padding:7px 14px;font-size:12.5px" id="gfClearAll">Clear all</button>
   <button class="btn btn-fill" style="padding:7px 16px;font-size:12.5px" id="gfDone">Continue to screening</button>
  </div>
-</aside></section>
+</div></section>
 
 <section class="section" id="readiness">
  <div class="sec-head"><div class="kicker">Multi-criteria screening</div>
-  <h2>Compare the evidence behind the data.</h2><p>The v4.0 rubric uses 16 checks across six dimensions. Select the labeled or unlabeled cohort, then adjust dimension weights. Confirmed evidence forms the lower bound; unknown and conflicting evidence widen the interval. Compare datasets within the same cohort. Scores describe documented evidence, not measured model performance.</p></div>
+  <h2>Compare documentation evidence</h2><p>Choose a profile, then adjust the domain weights. Unknown or conflicting evidence widens the interval. Compare records within one profile. The <a href="index.html?figure=bounds#findings">interval analysis</a> tests how many pairs can be distinguished.</p></div>
  <div class="gf-chips"></div>
  <div class="mcdm">
   <div class="card w-panel">
    <div style="font-weight:700;font-size:15px;letter-spacing:-.01em;margin-bottom:6px">Comparison cohort and weights</div>
    <div class="segm prof" id="wProfile"></div>
-   <div style="font-size:12px;color:var(--ink2);margin:10px 0 8px">Each dimension is scaled by its own check count. Labeled-16 uses all six dimensions; Unlabeled-13 excludes label quality for the entire cohort. Custom weights are exploratory.</div>
+   <div style="font-size:12px;color:var(--ink2);margin:10px 0 8px">Each dimension is scaled by its own check count. Labeled-16 uses all six domains. Unlabeled-13 excludes the annotation domain for the entire cohort. Custom weights are exploratory.</div>
    <div id="wRows"></div>
    <div class="w-foot">
     <span class="w-note" id="wSum"></span>
     <button class="btn btn-ghost" style="padding:6px 14px;font-size:12.5px" id="wReset">Reset profile</button>
    </div>
   </div>
-  <div class="card rank-panel">
-   <div style="font-weight:700;font-size:15px;letter-spacing:-.01em">Evidence screening <span style="font-weight:500;color:var(--ink3);font-size:12px">top 20 within the selected cohort · solid = confirmed, translucent = unresolved</span></div>
-   <div class="rank-list" id="rankList"></div>
-   <div class="mc-legend" id="mcLegend"></div>
+  <div class="card compare-panel">
+   <h3>Compare two records</h3>
+   <p>Choose any two records in this profile. Each line spans the supported and possible scores under the current weights.</p>
+   <div class="research-controls" id="pairChoices"></div>
+   <div id="pairBars"></div>
+   <div id="pairConclusion" role="status"></div>
+   <div id="pairEvidence"></div>
+   <div class="pair-actions"><button class="a-action" id="downloadPair" type="button">Save checks (CSV)</button><button class="a-action" id="linkPair" type="button">Copy comparison link</button></div>
+   <div id="pairFeedback" role="status"></div>
   </div>
  </div>
+ <details class="card rank-panel">
+  <summary>All records in this profile, by ID <span id="profileCount"></span></summary>
+  <p class="pair-caption">Colored segments represent supported evidence by domain. Hatching spans the unresolved portion of the score. Select a row for its evidence, access and use conditions.</p>
+  <div class="rank-list" id="rankList"></div>
+  <div class="mc-legend" id="mcLegend"></div>
+ </details>
  <div class="mcdm2">
   <div class="card st-card">
    <div style="font-weight:700;font-size:15px;letter-spacing:-.01em">Where the evidence is missing</div>
@@ -826,18 +890,33 @@ svg.zoomed .map-cap{display:none}
    <div id="gateBox"></div>
   </div>
  </div>
- <div class="card scatter-card">
-  <div style="font-weight:700;font-size:15px;letter-spacing:-.01em">Confirmed points vs. release year</div>
-  <div style="font-size:12px;color:var(--ink2);margin-bottom:6px">Each dot is a dataset's confirmed points at the current weights. Hover for the name and its upper bound, click for the full record. <span id="scNote"></span></div>
-  <div id="scatterBox"></div>
+ <div class="card scatter-card" id="releaseYears">
+  <div class="research-head"><h3>Documentation by release year</h3>
+   <div class="figure-tools"><button type="button" class="a-action" id="yearSvg">Save SVG</button><button type="button" class="a-action" id="yearCsv">Save CSV</button></div>
+  </div>
+  <p id="scNote"></p>
+  <p class="year-guide">Dots mark lower bounds. Larger dots group records at the same position. The selected line extends to the upper bound. A release year can differ from the survey year.</p>
+  <div class="release-grid">
+   <div id="scatterBox"></div>
+   <div id="yearDetail">
+    <div class="research-controls">
+     <label for="yearSelect"><span>Release year</span><select id="yearSelect"></select></label>
+     <label for="yearRecord"><span>Record</span><select id="yearRecord"></select></label>
+    </div>
+    <div id="yearResult" role="status"></div>
+    <div class="year-nav"><button type="button" class="a-action" id="yearPrev">Previous record</button><button type="button" class="a-action" id="yearNext">Next record</button></div>
+    <p class="year-guide">Select a dot or use the menus to inspect a record. The chart follows the global filters, profile and weights above.</p>
+   </div>
+  </div>
+  <details class="research-table"><summary>View the year and interval data</summary><div id="yearTable"></div></details>
  </div>
- <div class="hint">See <a href="guide.html#criteria">selection and scoring rules</a>, <a href="data/Compared_All_Platforms_TH_v4.0.xlsx">the source workbook</a>, and <a href="data/Compared_All_Platforms_TH_v4.0.docx">the source methodology</a>. Not-assessed gates remain pending; a score does not establish reuse eligibility.</div>
+ <div class="hint">See <a href="guide.html#criteria">selection and scoring rules</a>, <a href="data/Compared_All_Platforms_TH_v4.0.xlsx">the source workbook</a>, and <a href="data/Compared_All_Platforms_TH_v4.0.docx">the source methodology</a>. Unassessed conditions remain pending. Verify permissions independently.</div>
 </section>
 
-<section class="section" id="submit"><div class="contribute-band"><div><h2>Help the Atlas grow.</h2><p>Contribute a dataset or correct a record. Share its source, collection details and reuse terms so the review team can verify it.</p></div><div><a class="btn btn-fill" href="submit.html">Contribute a dataset</a><a class="text-link" href="schema.html">Read the metadata schema →</a></div></div></section>
+<section class="section" id="submit"><div class="contribute-band"><div><h2>Contribute a record or correction</h2><p>Include the original source, collection details and reuse terms for curator review.</p></div><div><a class="btn btn-fill" href="submit.html">Contribute a dataset</a><a class="text-link" href="schema.html">Read the contribution schema</a></div></div></section>
 </main>
 
-<footer class="footer"><div class="footer-inner"><div><b>PaveData Atlas 1.3</b><p>A reference catalog for pavement and road-scene research. Source: <a href="data/Compared_All_Platforms_TH_v4.0.xlsx">comparison workbook v4.0</a> and <a href="data/Compared_All_Platforms_TH_v4.0.docx">selection methodology</a>. Missing, conflicting, and unverified evidence remain visible.</p></div><div class="footer-links"><a href="guide.html">User guide and citation</a><a href="schema.html">Metadata schema</a><a href="submit.html">Community submissions</a><a href="CHANGELOG.md">Update history</a><a href="CREDITS.md">Image and model credits</a><a href="https://github.com/AmbientIntelligence-Lab/Pavement_Atlas">GitHub repository</a></div></div></footer>
+<footer class="footer"><div class="footer-inner"><div><b>PaveData Atlas 1.4</b><p>The reference catalog uses the <a href="data/Compared_All_Platforms_TH_v4.0.xlsx">comparison workbook v4.0</a> and <a href="data/Compared_All_Platforms_TH_v4.0.docx">selection methodology</a>. Release checks were updated on 16 December 2026. Missing, conflicting, and unverified evidence remain visible.</p></div><div class="footer-links"><a href="guide.html">User guide and citation</a><a href="profile.html">Research metadata profile</a><a href="schema.html">Contribution fields</a><a href="methods.html">Analyses and sources</a><a href="research/PaveData-1.4.zip" download>Offline kit</a><a href="submit.html">Community submissions</a><a href="CHANGELOG.md">Update history</a><a href="CREDITS.md">Image and model credits</a><a href="https://github.com/AmbientIntelligence-Lab/Pavement_Atlas">GitHub repository</a></div></div></footer>
 
 <!-- ============ v8 GLOBAL FILTER SIDEBAR ============ -->
 <button class="gf-fab" id="gfFab" aria-label="Open global filters">
@@ -849,7 +928,7 @@ svg.zoomed .map-cap{display:none}
 <div class="ms-pop" id="msPop"></div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="sheet" id="sheet" aria-hidden="true">
+<aside class="sheet" id="sheet" aria-hidden="true" inert>
  <div class="sheet-head"><div><div class="sub" id="shSub"></div><h2 id="shTitle"></h2></div>
   <button class="x" id="shClose" aria-label="Close">✕</button></div>
  <div class="sheet-body" id="shBody"></div>
@@ -860,5 +939,13 @@ svg.zoomed .map-cap{display:none}
 <script src="src/scoring-core.js"></script>
 <script src="src/atlas-app.js"></script>
 <script src="src/atlas-v13.js"></script>
+<script src="data/study.js"></script>
+<script src="data/findings.js"></script>
+<script src="src/evidence-core.js"></script>
+<script src="src/research-ui.js"></script>
+<script src="src/figures.js"></script>
+<script src="src/compare.js"></script>
+<script src="src/release-years.js"></script>
+<script src="src/findings.js"></script>
 </body>
 </html>

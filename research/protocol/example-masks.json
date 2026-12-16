@@ -1,0 +1,209 @@
+{
+  "profile": "1.4",
+  "example": false,
+  "sources": [
+    {
+      "id": "listing",
+      "url": "https://huggingface.co/datasets/MML-Group/PaveBench/tree/7afe6072d79cff4c592318d99a01a1dad89f195f",
+      "locator": "data/Distress_Segmentation /images and /masks, pinned file lists",
+      "checked": "2026-12-16T06:05:00Z",
+      "sha256": null,
+      "basis": "manifest",
+      "reviewer_role": "software"
+    },
+    {
+      "id": "source-0",
+      "url": "https://huggingface.co/datasets/MML-Group/PaveBench/tree/7afe6072d79cff4c592318d99a01a1dad89f195f",
+      "locator": "data/Distress_Segmentation/images/test/GA01B-552+632125-552+192375-0-0.jpg and data/Distress_Segmentation/masks/test/GA01B-552+632125-552+192375-0-0.png",
+      "checked": "2026-12-16T06:05:00Z",
+      "sha256": "004d12e7dd30930a1fdd31a8c73b1eef1767b6fb88738b2954f222770bc352e3",
+      "basis": "sample",
+      "reviewer_role": "software"
+    },
+    {
+      "id": "source-1",
+      "url": "https://huggingface.co/datasets/MML-Group/PaveBench/tree/7afe6072d79cff4c592318d99a01a1dad89f195f",
+      "locator": "data/Distress_Segmentation/images/train/GA01B-552+632125-552+192375-0-0.jpg and data/Distress_Segmentation/masks/train/GA01B-552+632125-552+192375-0-0.png",
+      "checked": "2026-12-16T06:05:00Z",
+      "sha256": "f0be7515faf4c266de82a0e867880136b4dd42b184fd7f06259eb6fc18814f57",
+      "basis": "sample",
+      "reviewer_role": "software"
+    }
+  ],
+  "findings": [
+    {
+      "id": "comparison",
+      "subject": "c",
+      "criterion": "compatible target on identical encoded input",
+      "state": "X",
+      "basis": [
+        "source-0",
+        "source-1"
+      ],
+      "note": "Capture is a byte group only. Different native labels on 3169 of 262144 pixels. No preferred mask selected.",
+      "supersedes": null
+    }
+  ],
+  "releases": [
+    {
+      "id": "PaveBench",
+      "family": "PaveBench",
+      "distribution": "https://huggingface.co/datasets/MML-Group/PaveBench/tree/7afe6072d79cff4c592318d99a01a1dad89f195f",
+      "version": "7afe6072d79cff4c592318d99a01a1dad89f195f",
+      "lineage": [],
+      "counts": [
+        {
+          "id": "listing-count",
+          "unit": "image paths",
+          "count": 11800,
+          "subset": "segmentation, all roles",
+          "kind": "listed",
+          "basis": "listing"
+        }
+      ],
+      "license": null,
+      "license_scope": "Check card and source permissions before any reuse",
+      "retrieval": "sample",
+      "manifest_sha256": null
+    }
+  ],
+  "captures": [
+    {
+      "id": "c",
+      "release": "PaveBench",
+      "platform": "not resolved in this extraction",
+      "sensor": "camera",
+      "trip": null,
+      "vehicle": null,
+      "connectivity": "unknown",
+      "automation": "unknown",
+      "part_of_trip": null,
+      "time": null,
+      "clock": null,
+      "pose_accuracy_m": null,
+      "sample_rate_hz": null,
+      "calibration": null,
+      "processing": [],
+      "privacy": "metadata only",
+      "domain": "road imagery",
+      "available_at": null,
+      "site": null,
+      "support": null
+    }
+  ],
+  "items": [
+    {
+      "id": "image-0",
+      "release": "PaveBench",
+      "capture": "c",
+      "parent_group": "encoded-bytes-101f96416b04f8e705dfc2f67ed11e6d0f7a4ee7ea4bacb1a192a7ac51b57af7",
+      "derived_from": [],
+      "sha256": "101f96416b04f8e705dfc2f67ed11e6d0f7a4ee7ea4bacb1a192a7ac51b57af7",
+      "kind": "image",
+      "transform": [],
+      "split": "test",
+      "target_type": "segmentation",
+      "encoding": "JPEG",
+      "quality_review": null,
+      "dialogue_group": null,
+      "prompt_template": null,
+      "role_pattern": null
+    },
+    {
+      "id": "image-1",
+      "release": "PaveBench",
+      "capture": "c",
+      "parent_group": "encoded-bytes-101f96416b04f8e705dfc2f67ed11e6d0f7a4ee7ea4bacb1a192a7ac51b57af7",
+      "derived_from": [],
+      "sha256": "101f96416b04f8e705dfc2f67ed11e6d0f7a4ee7ea4bacb1a192a7ac51b57af7",
+      "kind": "image",
+      "transform": [],
+      "split": "train",
+      "target_type": "segmentation",
+      "encoding": "JPEG",
+      "quality_review": null,
+      "dialogue_group": null,
+      "prompt_template": null,
+      "role_pattern": null
+    }
+  ],
+  "segments": [],
+  "surveys": [],
+  "treatments": [],
+  "matches": [],
+  "evaluations": [
+    {
+      "id": "evaluation",
+      "task": "mask",
+      "purpose": "Require independent encoded images",
+      "target_population": "One training and one test path",
+      "claim": "benchmark",
+      "identity": "pass",
+      "fit": "pass",
+      "permission": "pending",
+      "independence": "fail",
+      "linkage": "na",
+      "releases": [
+        "PaveBench"
+      ],
+      "inputs": [
+        "image-0",
+        "image-1"
+      ],
+      "references": [],
+      "information_cutoff": null,
+      "horizon_days": null,
+      "budget": null,
+      "split_units": [
+        "sha256"
+      ],
+      "metric": "class IoU",
+      "uncertainty_unit": "image",
+      "tolerance": null,
+      "intended_use": "file and grouping audit only",
+      "basis": [
+        "listing",
+        "source-0",
+        "source-1"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "a-0",
+      "item": "image-0",
+      "release": "PaveBench",
+      "version": "7afe6072d79cff4c592318d99a01a1dad89f195f",
+      "kind": "mask",
+      "scheme": "PaveBench segmentation, native IDs",
+      "encoding": "PNG class index",
+      "unit": "pixel",
+      "status": "labeled",
+      "negative_rule": null,
+      "quality_control": null,
+      "sha256": "004d12e7dd30930a1fdd31a8c73b1eef1767b6fb88738b2954f222770bc352e3",
+      "basis": [
+        "source-0"
+      ],
+      "supersedes": null
+    },
+    {
+      "id": "a-1",
+      "item": "image-1",
+      "release": "PaveBench",
+      "version": "7afe6072d79cff4c592318d99a01a1dad89f195f",
+      "kind": "mask",
+      "scheme": "PaveBench segmentation, native IDs",
+      "encoding": "PNG class index",
+      "unit": "pixel",
+      "status": "labeled",
+      "negative_rule": null,
+      "quality_control": null,
+      "sha256": "f0be7515faf4c266de82a0e867880136b4dd42b184fd7f06259eb6fc18814f57",
+      "basis": [
+        "source-1"
+      ],
+      "supersedes": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Reproducible downloads across Windows and Unix.
+research/** text eol=lf
+research/**/*.gz binary
+research/*.zip binary
+assets/*.woff2 binary
+data/examples.js text eol=lf
+data/findings.js text eol=lf
+data/intervals.js text eol=lf
+data/models.js text eol=lf
+data/profile-schema.js text eol=lf
+data/study.js text eol=lf

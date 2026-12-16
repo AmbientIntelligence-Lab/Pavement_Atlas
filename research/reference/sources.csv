@@ -1,0 +1,38 @@
+key,title,url
+PBdata,"PaveBench, file tree and data card. Hugging Face revision 7afe6072",https://huggingface.co/datasets/MML-Group/PaveBench/tree/7afe6072d79cff4c592318d99a01a1dad89f195f
+Li2026PaveBench,PaveBench: A Versatile Benchmark for Pavement Distress Perception and Interactive Vision-Language Analysis,https://doi.org/10.48550/arxiv.2604.02804
+RoadSense,Leakage-Controlled Road Damage Classification Dataset and Code,https://doi.org/10.5281/zenodo.24526637
+RSCD,"A Comprehensive Implementation of Road Surface Classification for Vehicle Driving Assistance: Dataset, Models, and Deployment",https://doi.org/10.1109/tits.2023.3264588
+RSCDsite,Road Surface Classification Dataset. Download terms and Figshare file 36625041,https://thu-rsxd.com/dxhdiefb/
+RSCDhub,"RSCD-1million. Distribution metadata, card and inventory at revision 957b9dbb",https://huggingface.co/datasets/rezzzq/RSCD-1million/tree/957b9dbb25172d2b32bb7b853a671be8f2d5c69b
+HRP,A high-resolution perspective-view road image dataset for pothole detection,https://doi.org/10.1038/s41597-026-07317-w
+HRPold,HRP4K,https://doi.org/10.5281/zenodo.17522874
+HRPdata,HRP4K,https://doi.org/10.5281/zenodo.21941931
+CSdata,Crackseg9k: A Collection of Crack Segmentation Datasets,https://doi.org/10.7910/dvn/egieby
+Kulkarni2023CrackSeg9k,CrackSeg9k: A Collection and Benchmark for Crack Segmentation Datasets and Frameworks,https://doi.org/10.1007/978-3-031-25082-8_12
+RDDdata,RDD2022 - The multi-national Road Damage Dataset released through CRDDC'2022,https://doi.org/10.6084/m9.figshare.21431547.v1
+UAVdata,UAV-PDD2023: A benchmark dataset for pavement distress detection based on UAV images,https://doi.org/10.5281/zenodo.8429208
+HPMSmanual,"Highway Performance Monitoring System Field Manual. Items 47 and 54, December 2016",https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/policy/policyinformation/hpms/fieldmanual/hpms_field_manual_dec2016.pdf
+HPMSmap,HPMS Spatial All Sections. 2024 reporting year,https://data.transportation.gov/d/42um-tgh5
+HPMS2021,"HPMS Roadway Events Data, 2021 reporting year",https://data.transportation.gov/d/trfk-mhda
+HPMS2022,"HPMS Roadway Events Data, 2022 reporting year",https://data.transportation.gov/d/fsfq-kawt
+HPMS2023,"HPMS Roadway Events Data, 2023 reporting year",https://data.transportation.gov/d/8gz6-23ex
+HPMS2024,"HPMS Roadway Events Data, 2024 reporting year",https://data.transportation.gov/d/4wpf-u82y
+CKcopy,CRACK500. Secondary distribution used for split and crop names,https://www.kaggle.com/datasets/pauldavid22/crack50020220509t090436z001
+CKcopyB,Crack500 dataset. Secondary distribution used for split comparison,https://www.kaggle.com/datasets/vangiap/crack500-dataset
+SDcopy,SDNET2018. Secondary distribution used for pavement crop checks,https://www.kaggle.com/datasets/harishmulchandani2/sdnet2018
+SDdata,SDNET2018: A concrete crack image dataset for machine learning applications,https://doi.org/10.15142/t3td19
+PVSdata,Passive Vehicular Sensors datasets. Run tables and sensor specifications,https://github.com/jefmenegazzo/Intelligent-Vehicle-Perception-Based-on-Inertial-Sensing-and-Artificial-Intelligence
+PT600,"Pothole-600. RGB, transformed disparity and label files",https://sites.google.com/view/pothole-600/dataset
+CMIRD,"Custom Multitask Indian Road Dataset. Kaggle, version 1",https://www.kaggle.com/datasets/ammanaveen/custom-multitask-indian-road-dataset-cmird
+ZODanno,Zenseact Open Dataset. Annotation definitions and frame coverage,https://zod.zenseact.com/annotations/
+FHWAmanual,"Distress Identification Manual for the Long-Term Pavement Performance Program, Fifth Revised Edition. FHWA-HRT-13-092",https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/ltpp/13092/
+FHWAGuide,Long-Term Pavement Performance Information Management System User Guide. FHWA-HRT-21-038,https://rosap.ntl.bts.gov/view/dot/55790
+FHWARelease,LTPP InfoPave release notes. Standard Data Release 40,https://infopave.fhwa.dot.gov/Page/Type/ReleaseNotes
+KC,Pavement Distress Dataset. Kansas City acquisition and annotation details,https://github.com/neemajakisa/Pavement-Distress-Dataset
+Forest,Forest Roads Rindbach,https://doi.org/10.5281/zenodo.17189667
+IRDD,IRDD: Iraqi Road Damage Dataset for Deep Learning-Based Road Damage Detection,https://doi.org/10.5281/zenodo.21167531
+PROV,PROV-O. The PROV Ontology. W3C Recommendation,https://www.w3.org/TR/prov-o/
+DCAT,"Data Catalog Vocabulary, Version 3. W3C Recommendation",https://www.w3.org/TR/vocab-dcat/
+JSONSpec,"JSON Schema, draft 2020-12. Validation vocabulary",https://json-schema.org/draft/2020-12/json-schema-validation
+CroissantSpec,"Croissant format specification, version 1.1",https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html

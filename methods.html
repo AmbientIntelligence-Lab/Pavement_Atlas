@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Methods, source locators, limitations and reproducibility notes for the seven findings, evaluation reference and metadata profile.">
+<title>Methods and sources · PaveData Atlas 1.4</title>
+<link rel="preload" href="assets/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/lab.css">
+<link rel="stylesheet" href="src/research.css">
+<link rel="stylesheet" href="src/methods.css">
+</head>
+<body class="research-page methods-page">
+<a class="skip-link" href="#workspace">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+ <a class="brand" href="index.html" aria-label="PaveData Atlas 1.4 home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 8 4h8l5 16M12 7v2m0 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PaveData Atlas <span class="edition">1.4</span></a>
+ <button class="atlas-menu-toggle" id="atlasMenu" aria-controls="atlasLinks" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Menu</button>
+ <div class="nav-links" id="atlasLinks">
+  <details><summary>Datasets</summary><div>
+   <a href="index.html#register">Dataset register</a><a href="index.html#gallery">Image gallery</a><a href="index.html#filters" id="navFilters">Global filters</a><a href="index.html#readiness">Evidence screening</a>
+  </div></details>
+  <details><summary>Explore</summary><div>
+   <a href="index.html#geo">World map</a><a href="index.html#modal">Sensor modalities</a><a href="index.html#ann">Annotations</a><a href="index.html#acq">Acquisition</a><a href="index.html#viewpoint">Camera viewpoint</a><a href="index.html#tasks">AI tasks</a><a href="index.html#distress">Distress types</a>
+  </div></details>
+  <a href="index.html#findings">Findings</a>
+  <details><summary>Evaluation</summary><div>
+   <a href="evaluation.html">Task and model guide</a><a href="evaluation.html#cases">Release checks</a><a href="profile.html">Metadata profile</a><a href="methods.html">Methods and sources</a><a href="research/PaveData-1.4.zip" download>Research kit (ZIP)</a>
+  </div></details>
+  <details><summary>Vehicles</summary><div>
+   <a href="index.html#av-models">Sensor explorer</a><a href="index.html#drive">Driving simulator</a><a href="capture.html">Camera geometry</a><a href="methods.html#vehicles">3D model sources</a>
+  </div></details>
+  <a href="guide.html">Guide</a>
+  <a class="atlas-contribute" href="submit.html">Contribute</a>
+ </div>
+</div></nav>
+<main id="workspace">
+<header class="lab-intro">
+ <div><h1>Methods and sources</h1><p>Trace a number from the figure to its denominator, calculation and source release. The 1.4 research snapshot is dated 16 December 2026 UTC.</p></div>
+ <a class="a-action primary" href="research/PaveData-1.4.zip" download>Download the research kit</a>
+</header>
+<div class="method-columns">
+<aside class="method-nav" aria-label="Methods contents"><nav aria-label="Study sections">
+ <a href="#overview">Using the evidence</a>
+ <a href="#bounds">Documentation</a>
+ <a href="#judgments">Release checks</a>
+ <a href="#overlap">Image overlap</a>
+ <a href="#balance">Class balance</a>
+ <a href="#language">Text baselines</a>
+ <a href="#drives">Drive groups</a>
+ <a href="#copies">Distribution changes</a>
+ <a href="#sections">Road intervals</a>
+ <a href="#profile">Metadata profile</a>
+ <a href="#vehicles">Vehicle models</a>
+ <a href="#graphics">Interactive graphics</a>
+ <a href="#sources">Source index</a>
+ <a href="#citation">Citation and reuse</a>
+</nav></aside>
+<div class="method-body lab-surface">
+<section id="overview" class="lab-section">
+ <h2>What the evidence describes</h2>
+ <p>Start with the claim you want to test. File counts describe a distribution. Label counts describe an annotation process. Only a match to the right pavement, time and reference protocol supports a field quantity. The Atlas keeps these levels separate.</p>
+ <ol class="levels">
+  <li><a href="index.html#register">Find a record</a><span>Identify a dataset family, release or copy. Record what the reported size counts.</span></li>
+  <li><a href="evaluation.html#cases">Select a task</a><span>Inspect the proposed conditions, evidence locators and checks that remain open.</span></li>
+  <li><a href="profile.html">Record the links</a><span>Connect the observations, parent groups, annotations, surveys and evaluation in a dated graph.</span></li>
+  <li><a href="index.html#findings">Vary an assumption</a><span>Change one rule at a time. Export the data and report both the numerator and denominator.</span></li>
+ </ol>
+ <p>The register is a bounded discovery sample. Cases were chosen to exercise different failure modes. Their frequency cannot estimate the prevalence of a problem across pavement research. The research layer was prepared with AI assistance. Its judgments await independent assessment.</p>
+ <p>The <a href="research/README.md">offline instructions</a> list inputs and tests. <a href="research/FIELDS.md">Field definitions</a> explain each statistic. <a href="research/SOURCES.md">Source credits</a> identify the providers, transformations and use conditions. Check the <a href="research/PaveData-1.4.zip.sha256" download>archive SHA-256</a> before use.</p>
+</section>
+<section id="bounds" class="lab-section">
+ <h2>Documentation intervals</h2>
+ <p>We retained 177 records from the discovery inventory and 56 later vehicle additions. A register ID can represent a family, a release, a copy or a compilation. Multiple IDs can share an underlying observation.</p>
+ <p>Of 233 records, 229 share 16 applicable checks. Four unlabeled records use 13 checks. A separate pass could parse metadata or a page title at 219 primary endpoints. The remaining 14 checks were unresolved. A response does not prove release identity, availability of media or permission. The pass leaves the historical codes intact.</p>
+ <dl class="lab-pairs">
+  <div><dt>Lower bound</dt><dd>Fraction with documented support (Y), within each active domain.</dd></div>
+  <div><dt>Upper bound</dt><dd>One minus the fraction with observed negative evidence (N). Unknown or incomplete evidence (U) and conflicting evidence (X) remain unresolved.</dd></div>
+  <div><dt>Resolution</dt><dd>Fraction coded Y or N. Exclude inapplicable items from the denominator.</dd></div>
+  <div><dt>Strict separation</dt><dd>One lower bound must exceed the other upper bound. Touching intervals overlap. Count unordered pairs within the same profile.</dd></div>
+ </dl>
+ <p>Average the active domain bounds with equal weights by default and multiply by 100. The intervals describe the range of possible documentation scores under the selected assumptions. They carry no statistical confidence level.</p>
+ <p>Only 15 of 26,106 pairs separate for the common profile. When the scope is restricted to explicit condition targets, 4 of 8,128 pairs separate. Removing records that received detailed review from that subset leaves 0 of 7,140. Review effort and the chosen population matter. The browser also allows custom weights, which are exploratory. <a href="index.html?compare=DS-096,DS-035#readiness">Compare two records</a> and inspect the contribution of each check.</p>
+ <p class="ref-row"><a href="index.html?figure=bounds#findings">Compare intervals</a> <a href="research/data/criteria.csv">40 criteria</a> <a href="research/data/register.csv">Register snapshot</a> <a href="research/reference/scope_sensitivity.csv">60 comparisons</a></p>
+</section>
+<section id="judgments" class="lab-section">
+ <h2>Release and task checks</h2>
+ <p>We used 21 questions on 16 register IDs to examine 11 task types. For each proposed use, check the distribution, target, authorization, retrieval, independent split and reference linkage. A failure of a required condition blocks that comparison. Missing evidence leaves it pending in the absence of a failure.</p>
+ <p>Eight comparisons are blocked and 13 remain pending. Requiring confirmed identical bytes for the split objection in the <a href="evaluation.html?case=C06#cases">UAV example</a> changes that one judgment to pending. Shared or transformed parents can still compromise a test. Neither policy grants clearance to train.</p>
+ <p>The additional validation, sensor and engineering questions are conditional. Of 144 applicable entries, 22 have affirmative evidence, 11 have negative evidence and 111 are unresolved. An unresolved entry may simply fall outside the work performed. These results do not change the historical documentation intervals.</p>
+ <p>For a fresh review, preserve the exact evidence locator, contrary evidence, date and scope. For example, distinguish a documented review of box overlays from a published illustration. Use independent, blinded readers to check agreement before adjudication. Keep pilot assessments out of that test.</p>
+ <p class="ref-row"><a href="evaluation.html">Task and model guide</a> <a href="research/data/cases.csv">Case decisions</a> <a href="research/protocol/conditional.md">Conditional rules</a> <a href="research/protocol/review-guide.md">Review procedure</a></p>
+</section>
+<section id="overlap" class="lab-section">
+ <h2>Identical image inputs across tasks</h2>
+ <p>The <a href="https://arxiv.org/abs/2604.02804">PaveBench study</a> covers multiple tasks. We grouped 43,781 visual paths from the <a href="https://huggingface.co/datasets/MML-Group/PaveBench/tree/7afe6072d79cff4c592318d99a01a1dad89f195f">pinned release</a> by the SHA-256 of the encoded input, yielding 19,960 distinct digests. A shared digest is a warning even if filenames or tasks differ. Unmatched files can share a parent image, road or acquisition run.</p>
+ <p>For a selected target and fitting set, count each test path once if any selected training path has the same digest. Of 1,188 segmentation test inputs, 31 match segmentation training, 961 match classification training and 962 match at least one of the three visual training sets. Adding the first two counts would count shared matches twice.</p>
+ <p>Each dot in the opening display represents one test path. Positions encode membership groups, with no published image identities. Changes in color mark selected overlaps. These counts describe the exposure possible under joint use. They cannot establish which data a particular trained model saw or how much its score changed.</p>
+ <p class="ref-row"><a href="index.html?figure=overlap#findings">Change the training tasks</a> <a href="research/reference/hash_overlap.csv">Pair counts</a> <a href="profile.html?example=masks">Conflicting masks</a></p>
+</section>
+<section id="balance" class="lab-section">
+ <h2>Class balance after exclusion</h2>
+ <p>Hold a simple rule fixed. It always predicts the negative class. Of 2,018 PaveBench classification test paths, 828 are negative. Removing all matches to visual training leaves 1,056 paths. Also excluding validation leaves 947. All 828 negatives remain in each case.</p>
+ <p>Ordinary accuracy rises from 41.0% to 87.4% although the rule is unchanged. Its balanced accuracy remains one sixth, the mean of six class recalls. The apparent gain comes from a different test population. The exclusions also reduce the pothole count from 32 to two.</p>
+ <p>An alternative procedure assigns each digest to a fixed group before creating roles. A separate sensitivity analysis draws 1,000 partitions at probabilities 0.8, 0.1 and 0.1. Both operate at the level of encoded images. Rebuilding a test for unseen places requires stronger grouping evidence.</p>
+ <p class="ref-row"><a href="index.html?figure=balance#findings">Compare class mixtures</a> <a href="research/reference/invariant_rule.csv">Fixed rule</a> <a href="research/reference/partition_sensitivity.json">Partition analysis</a></p>
+</section>
+<section id="language" class="lab-section">
+ <h2>How much can text alone recover?</h2>
+ <p>The language analysis separates single-turn questions, multi-turn dialogues and correction records in PaveBench. The text-only experiment uses 10,360 single-turn observations from 835 image groups. We remove the image placeholder and normalize whitespace to form 224 templates. Responses retain exact string equality.</p>
+ <p>Use ten folds determined by image identity. For each held-out fold, reserve the preceding fold for validation and use the other eight to choose the most frequent answer for each template. Break ties by first occurrence in training. Compare to the most frequent training answer across all questions.</p>
+ <p>The template baseline matches 2,866 rows (27.7%) and the global baseline matches 570 (5.5%). This is a check on repeated answers. It does not assess visual grounding or the engineering validity of the references. The 14 question types are provisional. For new evaluations, include image swaps, a no-image baseline, grouped prompts and separate scoring for numerical or unsupported claims.</p>
+ <p class="ref-row"><a href="index.html?figure=language#findings">Explore question types</a> <a href="research/reference/question_baseline.csv">Exact matches</a> <a href="research/reference/answer_reuse.csv">Reuse probabilities</a> <a href="evaluation.html?task=dialogue">Plan a dialogue test</a></p>
+</section>
+<section id="drives" class="lab-section">
+ <h2>Resampling by linked drive</h2>
+ <p>For <a href="https://doi.org/10.5281/zenodo.24526637">Taher, Kadhem and Naser, version 5</a>, we joined published keys and connected related drive sessions. The release contains 21,041 crops from 94 drives. The 83 linked groups split into 58 training, 13 validation and 12 test groups. No recorded group crossed roles. The provider also reports 648 of 3,744 test crops within 20 m of a training or validation image from another session. Withheld coordinates prevent an independent distance check. Spatial independence remains unresolved.</p>
+ <p>We held all 3,744 test predictions fixed. Pool the four-class confusion counts and average the class F1 scores. Then resample either individual crops or whole linked test groups with replacement 5,000 times. The central 95% of these draws describes sensitivity to that choice. Twelve test groups cannot represent the full range of roads.</p>
+ <p>For the supplied final output, macro F1 is 0.9528. The central ranges are about 0.946–0.959 by crop and 0.926–0.976 by component. The wider spread arises from the sampling unit. We did not train these models. Label assistance, model selection and unobserved roads introduce other uncertainty.</p>
+ <p class="ref-row"><a href="index.html?figure=drives#findings">Compare sampling units</a> <a href="research/reference/drives.json">Prediction summaries</a> <a href="profile.html?example=drives">Linked example</a></p>
+</section>
+<section id="copies" class="lab-section">
+ <h2>Changes across copies and versions</h2>
+ <p>The <a href="https://thu-rsxd.com/dxhdiefb/">RSCD provider</a> lists 1,028,301 JPEG paths in the inspected archive. All 155,084 JPEG paths in a <a href="https://huggingface.co/datasets/rezzzq/RSCD-1million/tree/957b9dbb25172d2b32bb7b853a671be8f2d5c69b">secondary copy</a> match a path and byte length. Twelve selected pairs also match by digest. The remaining pairs have no full byte comparison. The fraction of provider training images retained varies by class from 7.8% to 29.1%.</p>
+ <p>A release update can change a different condition. In HRP4K, 1,917 referenced training JPEGs absent from the <a href="https://doi.org/10.5281/zenodo.17522874">1.0 inventory</a> are accounted for in <a href="https://doi.org/10.5281/zenodo.21941931">1.01</a>. Resolving this inventory issue does not settle the remaining conditions for an independent benchmark.</p>
+ <p class="ref-row"><a href="index.html?figure=copies#findings">Compare class retention</a> <a href="research/reference/rscd_classes.csv">RSCD counts</a> <a href="profile.html?example=hrp">Trace HRP4K releases</a></p>
+</section>
+<section id="sections" class="lab-section">
+ <h2>Aligning road intervals through time</h2>
+ <p>We chose reporting windows on I-10, I-35 and I-37 from the <a href="https://data.transportation.gov/d/42um-tgh5">2024 HPMS map</a> for Bexar County, Texas. These are envelopes of route measures. They need not follow the county boundary. Selection used future geometry and is retrospective.</p>
+ <p>The Federal Highway Administration’s annual Roadway Events views supply roughness and last improvement year. We retained a buffered extract of 4,636 rows. Targets are eligible International Roughness Index (IRI) intervals with midpoints inside the windows in 2022–2024. Match each to the prior reporting year on the same route.</p>
+ <dl class="lab-pairs">
+  <div><dt>Exact endpoints</dt><dd>Both measures agree. This covers 1,176 of 3,377 eligible targets. Mean absolute error (MAE) is 5.74 in/mi when carrying the previous IRI forward.</dd></div>
+  <div><dt>One predecessor</dt><dd>Select the single interval with the largest intersection divided by union, subject to a threshold. Reject ties.</dd></div>
+  <div><dt>Full coverage</dt><dd>Allow adjacent, non-overlapping prior intervals to cover the whole target. Weight each prior IRI by intersection length. This covers 3,311 targets with MAE 13.19 in/mi.</dd></div>
+ </dl>
+ <p>All exact matches are retained under the full-coverage rule. The 2,135 additional targets have MAE 17.30 in/mi. The higher pooled error reflects which intervals enter the comparison. A reported section does not identify a lane. Missing or ambiguous work histories do not establish an absence of treatment.</p>
+ <p>Read <a href="https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/policy/policyinformation/hpms/fieldmanual/hpms_field_manual_dec2016.pdf">field manual items 47 and 54</a> alongside the roadway events for <a href="https://data.transportation.gov/d/trfk-mhda">2021</a>, <a href="https://data.transportation.gov/d/fsfq-kawt">2022</a>, <a href="https://data.transportation.gov/d/8gz6-23ex">2023</a> and <a href="https://data.transportation.gov/d/4wpf-u82y">2024</a>. The US DOT views identified these data as public-domain US government material on the check date. These results carry no agency endorsement.</p>
+ <p class="ref-row"><a href="sections.html">Inspect a join</a> <a href="index.html?figure=sections#findings">Vary coverage</a> <a href="research/protocol/agency_design.md">Selection protocol</a> <a href="research/data/hpms_sources.json">Queries and hashes</a></p>
+</section>
+<section id="profile" class="lab-section">
+ <h2>A proposed application profile</h2>
+ <p>The research graph links releases to assets, capture groups, dated evidence, annotations, pavement segments and observations. It expresses the claim being checked and how links were made. Where a survey could not be rated, a status and a null value preserve the difference between missing evidence and a measured zero.</p>
+ <p>The profile draws on <a href="https://www.w3.org/TR/vocab-dcat/">DCAT 3</a> for distributions, <a href="https://www.w3.org/TR/prov-o/">PROV-O</a> for provenance and <a href="https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html">Croissant 1.1</a> for record structure. <a href="https://json-schema.org/draft/2020-12/json-schema-validation">JSON Schema 2020-12</a> validates form. A separate reference implementation checks links, coverage and timing. The crosswalk identifies local extensions. It does not establish lossless interoperability.</p>
+ <p>The test set contains 23 accepted and 100 deliberately invalid controls, including cross-record failures. Browser checks are local and limited. Validate final records with the Python implementation. The existing <a href="schema.html">contribution form</a> collects simpler register entries.</p>
+ <p class="ref-row"><a href="profile.html">Try ten examples</a> <a href="profile.html#dictionary">Field reference</a> <a href="research/protocol/crosswalk.md">Crosswalk</a> <a href="research/protocol/pavedata.schema.json">Schema</a></p>
+</section>
+<section id="vehicles" class="lab-section">
+ <h2>Vehicles and sensor models</h2>
+ <p>The six local scenes help explain where sensors can be placed and how a road observation might be made. Dimensions, fields of view, road shapes and responses are illustrative. A calibrated experiment requires an actual mounting transform, timestamps, sensor characteristics, uncertainty and an independent reference.</p>
+ <p>For a different rendering or simulation task, the following resources provide useful comparisons. The Atlas does not bundle these external models. Check per-asset credits, texture terms and trademarks before reuse.</p>
+ <dl class="lab-pairs">
+  <div><dt>Materials and scale</dt><dd><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/CarConcept/README.md">Khronos Car Concept</a> and the <a href="https://threejs.org/examples/webgl_materials_car.html">three.js car material example</a> illustrate transparent glass, body finishes and lighting. Review each material and its credits.</dd></div>
+  <div><dt>Animation and geometry</dt><dd><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/CesiumMilkTruck/README.md">Cesium Milk Truck</a> demonstrates an animated hierarchy (CC BY 4.0, see mark notice). <a href="https://kenney.nl/assets/car-kit">Kenney’s Car Kit</a> offers lighter CC0 vehicles for low-power rendering.</dd></div>
+  <div><dt>Sensor simulation</dt><dd><a href="https://carla.readthedocs.io/en/latest/ref_sensors/">CARLA’s sensor reference</a> defines measurement frames, timestamps and configurable parameters for cameras, inertial sensors and other streams.</dd></div>
+  <div><dt>AI alternatives</dt><dd>The <a href="evaluation.html#modelOptions">task guide</a> links 19 methods, models and comparison designs. Each is a candidate for an experiment. No leaderboard is implied. Read each method’s terms and pin its revision before use.</dd></div>
+ </dl>
+ <p class="ref-row"><a href="index.html#av-models">Inspect sensor mounts</a> <a href="capture.html">Calculate ideal coverage</a> <a href="index.html#drive">Explore the driving scene</a> <a href="research/reference/models.json">Model references</a></p>
+</section>
+<section id="graphics" class="lab-section">
+ <h2>Designing the interactive figures</h2>
+ <p>Every finding exposes a table for the selected view, a CSV export and a vector figure. Keep the population and units with the export. Color distinguishes groups, while labels, counts and marks retain the comparison without animation.</p>
+ <ul>
+  <li>Varying one choice at a time follows the explanatory approach of <a href="https://distill.pub/2016/misread-tsne/">Wattenberg, Viégas and Johnson</a> and <a href="https://distill.pub/2020/communicating-with-interactive-articles/">Hohman and colleagues</a>.</li>
+  <li>Stable dots and brief transitions help track changes in membership. See <a href="https://vis.stanford.edu/papers/animated-transitions.html">Heer and Robertson on transitions</a> and the <a href="https://observablehq.com/@d3/bar-chart-race">D3 bar chart example</a>. Reduced-motion preferences suppress the figure transitions.</li>
+  <li>For linked selections and inspection of individual marks, see the <a href="https://vega.github.io/vega-lite-v2/examples/interactive_splom.html">Vega-Lite scatterplot matrix</a> and <a href="https://observablehq.github.io/plot/interactions/pointer">Observable Plot’s pointer examples</a>.</li>
+  <li>For carrying definitions, citations and values from a chart into further analysis, see <a href="https://ourworldindata.org/easier-to-reuse-our-data">Our World in Data’s download design</a>.</li>
+ </ul>
+</section>
+<section id="sources" class="lab-section">
+ <h2>Source index</h2>
+ <p>Search primary papers, release locators and standards. Some provider pages require a login or block automated requests. The LTPP endpoints could not be confirmed in the latest automated check. For alternate agency locators, see the <a href="https://infopave.fhwa.dot.gov/Page/Type/ReleaseNotes">SDR 40 announcement</a>, the <a href="https://highways.dot.gov/media/192376">LTPP information system guide</a> and the <a href="https://highways.dot.gov/sites/fhwa.dot.gov/files/FHWA-HRT-13-092.pdf">distress identification manual</a>. Availability can depend on the access route.</p>
+ <div class="research-controls"><label><span>Find a source</span><input type="search" id="findSource" placeholder="Try HPMS or HRP4K"></label><button class="a-action" type="button" id="clearSources">Reset</button><a class="a-action" href="research/reference/sources.csv" download>All sources (CSV)</a></div>
+ <p id="sourceNumber" role="status"></p>
+ <ul id="sourceList"></ul>
+ <noscript>Open the <a href="research/reference/sources.csv">full index</a> to view all URLs.</noscript>
+</section>
+<section id="citation" class="lab-section">
+ <h2>Citation and reuse</h2>
+ <p>For a result, name the figure, controls, specific provider release, Atlas revision and access date. Use the <a href="https://github.com/AmbientIntelligence-Lab/Pavement_Atlas/commits/main/">revision history</a> for an exact commit. This release has no archival DOI.</p>
+ <blockquote>Ambient Intelligence Lab. PaveData Atlas, version 1.4. Research snapshot of 16 December 2026. <a href="https://ambientintelligence-lab.github.io/Pavement_Atlas/">https://ambientintelligence-lab.github.io/Pavement_Atlas/</a></blockquote>
+ <div class="lab-actions"><button class="a-action" type="button" id="citeAtlas">Download BibTeX</button> <a class="a-action" href="research/SOURCES.md">Full attribution and terms</a></div>
+ <p>Li and colleagues’ <a href="https://huggingface.co/datasets/MML-Group/PaveBench">PaveBench</a> is labeled <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Its compact derivatives group paths, replace strings with equality classes and add analytical labels. The <a href="https://thu-rsxd.com/dxhdiefb/">RSCD provider</a> specifies CC BY-NC. The drive prediction summaries aggregate version 5 data by Taher, Kadhem and Naser under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+ <p>Follow each provider’s conditions, including any commercial-use or redistribution restrictions. A public link to software or data does not expand the permission for reuse. See the <a href="https://github.com/AmbientIntelligence-Lab/Pavement_Atlas/blob/main/CREDITS.md">asset credits</a> and <a href="https://github.com/AmbientIntelligence-Lab/Pavement_Atlas">repository</a> for software notices.</p>
+ <p>Found a changed distribution or a disputed case? <a href="submit.html">Send a correction</a> with its ID, version, date, locator and supporting evidence. Exclude personal information and restricted media.</p>
+</section>
+</div>
+</div>
+</main>
+<footer class="lab-footer"><div><a href="index.html">PaveData Atlas 1.4</a><a href="index.html#register">Register</a><a href="index.html#findings">Findings</a><a href="evaluation.html">Evaluation</a><a href="profile.html">Metadata</a><a href="methods.html">Sources</a><a href="research/PaveData-1.4.zip" download>Research kit</a><a href="https://github.com/AmbientIntelligence-Lab/Pavement_Atlas">GitHub</a></div></footer>
+<script src="data/study.js"></script>
+<script src="src/evidence-core.js"></script>
+<script src="src/research-ui.js"></script>
+<script src="src/methods.js"></script>
+</body></html>

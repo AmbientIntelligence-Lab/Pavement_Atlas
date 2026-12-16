@@ -1,13 +1,37 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Metadata, evidence and contributor privacy guidance for PaveData Atlas community submissions."><title>Metadata guide · PaveData Atlas</title><link rel="stylesheet" href="src/submissions.css"></head>
-<body>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Metadata, evidence and contributor privacy guidance for PaveData Atlas community submissions."><title>Metadata guide · PaveData Atlas 1.4</title><link rel="stylesheet" href="src/submissions.css"><link rel="preload" href="assets/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/research.css">
+<link rel="stylesheet" href="src/common-pages.css">
+</head>
+<body class="atlas-subpage schema-page">
 <a class="skip-link" href="#main">Skip to metadata guide</a>
-<header class="site-header"><nav aria-label="Main navigation" class="nav-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 20 5-16h4l5 16M12 7v3m0 4v3"/></svg></span>PaveData Atlas</a><div class="nav-links"><a href="index.html#register">Explore datasets</a><a href="schema.html" aria-current="page">Metadata guide</a><a href="submit.html">Contribute</a></div></nav></header>
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+ <a class="brand" href="index.html" aria-label="PaveData Atlas 1.4 home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 8 4h8l5 16M12 7v2m0 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PaveData Atlas <span class="edition">1.4</span></a>
+ <button class="atlas-menu-toggle" id="atlasMenu" aria-controls="atlasLinks" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Menu</button>
+ <div class="nav-links" id="atlasLinks">
+  <details><summary>Datasets</summary><div>
+   <a href="index.html#register">Dataset register</a><a href="index.html#gallery">Image gallery</a><a href="index.html#filters" id="navFilters">Global filters</a><a href="index.html#readiness">Evidence screening</a>
+  </div></details>
+  <details><summary>Explore</summary><div>
+   <a href="index.html#geo">World map</a><a href="index.html#modal">Sensor modalities</a><a href="index.html#ann">Annotations</a><a href="index.html#acq">Acquisition</a><a href="index.html#viewpoint">Camera viewpoint</a><a href="index.html#tasks">AI tasks</a><a href="index.html#distress">Distress types</a>
+  </div></details>
+  <a href="index.html#findings">Findings</a>
+  <details><summary>Evaluation</summary><div>
+   <a href="evaluation.html">Task and model guide</a><a href="evaluation.html#cases">Release checks</a><a href="profile.html">Metadata profile</a><a href="methods.html">Methods and sources</a><a href="research/PaveData-1.4.zip" download>Research kit (ZIP)</a>
+  </div></details>
+  <details><summary>Vehicles</summary><div>
+   <a href="index.html#av-models">Sensor explorer</a><a href="index.html#drive">Driving simulator</a><a href="capture.html">Camera geometry</a><a href="methods.html#vehicles">3D model sources</a>
+  </div></details>
+  <a href="guide.html">Guide</a>
+  <a class="atlas-contribute" href="submit.html">Contribute</a>
+ </div>
+</div></nav>
+<script src="src/research-ui.js"></script>
 <main id="main" class="page-shell guide-shell">
-  <div class="page-intro"><a class="back-link" href="index.html">← Back to Atlas</a><h1>Metadata that makes<br>a dataset useful.</h1><p>A source link is the beginning. Acquisition context, annotation detail and reuse terms help researchers decide whether a dataset fits their work.</p></div>
-  <div class="guide-callout"><p>Submit one resource at a time. Required fields support source verification and a follow-up; optional fields make the eventual record easier to discover and compare.</p><a class="button primary" href="submit.html">Contribute a dataset</a></div>
-  <section class="schema-section"><h2>Source and identity</h2><p>Use the original authors' terminology. If a required fact cannot be established, enter <strong>Unknown</strong> for the year or license rather than guessing.</p>
+  <div class="page-intro"><a class="back-link" href="index.html">← Back to Atlas</a><h1>Dataset contribution fields</h1><p>Use this guide with the community form. It still accepts the 1.3 workbook format. For linked releases, groups, survey evidence and evaluation conditions, use the separate <a href="profile.html">PaveData 1.4 research profile</a>.</p></div>
+  <div class="guide-callout"><p>Submit one resource at a time. Required fields support source verification and follow-up. Optional fields make the record easier to find and compare.</p><a class="button primary" href="submit.html">Contribute a dataset</a></div>
+  <section class="schema-section"><h2>Source and identity</h2><p>Use the original authors' terminology. If a required fact cannot be established, use <strong>Unknown</strong> for the year or license.</p>
   <div class="table-wrap" tabindex="0" aria-label="Source metadata table, scroll horizontally on small screens"><table><caption>Core metadata and suggested Schema.org alignment</caption><thead><tr><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">What to provide</th></tr></thead><tbody>
   <tr><td>Dataset name<code>schema:name</code></td><td><span class="required">Required</span></td><td>The public title used by the creators. Keep version or release identifiers when meaningful.</td></tr>
   <tr><td>Primary source<code>schema:url / schema:citation</code></td><td><span class="required">Required</span></td><td>A complete HTTP or HTTPS URL to the original paper, official project or repository.</td></tr>
@@ -39,6 +63,6 @@
   </tbody></table></div></section>
   <div class="schema-notes"><section><h3>How review works</h3><p>We check the source and the dataset's relevance, reconcile duplicates and versions, and assess the provided metadata. Missing details stay unknown until evidence supports them. We will contact you for a clarification or review outcome.</p><p>Vehicle associations in the Atlas are relevance aids. They do not imply that a vehicle manufacturer captured, uses or endorses a dataset.</p></section><section><h3>Delivery and privacy</h3><p>The form states its current delivery mode before submission. When automatic delivery is configured, a separate receipt page confirms mail-service acceptance. In email preparation mode, attach the generated Excel file and send it yourself.</p><p>Metadata and contact details are processed by the configured Google review service only when you submit through it, or by your email provider when you send the prepared email. Contact <a href="mailto:tianzhi.he@ami-lab.com">tianzhi.he@ami-lab.com</a> about a contribution or deletion request.</p></section></div>
   <p class="source-note">Metadata organization is informed by the <a href="https://www.openconstruction.org/schema.html" target="_blank" rel="noopener noreferrer">OpenConstruction schema reference</a> and <a href="https://schema.org/Dataset" target="_blank" rel="noopener noreferrer">Schema.org Dataset</a>. The Atlas adds pavement acquisition and review fields; this is a submission guide, not a claim of full schema equivalence.</p>
-</main><footer class="site-footer"><span>PaveData Atlas · v1.3</span><a href="submit.html">Contribute a dataset</a><a href="index.html">Return to the Atlas</a></footer>
+</main><footer class="site-footer"><span>PaveData Atlas · v1.4</span><a href="submit.html">Contribute a dataset</a><a href="index.html">Return to the Atlas</a></footer>
 </body></html>
 
