@@ -2,8 +2,9 @@
 
 Evidence snapshot dated 16 December 2026 (UTC). This is the downloadable analytical companion to [PaveData Atlas](https://ambientintelligence-lab.github.io/Pavement_Atlas/). Artifacts are linked by register ID, release and use. This version has no archival DOI and makes no claim of journal acceptance.
 
-The kit answers three questions.
+The kit answers four questions.
 
+* Which version did the source check identify? Inspect the [dated source log](reference/source_checks.csv) for a DOI, repository revision, platform version or follow-up. Distinguish 233 register records from 224 primary URLs.
 * How much does the documentation of a record establish? Recalculate interval comparisons for 229 labeled records. Four records without applicable label checks use a separate 13-check profile.
 * Which release and split support a specific experiment? Start with 11 tasks and 21 purposive release–task assessments. Contrast file paths, identical encoded images, original captures and independent road observations.
 * How does a matching rule change a management question? Recreate a bounded comparison of adjacent reporting years on three Texas interstates and inspect the joins.

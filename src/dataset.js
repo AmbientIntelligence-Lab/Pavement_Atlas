@@ -12,6 +12,36 @@
  const samples=ATLAS_SAMPLES[d.id]||[];
  const study=window.PAVE_STUDY;
  const snapshot=study.register.find(r=>r.id===d.id);
+ const ref=window.AtlasReferences;
+ const source=ref?.record(d.id);
+ const otherRecords=ref?.peers(d.id)||[];
+ const sourceBox=()=>{
+   if(!source)return '';
+   const s=source;
+   const category=ref.kinds.find(k=>k.key===s.reference_type);
+   const reference=s.reference_type==='unresolved'?'Initial check':category.label;
+   const caution=s.reference_type==='tree'?'This commit fixes the repository tree. Check linked data files separately.':
+     s.reference_type==='doi'?'Confirm the specific distribution and edition behind this identifier.':
+     s.reference_type==='version'?'This version was reported at the check date. Reconcile it with the edition used for testing.':
+     s.reference_type==='page'?'This link identified a page. Record the version and subset you use.':s.check_limit;
+   const date=s.checked_utc.slice(0,19).replace('T',' ');
+   const canonical=s.endpoint_kind==='HuggingFace'&&s.source_id&&!s.primary_url.toLowerCase().endsWith(s.source_id.toLowerCase());
+   const related=otherRecords.map(r=>`<a href="dataset.html?id=${e(r.id)}#research">${e(r.id)}</a>`);
+   const l=s.related_study_url||s.followup_url;
+   return `<div class="checked-source">
+      <p><strong>${e(reference)}</strong> ${link(s.reference_url,ref.mainLink(s))}</p>
+      <p>${e(caution)}</p>
+      ${canonical?`<p>The service returned the repository name <strong>${e(s.source_id)}</strong> for a differently named source URL. Check the history before merging records.</p>`:''}
+      ${s.followup_kind?`<div class="checked-followup"><p><strong>Follow-up</strong> ${link(l,s.related_study_url?'Related study':ref.followLabel(s))}</p><p>${e(s.followup_note)}</p></div>`:''}
+      ${related.length?`<p>This record shares its address with ${related.join(' and ')}. Compare the subsets before treating them as the same data.</p>`:''}
+      <details><summary>Source check log</summary>
+       <p>${e(date)} UTC · ${s.http_status?'HTTP '+e(s.http_status):'No response code'} · ${link(s.endpoint_url,'Requested endpoint')}</p>
+       ${s.revision?`<p>Recorded revision <code>${e(s.revision)}</code></p>`:''}
+       ${s.response_sha256?`<p>SHA-256 of the metadata response <code>${e(s.response_sha256)}</code></p><p>This digest covers the returned page or metadata only. The response may change on a later visit.</p>`:''}
+       <p><a href="methods.html?find=${encodeURIComponent(d.id)}#source-checks">Find this entry in the source log</a></p>
+      </details>
+    </div>`;
+ };
  const cases=study.cases.filter(r=>r.id===d.id);
  const taskLabel=key=>study.tasks.find(t=>t.task===key)?.purpose||key;
  const probe={GitHub:'GitHub',Kaggle:'Kaggle',Figshare:'Figshare',Dataverse:'Dataverse',Page:'primary webpage','DataCite-M':'DataCite record (Mendeley Data)','DataCite-Z':'DataCite record (Zenodo)',HuggingFace:'Hugging Face'};
@@ -27,6 +57,7 @@
  <h2>Research checks</h2>
  <p class="probe ${e(snapshot.metadata_probe)}">${snapshot.metadata_probe==='metadata'?'Metadata or page title found':'Metadata check unresolved'} · ${e(probe[snapshot.endpoint_kind]||snapshot.endpoint_kind)}</p>
  <p>Automated check on ${e(study.frozen)} UTC. A response alone cannot verify the version, files or use rights. The historical scores below are unchanged.</p>
+ ${sourceBox()}
  <p>${snapshot.common?(snapshot.condition?'Included in the condition-screening subset.':'Outside the condition-screening subset.')+' '+(snapshot.named?'An explicit condition target was identified.':'The stricter named-target rule was not met.'):'One of four records in the unlabeled profile. The labeled-only scope comparisons exclude this record.'}</p>
  ${cases.length?`<h3>Release and task decisions</h3>
  <p>The default policy applies only to these proposed evaluations. Open a row for source evidence, unresolved conditions and next checks. These AI-assisted judgments await independent verification.</p>
@@ -40,7 +71,24 @@
  '<h2 id="evidence">Selection evidence</h2><div class="evidence-intro"><span class="score-range">'+score.conf.toFixed(1)+'–'+score.upper.toFixed(1)+'</span>out of 100 · '+e(d.cohort)+' · equal dimension weights<p>Y confirms a documented check. N fails it. U is unknown and X is conflicting. The upper bound includes U and X. The interval summarizes documented evidence. It cannot predict model performance. '+score.res.toFixed(1)+'% of the weighted evidence is resolved.</p><a href="guide.html#criteria">How the rubric works</a></div>'+checks+
  '<h3>Eligibility gates</h3>'+rows(Object.entries(d.r2.gates||{}))+'<p>Gates retain their source status. Inventory admission or a high evidence score does not confirm rights, successful retrieval or absence of leakage.</p><h2 id="citation">Refer to this record</h2><p>Follow the original dataset’s requested citation when using its data. The text below identifies this Atlas entry.</p><div class="citation" id="citation-text">'+e(citation)+'</div><p><button class="btn" id="copy-citation">Copy catalog citation</button> <button class="btn" id="bibtex">Download BibTeX</button></p><div id="copy-status" role="status" class="status"></div><h2>Full source metadata</h2><p>All_Datasets worksheet, row '+e(d.sourceRow)+'. Missing entries remain unreported.</p><details><summary>View all normalized source fields</summary>'+rows(Object.entries(d.metadata||{}).filter(([k])=>!k.startsWith('_')).map(([k,v])=>[k,typeof v==='object'?JSON.stringify(v):v]))+'</details><details id="raw-evidence"><summary>Original source rows and evidence ledger</summary><div id="raw-content"><p>Loading source evidence…</p></div></details></div><aside class="record-aside"><h2>Access the dataset</h2>'+(url(d.url)?'<a class="btn primary" href="'+e(url(d.url))+'" target="_blank" rel="noopener">Open preferred source ↗</a>':'<p>No verified source URL is recorded.</p>')+'<p><b>Access route</b><br>'+e(d.acc||'Not reported')+'</p><p><b>Data license / terms</b><br>'+e(d.lic||'Not reported — confirm with the publisher before reuse')+'</p><p>'+allLinks.map(([u,k])=>link(u,k)).join('<br>')+'</p><button class="btn" id="download-json">Download metadata JSON</button><a class="btn" href="data/Compared_All_Platforms_TH_v4.0.xlsx">Source workbook (.xlsx)</a><a class="btn" href="submit.html">Suggest a correction</a><p>Links lead to the publisher or repository. The Atlas does not mirror the complete dataset.</p></aside></div>';
  function download(content,name,type){const object=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=object;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(object),1000);}
- document.getElementById('download-json').onclick=()=>download(JSON.stringify({...detailed,dataset:detailed?.dataset||d,researchSnapshot:{dateUTC:study.frozen,scope:snapshot,cases,methods:'https://ambientintelligence-lab.github.io/Pavement_Atlas/methods.html',independentlyAdjudicated:false}},null,2),d.id+'-metadata.json','application/json');
+ if(source){
+  const aside=main.querySelector('.record-aside');
+  const first=aside.querySelector('a.btn.primary');
+  if(first){
+   const jump=document.createElement('a');
+   jump.href='#research';
+   jump.className='btn source-jump';
+   jump.textContent=source.followup_kind?'Inspect source follow-up':'Inspect checked source';
+   first.after(jump);
+   if(source.followup_kind){
+    first.textContent='Original source ↗';
+    first.classList.remove('primary');
+    jump.classList.add('primary');
+    first.before(jump);
+   }
+  }
+ }
+ document.getElementById('download-json').onclick=()=>download(JSON.stringify({...detailed,dataset:detailed?.dataset||d,researchSnapshot:{dateUTC:study.frozen,scope:snapshot,sourceCheck:source,samePrimaryURL:otherRecords.map(r=>r.id),cases,methods:'https://ambientintelligence-lab.github.io/Pavement_Atlas/methods.html',independentlyAdjudicated:false}},null,2),d.id+'-metadata.json','application/json');
  document.getElementById('copy-citation').onclick=async()=>{try{await navigator.clipboard.writeText(citation);document.getElementById('copy-status').textContent='Citation copied.';}catch{document.getElementById('copy-status').textContent='Select and copy the citation text above.';}};
  document.getElementById('bibtex').onclick=()=>download('@misc{pavedata_'+d.id.replace('-','_')+'_2026,\n  title = {'+d.n.replace(/[{}\\]/g,'').replace(/([&%#_$])/g,'\\$1')+'},\n  howpublished = {PaveData Atlas catalog record '+d.id+'},\n  year = {2026},\n  url = {https://ambientintelligence-lab.github.io/Pavement_Atlas/dataset.html?id='+d.id+'},\n  note = {Website 1.4. Source workbook v4.0. Cite the original dataset separately.}\n}\n',d.id+'.bib','application/x-bibtex');
  if(location.hash==='#research'||location.hash==='#evidence'||location.hash==='#citation')document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start',behavior:'instant'});

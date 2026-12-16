@@ -46,3 +46,61 @@
   #sourceList li{grid-template-columns:minmax(0,1fr);gap:3px}
   .method-body blockquote{padding:12px 14px;font-size:14.5px}
 }
+
+/* One scale across all five bars. Color is secondary to names and direct labels. */
+#checkExplorer{margin:23px 0 24px}
+#checkExplorer [hidden]{display:none}
+#checkExplorer .research-controls{gap:11px 18px}
+#checkExplorer .research-controls label:nth-child(2){flex:1 1 230px}
+#checkExplorer .research-controls :is(input[type=search],select){width:100%;min-width:0}
+.reference-figure{margin:12px 0 16px;padding:22px 24px 19px;background:#f6f8fa;border-radius:12px}
+.reference-figure figcaption{color:var(--navy);font-size:17px;font-weight:635;line-height:1.45}
+#checkPlot{display:grid;gap:3px;margin:15px -9px}
+.check-bar{font:510 14px/1.35 var(--display);text-align:left;font-variant-numeric:tabular-nums;display:grid;align-items:center;grid-template-columns:minmax(143px,24%) minmax(0,1fr) 42px 61px;gap:14px;background:none;border:1px solid transparent;border-radius:7px;min-height:42px;width:100%;color:var(--ink);cursor:pointer;padding:7px 9px}
+.check-bar:hover{background:#e7eff5}
+.check-bar[aria-pressed=true]{background:white;border-color:var(--series);box-shadow:0 2px 5px #15374a0c}
+.check-bar[aria-pressed=true]>span:first-child{font-weight:665}
+.check-track{display:block;background:#e2e8ec;height:12px;border-radius:2px;overflow:hidden}
+.check-track i{background:var(--series);width:100%;height:100%;display:block;transform:scaleX(0);transform-origin:left}
+.check-bar :is(strong,small){font-size:14px;text-align:right}
+.check-bar small{color:var(--ink2)}
+#checkHelp,#checkNumber,.check-message{font:470 14px/1.5 var(--display);color:var(--ink2)}
+.check-toolbar,.check-pages{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#checkListTitle{scroll-margin-top:15px;margin:0}
+#checkExplorer .a-action{font-size:14px;min-height:40px;padding:9px 13px}
+#checkNumber{margin:7px 0 15px}
+#checkList{padding:0;margin:0 0 16px;max-width:none}
+#checkList li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);list-style:none;align-items:baseline;gap:8px 20px;overflow-wrap:anywhere;padding:15px 0;margin:0;border-block-start:1px solid var(--grid);font-size:14.5px;line-height:1.48}
+#checkList li:last-child{border-block-end:1px solid var(--grid)}
+#checkList svg{margin-left:4px;vertical-align:-1px}
+#checkList small{display:block;font-size:13px;color:var(--ink3);margin-top:5px}
+#checkList .check-record{display:block;font-weight:555}
+#checkList .check-record+.check-record{margin-top:9px}
+.check-record span{display:inline-block;color:var(--ink2);font-weight:530;font-size:13px;padding-right:6px;font-variant-numeric:tabular-nums}
+.ref-target{font-size:14px}
+.ref-follow{grid-column:1/-1;color:var(--ink2);font-size:14px;padding:8px 12px;border-inline-start:3px solid #bd663e;background:#fcf7f3}
+.ref-follow a{margin-right:5px}
+.check-pages{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+#checkExplorer .lab-actions{margin-top:24px}
+.check-message:not(:empty){margin-top:10px;overflow-wrap:anywhere}
+.check-message input{width:100%;padding:8px}
+@media(prefers-reduced-motion:no-preference){
+ .check-track i{transition:transform .37s var(--ease)}
+ .check-bar{transition:background-color .15s,border-color .15s}
+}
+@media(max-width:670px){
+ #checkExplorer .research-controls label{flex:1 1 100%}
+ .reference-figure{padding:16px}
+ .reference-figure figcaption{font-size:16px}
+ .check-bar{grid-template-columns:minmax(0,1fr) 29px 48px;row-gap:6px;column-gap:5px}
+ .check-bar :is(strong,small){font-size:13px}
+ .check-track{grid-row:2;grid-column:1/-1;height:8px}
+ #checkList li{grid-template-columns:minmax(0,1fr)}
+ #checkExplorer .lab-actions .a-action{flex:1 1 auto}
+ .check-pages{font-size:13px;gap:4px}
+ #checkExplorer .check-pages .a-action{padding-inline:8px}
+}
+@media print{
+ .check-bar,.check-track,.check-track i{print-color-adjust:exact}
+ .check-pages,.check-toolbar button,#checkExplorer .lab-actions{display:none}
+}

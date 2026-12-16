@@ -17,6 +17,7 @@ R = ROOT / "research"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(R / "code"))
 from agency_panel import load, inside, windows_i, scale  # noqa: E402
+from source_checks import validate as check_sources  # noqa: E402
 
 
 def parse(value):
@@ -52,6 +53,11 @@ def prepare():
     audited = rows("data/register", True, "id common named condition detailed primary legacy metadata_probe endpoint_kind")
     assert set(catalog) == {r["id"] for r in audited} and len(audited) == 233
     names = {r["id"]: r["n"] for r in catalog.values()}
+    checks = check_sources()
+    for row in checks:
+        original = catalog[row["id"]]
+        assert row["record_name"] == original["n"] and row["primary_url"] == original["url"]
+    emit("source-checks", "PAVE_CHECKS", checks)
     cases = rows("data/cases")
     modules = {r.pop("case"): r for r in rows("data/modules")}
     for c in cases:

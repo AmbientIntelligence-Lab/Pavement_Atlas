@@ -4,6 +4,8 @@ Evidence freeze 16 December 2026 UTC. For a study, cite the edition of the Atlas
 
 ## Register and scenarios
 
+The [source log](reference/source_checks.csv) preserves provider links, reported identifiers and metadata observations from 16 December. A review of the 14 initial exceptions supplied additional leads for 13 records. The original AEL link remained unresolved. [Amhaz and colleagues](https://doi.org/10.1109/TITS.2015.2477675) provide a related research reference for that search. Confirm any release, subset and distribution directly with its provider before use.
+
 The 233 stable IDs, item definitions and historical states are from the [Ambient Intelligence Lab register and methodology](https://github.com/AmbientIntelligence-Lab/Pavement_Atlas/tree/main/data) (comparison workbook 4.0). The December evidence layer preserves the original states. The analyses, proposed profile and scenarios were developed with AI assistance. They have not undergone independent blinded verification. The downloadable material excludes reviewer identities and individual assessments. The public cases are provisional judgments for specified uses. They are open to correction.
 
 ## Provider material and derived counts

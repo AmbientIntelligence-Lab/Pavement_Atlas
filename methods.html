@@ -41,6 +41,7 @@
 <aside class="method-nav" aria-label="Methods contents"><nav aria-label="Study sections">
  <a href="#overview">Using the evidence</a>
  <a href="#bounds">Documentation</a>
+ <a href="#source-checks">Source checks</a>
  <a href="#judgments">Release checks</a>
  <a href="#overlap">Image overlap</a>
  <a href="#balance">Class balance</a>
@@ -70,7 +71,7 @@
 <section id="bounds" class="lab-section">
  <h2>Documentation intervals</h2>
  <p>We retained 177 records from the discovery inventory and 56 later vehicle additions. A register ID can represent a family, a release, a copy or a compilation. Multiple IDs can share an underlying observation.</p>
- <p>Of 233 records, 229 share 16 applicable checks. Four unlabeled records use 13 checks. A separate pass could parse metadata or a page title at 219 primary endpoints. The remaining 14 checks were unresolved. A response does not prove release identity, availability of media or permission. The pass leaves the historical codes intact.</p>
+ <p>Of 233 records, 229 share 16 applicable checks. Four unlabeled records use 13 checks. A separate pass found metadata or a page title for 219 records at 211 distinct primary URLs. A response does not prove release identity, availability of media or permission. The pass leaves the historical codes intact.</p>
  <dl class="lab-pairs">
   <div><dt>Lower bound</dt><dd>Fraction with documented support (Y), within each active domain.</dd></div>
   <div><dt>Upper bound</dt><dd>One minus the fraction with observed negative evidence (N). Unknown or incomplete evidence (U) and conflicting evidence (X) remain unresolved.</dd></div>
@@ -80,6 +81,41 @@
  <p>Average the active domain bounds with equal weights by default and multiply by 100. The intervals describe the range of possible documentation scores under the selected assumptions. They carry no statistical confidence level.</p>
  <p>Only 15 of 26,106 pairs separate for the common profile. When the scope is restricted to explicit condition targets, 4 of 8,128 pairs separate. Removing records that received detailed review from that subset leaves 0 of 7,140. Review effort and the chosen population matter. The browser also allows custom weights, which are exploratory. <a href="index.html?compare=DS-096,DS-035#readiness">Compare two records</a> and inspect the contribution of each check.</p>
  <p class="ref-row"><a href="index.html?figure=bounds#findings">Compare intervals</a> <a href="research/data/criteria.csv">40 criteria</a> <a href="research/data/register.csv">Register snapshot</a> <a href="research/reference/scope_sensitivity.csv">60 comparisons</a></p>
+</section>
+<section id="source-checks" class="lab-section">
+ <h2>Which sources can you revisit?</h2>
+ <p>The 233 records point to 224 primary URLs. Eight URLs serve more than one record. Switch the count below to see how shared pages affect the totals. Sharing an address alone does not show that the records contain the same observations.</p>
+ <div id="checkExplorer" hidden>
+  <div class="research-controls">
+   <label>Count<select id="checkUnit"><option value="records">Records</option><option value="urls">Distinct primary URLs</option></select></label>
+   <label>Search records and references<input id="checkFind" type="search" autocomplete="off" placeholder="Name, DS ID, DOI or commit"></label>
+   <label class="check"><input id="checkShared" type="checkbox"> Shared URLs only</label>
+  </div>
+  <figure class="reference-figure">
+   <figcaption id="checkSummary"></figcaption>
+   <div id="checkPlot" role="group" aria-label="Filter the list by source type" aria-describedby="checkHelp"></div>
+   <p id="checkHelp">Select a bar to filter the list. Select it again to clear that filter. Each unit is counted once using the first check on 16 December 2026.</p>
+  </figure>
+  <div class="check-toolbar">
+   <h3 id="checkListTitle" tabindex="-1">Matching references</h3>
+   <button class="a-action" id="clearChecks" type="button">Reset</button>
+  </div>
+  <p id="checkNumber" role="status"></p>
+  <ul id="checkList" aria-labelledby="checkListTitle"></ul>
+  <div class="check-pages">
+   <button type="button" id="previousChecks" class="a-action">Previous</button>
+   <span id="checkPage"></span>
+   <button type="button" id="nextChecks" class="a-action">Next</button>
+  </div>
+  <div class="lab-actions">
+   <button class="a-action" type="button" id="downloadChecks">Export matches (CSV)</button>
+   <button class="a-action" type="button" id="exportCheckPlot">Save chart (SVG)</button>
+   <button class="a-action" type="button" id="copyChecks">Copy view link</button>
+  </div>
+  <div id="checkMessage" class="check-message" role="status"></div>
+ </div>
+ <p>A DOI can identify a collection. A commit fixes a repository tree, while files linked elsewhere may change. An unresolved check can reflect a connection problem or a page the software could not read. For those records we show the follow-up evidence separately. None of these checks establishes permission to reuse data.</p>
+ <p class="ref-row"><a href="research/reference/source_checks.csv" download>All 233 checks (CSV)</a> <a href="research/FIELDS.md">Field definitions</a> <a href="research/code/source_checks.py" download>Offline checks (Python)</a></p>
 </section>
 <section id="judgments" class="lab-section">
  <h2>Release and task checks</h2>
@@ -189,5 +225,8 @@
 <script src="data/study.js"></script>
 <script src="src/evidence-core.js"></script>
 <script src="src/research-ui.js"></script>
+<script src="data/source-checks.js"></script>
+<script src="src/source-checks.js"></script>
+<script src="src/source-explorer.js"></script>
 <script src="src/methods.js"></script>
 </body></html>

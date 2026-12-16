@@ -3,6 +3,7 @@
 ## 1.4.0 — 16 December 2026
 
 - Preserved all 233 IDs, 699 historical numerical baselines, source ledgers and the contribution workbook. Added a separate metadata check for each primary source and links to the applicable release decisions.
+- Added a [source explorer](https://ambientintelligence-lab.github.io/Pavement_Atlas/methods.html#source-checks) for 233 records and 224 distinct primary URLs. The log links to dated references, all 14 initial exceptions and their follow-ups. Eight primary URLs recur across records. The interactive bars, grouped CSV and individual JSON keep both counts available.
 - Added seven interactive findings with selectable assumptions, denominators, source notes, tabular access, shareable views, CSV exports and vector downloads. Replaced the top-20 screen with direct comparison of two evidence intervals and a full list by ID.
 - Added an interactive year plot with all 145 undated IDs kept in a separate group. Fixed double toggling of the platform and conflicting-value filters, keyboard access to gallery links and contrast of sensor annotations.
 - Published a proposed 1.4 research profile, ten example graphs, a searchable field dictionary, a local-only browser checker and a reference Python validator. The 123 controls distinguish invalid records from valid graphs that describe a blocked use.

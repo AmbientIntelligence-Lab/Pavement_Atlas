@@ -18,6 +18,7 @@ def main():
     from check_profile import validate, strict_load
     from public_counts import overlap, language, reference
     from public_scope import cases, scopes
+    from source_checks import validate as check_sources
     from test_profile import suite
     import question_baseline
     import partition_sensitivity
@@ -32,6 +33,7 @@ def main():
         result = validate(graph)
         assert graph["example"] == descriptor["synthetic"]
         assert (result[0]["outcome"] if result else "inventory only") == descriptor["state"]
+    check_sources()
     cases()
     scopes()
     print("123 controls, ten graphs, 21 cases and 60 scope and weighting combinations.")

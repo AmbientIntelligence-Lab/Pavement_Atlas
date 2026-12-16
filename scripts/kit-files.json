@@ -13,6 +13,7 @@
   "code/public_scope.py",
   "code/question_baseline.py",
   "code/reproduce.py",
+  "code/source_checks.py",
   "code/test_profile.py",
   "code/verify_panel.py",
   "data/cases.csv",
@@ -58,6 +59,7 @@
   "reference/rscd_classes.csv",
   "reference/rscd_summary.csv",
   "reference/scope_sensitivity.csv",
+  "reference/source_checks.csv",
   "reference/sources.csv",
   "reference/test_retention.csv",
   "requirements.txt"

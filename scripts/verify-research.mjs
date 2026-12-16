@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 const path=k=>new URL('../'+k,import.meta.url);
 const read=k=>readFile(path(k),'utf8');
 const ctx=vm.createContext({window:{}});
-for(const file of ['data/study.js','data/models.js','data/examples.js','data/findings.js','data/intervals.js','src/evidence-core.js']){
+for(const file of ['data/study.js','data/models.js','data/examples.js','data/findings.js','data/intervals.js','src/evidence-core.js','data/source-checks.js','src/source-checks.js']){
   vm.runInContext(await read(file),ctx,{filename:file});
 }
 const {PAVE_STUDY:S,PAVE_EXAMPLES:E,PAVE_FINDINGS:D,PAVE_INTERVALS:H,PaveMath:M}=ctx.window;
@@ -19,6 +19,44 @@ const simpleCSV=async file=>{
 assert.equal(S.version,'1.4');
 assert.equal(S.register.length,233);
 assert.equal(S.register.filter(r=>r.metadata_probe==='metadata').length,219);
+const checkLog=ctx.window.PAVE_CHECKS,refs=ctx.window.AtlasReferences;
+assert.equal(checkLog.length,233);
+const quoteField=s=>/[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;
+const logCSV=[Object.keys(checkLog[0]).join(','),...checkLog.map(r=>Object.values(r).map(quoteField).join(','))].join('\n')+'\n';
+assert.equal(logCSV,(await read('research/reference/source_checks.csv')).replaceAll('\r\n','\n'));
+for(const d of cat){
+ const r=refs.record(d.id);
+ assert.equal(r.primary_url,d.url);assert.equal(r.record_name,d.n);
+ assert.equal(r.metadata_probe,S.register.find(x=>x.id===d.id).metadata_probe);
+ assert.equal(r.checked_utc.slice(0,10),S.frozen);
+ for(const k of ['reference_url','primary_url','endpoint_url','followup_url','related_study_url']){
+  if(r[k])assert.equal(new URL(r[k]).protocol,'https:');
+ }
+ assert.equal(Boolean(r.followup_note),r.metadata_probe==='unresolved');
+ if(r.reference_type==='tree'){
+   assert.match(r.revision,/^[a-f\d]{40}$/);assert.ok(r.reference_url.endsWith('/'+r.source_id+'/tree/'+r.revision));
+ }
+ assert.ok(refs.peers(d.id).every(rr=>rr.primary_url===d.url&&rr.id!==d.id));
+}
+for(const [unit,total,success,same,counts] of [
+ ['records',233,219,17,[78,76,36,29,14]],['urls',224,211,8,[78,70,36,27,13]]]){
+ const base=refs.compare({unit});
+ assert.equal(base.n,total);assert.equal(base.parsed,success);
+ assert.equal(refs.compare({unit,shared:true}).n,same);
+ assert.equal(refs.toCSV(base.selected,unit).length,total);
+ assert.deepEqual(Array.from(base.totals,r=>r.n),counts);
+ for(const {key,n}of base.totals){
+   const only=refs.compare({unit,kind:key});
+   assert.equal(only.n,total);assert.equal(only.selected.length,n);
+   assert(only.selected.every(g=>g.every(r=>r.reference_type===key)));
+ }
+}
+assert.equal(refs.compare({unit:'urls',find:'DS-230'}).selected[0].length,2);
+assert.equal(refs.compare({unit:'records',find:'DS-230'}).selected[0].length,1);
+assert.equal(refs.compare({find:'7afe6072d79c'}).selected[0][0].id,'DS-096');
+assert.deepEqual([...refs.peers('DS-009')].map(r=>r.id),['DS-013','DS-014']);
+assert.equal(refs.compare({find:'no-such-identifier'}).n,0);
+console.log('Verified all 233 dated source checks, 224 URLs, 14 follow-ups and five reference types.');
 assert.equal(S.tasks.length,11);
 const A=ctx.window.PAVE_MODELS;
 assert.deepEqual(JSON.parse(JSON.stringify(A)),JSON.parse(await read('research/reference/models.json')));

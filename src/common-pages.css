@@ -82,3 +82,15 @@
  .schema-page td:last-child{grid-column:1/-1;color:var(--ink2)}
  .schema-page td code{font-size:12px;overflow-wrap:anywhere}
 }
+
+.checked-source{border-block:1px solid var(--grid);margin:15px 0;padding:15px 0;overflow-wrap:anywhere}
+.checked-source p{margin:3px 0 7px;line-height:1.52}
+.checked-source p:last-child{margin-bottom:0}
+.checked-source strong{color:var(--navy);margin-right:7px;font-weight:620}
+.checked-source a{font-weight:550;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.checked-source .checked-followup{border-left:3px solid #b66440;background:#fbf6f1;margin:10px 0;padding:9px 12px}
+.checked-source details{background:#f4f7f9;padding:10px 14px;border:0;margin:12px 0 0;border-radius:8px;box-shadow:none}
+.checked-source details summary{font-size:14px;font-weight:580;color:var(--navy);padding:2px 0;cursor:pointer}
+.checked-source details p{font-size:13.5px;margin:9px 0 2px;line-height:1.55}
+.checked-source code{display:block;font-size:13px;font-family:ui-monospace,Consolas,monospace;color:#1a455f;white-space:normal;overflow-wrap:anywhere}
+.record-aside .source-jump{white-space:normal}
